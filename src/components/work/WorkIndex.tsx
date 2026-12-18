@@ -1,10 +1,10 @@
-import { projects } from "@/content/projects";
 import { SectionHeader } from "@/components/sections/SectionHeader";
-import { ProjectBand } from "./ProjectBand";
+import { ProjectPanels } from "./stage/ProjectPanels";
+import { ProjectStage } from "./stage/ProjectStage";
 
 export function WorkIndex() {
   return (
-    <section id="work" aria-labelledby="work-title" className="relative border-t border-line pt-28 md:pt-40">
+    <section id="work" aria-labelledby="work-title" className="relative border-t border-line pt-[var(--section-y)]">
       <div className="container-x">
         <SectionHeader
           index="03"
@@ -19,22 +19,10 @@ export function WorkIndex() {
             </p>
           }
         />
-        <nav aria-label="Projects" className="mt-16 md:ml-[25%]">
-          <ol className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-mute">
-            {projects.map((p) => (
-              <li key={p.slug}>
-                <a href={`#band-${p.slug}`} className="link-underline hover:text-ivory">
-                  <span className="text-lime">{p.index}</span> {p.shortTitle}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-        <div className="mt-16">
-          {projects.map((p, i) => (
-            <ProjectBand key={p.slug} project={p} flip={i % 2 === 1} />
-          ))}
-        </div>
+      </div>
+      <div className="mt-[calc(var(--block-y)*0.6)]">
+        <ProjectStage />
+        <ProjectPanels />
       </div>
     </section>
   );

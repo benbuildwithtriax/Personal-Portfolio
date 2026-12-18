@@ -2,7 +2,9 @@ import Image, { type StaticImageData } from "next/image";
 
 /**
  * A browser window around a genuine full-page screenshot. Hovering (or
- * focusing) scrolls through the captured page.
+ * focusing) scrolls through the captured page. With autoScroll, it also
+ * scrolls slowly on its own while an ancestor carries data-active (see
+ * InView), and never under reduced motion.
  */
 export function BrowserFrame({
   src,
@@ -10,6 +12,7 @@ export function BrowserFrame({
   url,
   priority = false,
   scrollable = true,
+  autoScroll = false,
   sizes = "(min-width: 1024px) 55vw, 92vw",
 }: {
   src: StaticImageData;
@@ -17,8 +20,10 @@ export function BrowserFrame({
   url: string;
   priority?: boolean;
   scrollable?: boolean;
+  autoScroll?: boolean;
   sizes?: string;
 }) {
+  const long = scrollable || autoScroll;
   return (
     <div className="overflow-hidden rounded-md border border-line-strong bg-ink-3 shadow-[0_40px_120px_-40px_var(--shadow-deep)]">
       <div className="flex h-9 items-center gap-2 border-b border-line px-3.5">
@@ -42,8 +47,8 @@ export function BrowserFrame({
           priority={priority}
           sizes={sizes}
           className={`w-full ${
-            scrollable
-              ? "absolute inset-x-0 top-0 h-auto transition-transform duration-[6s] ease-[cubic-bezier(0.45,0,0.55,1)] group-hover/frame:translate-y-[calc(-100%+62.5cqw)] group-focus-visible/frame:translate-y-[calc(-100%+62.5cqw)]"
+            long
+              ? `absolute inset-x-0 top-0 h-auto ${autoScroll ? "frame-autoscroll " : ""}${scrollable ? "transition-transform duration-[6s] ease-[cubic-bezier(0.45,0,0.55,1)] group-hover/frame:translate-y-[calc(-100%+62.5cqw)] group-focus-visible/frame:translate-y-[calc(-100%+62.5cqw)]" : ""}`
               : "h-full object-cover object-top"
           }`}
         />

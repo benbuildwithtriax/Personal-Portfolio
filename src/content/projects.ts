@@ -119,11 +119,11 @@ export const projects: Project[] = [
       },
     ],
     metrics: [
-      { value: "95/95", label: "Routing accuracy", detail: "up from 44/52 at the first baseline" },
-      { value: "84%", label: "Retrieval", detail: "59 of 70 answers' evidence inside the 600-word context" },
-      { value: "36/40", label: "Realistic questions", detail: "hand-scored good, 4 partial, 0 wrong" },
+      { value: "95/95", label: "Routing accuracy", detail: "95-question evaluation set, 10 Nov 2026; the first baseline scored 44/52 on an earlier, smaller set" },
+      { value: "84%", label: "Retrieval hit rate", detail: "59 of 70 answerable questions have their evidence inside the 600-word context (10 Nov 2026)" },
+      { value: "36/40", label: "Realistic questions", detail: "hand-scored good, 4 partial, 0 wrong; one run, 11 Nov 2026" },
       { value: "13.3%", label: "Speech word error rate", detail: "down from 28.6%; product names 19/26 vs 4/26" },
-      { value: "509", label: "Offline tests", detail: "no network or API keys needed" },
+      { value: "509", label: "Offline test functions", detail: "1,102 cases once parametrised; no network or API keys needed" },
     ],
     stack: [
       "Python 3.13",
@@ -162,7 +162,7 @@ export const projects: Project[] = [
     summary:
       "The corporate website of Triax Technologies, an enterprise software company in Nigeria, taken over as an existing codebase and rebuilt into a fast, animated, searchable site with its own content management.",
     pitch:
-      "An inherited Next.js codebase hardened, redesigned and measured: a hand-built canvas globe, structured data on every page type, and home-page LCP down to 1.3 s.",
+      "An inherited Next.js codebase hardened, redesigned and measured: a hand-built canvas globe, structured data on every page type, and hero imagery cut from 16.6 MB to 2.7 MB.",
     overview: [
       "The site already existed when the work began. The first commit imports the original codebase, including an admin portal and its API routes. The brief was to turn it into a site that represents an enterprise software company: credible, fast and easy for the team to keep up to date.",
       "Work ran in deliberate phases: security and reliability first, then a design system, page-by-page redesigns, motion, a light theme, SEO and structured data, performance, and finally accessibility milestones tested with automated tools and two independent test rounds.",
@@ -196,10 +196,10 @@ export const projects: Project[] = [
       },
     ],
     metrics: [
-      { value: "1.3 s", label: "Home LCP (lab)", detail: "from 2.1–4.6 s; layout shift from 0.003 to 0" },
       { value: "16.6 → 2.7 MB", label: "Hero imagery" },
       { value: "~50%", label: "Smaller first visit", detail: "about 1,066 KB to 517 KB on Home" },
       { value: "527", label: "Automated a11y checks passing", detail: "draft report, 0 failed" },
+      { value: "1.3 s", label: "Home LCP, best lab run", detail: "phone emulation, from 2.1–4.6 s (22 Oct 2026); an 8-run re-measure next day found a median of 2.35 s and no clear change" },
       { value: "267", label: "Commits", detail: "21 Oct – 18 Dec 2026" },
     ],
     stack: [
@@ -333,7 +333,7 @@ export const projects: Project[] = [
     summary:
       "An online electronics store with a real checkout: Paystack payments, stock reservations, automatic refunds and an admin back office, built with Flask and PostgreSQL and a hand-written frontend.",
     pitch:
-      "A storefront where money only moves once it is verified: Paystack webhooks, held stock, automatic refunds and revocable sessions, backed by 219 tests.",
+      "A storefront where money only moves once it is verified: Paystack webhooks, held stock, automatic refunds and revocable sessions, backed by 219 test functions.",
     overview: [
       "The Tech Shop was Ben's first substantial application, started in his first week at Triax. It grew from a simple catalogue into a complete store: accounts with email verification, a catalogue with categories and galleries, wishlists, reviews from verified buyers, a cart, Nigerian delivery details, Paystack checkout, order history, refunds and an admin dashboard.",
       "In October the project went through a one-day hardening pass, about 25 commits, followed the next day by payments, refunds and email verification. That pass turned a working app into one that is careful about money, stock and sessions.",
@@ -363,7 +363,7 @@ export const projects: Project[] = [
       },
     ],
     metrics: [
-      { value: "219", label: "Automated tests", detail: "isolated database per test, about 30 s" },
+      { value: "219", label: "Test functions", detail: "253 cases once parametrised; isolated database per test" },
       { value: "16", label: "Database migrations" },
       { value: "11", label: "API blueprints" },
       { value: "30 min", label: "Stock hold per unpaid order" },
@@ -449,7 +449,7 @@ export const projects: Project[] = [
     ],
     metrics: [
       { value: "23", label: "Endpoints" },
-      { value: "72", label: "Tests", detail: "unit and real-Postgres integration" },
+      { value: "72", label: "Test functions", detail: "39 unit, 33 integration against real PostgreSQL" },
       { value: "8", label: "Migrations", detail: "managed with goose" },
       { value: "772", label: "Lines of OpenAPI 3.1" },
     ],

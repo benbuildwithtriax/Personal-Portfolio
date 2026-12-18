@@ -1,4 +1,5 @@
 import { HeroCanvas } from "./HeroCanvas";
+import { HeroMeasure } from "./HeroMeasure";
 import { CountUp } from "./CountUp";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { site } from "@/content/site";
@@ -17,7 +18,7 @@ export function Hero() {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative motion-safe:h-[185vh] motion-reduce:h-auto"
+      className="relative motion-safe:h-[165vh] motion-reduce:h-auto"
       style={{ "--t": 0 } as React.CSSProperties}
     >
       <div className="sticky top-0 h-dvh min-h-[40rem] overflow-hidden motion-reduce:relative">
@@ -39,29 +40,23 @@ export function Hero() {
               <span className="hidden sm:inline">{site.location}</span>
             </p>
 
-            <h1 id="hero-title" data-split className="font-display text-[clamp(3.1rem,10.5vw,10.5rem)] font-[350] leading-[0.92] tracking-[-0.035em]">
-              <span className="sr-only">Ben Okwulu: </span>
-              {["Built.", "Measured."].map((w, i) => (
-                <span key={w} className="mr-[0.22em] inline-block">
-                  <span className="word">
-                    <span style={{ "--w": i + 2 } as React.CSSProperties}>{w}</span>
-                  </span>
-                </span>
-              ))}
-              <br />
-              {["Built", "again."].map((w, i) => (
-                <span key={w} className="mr-[0.22em] inline-block">
-                  <span className="word">
-                    <span
-                      style={{ "--w": i + 5 } as React.CSSProperties}
-                      className={i === 1 ? "italic text-lime" : undefined}
-                    >
-                      {w}
-                    </span>
-                  </span>
-                </span>
-              ))}
-            </h1>
+            <div className="relative">
+              {/* Crop marks: the headline framed like a drawing being measured. */}
+              <span aria-hidden className="crop-marks pointer-events-none absolute -inset-x-5 -inset-y-4 hidden md:block">
+                <span /><span /><span /><span />
+              </span>
+              {/* Painted on the first frame (no JS needed): the words only
+                  come into focus, so the headline is the page's LCP at once. */}
+              <h1 id="hero-title" className="font-display text-[clamp(3.1rem,10.5vw,10.5rem)] font-[350] leading-[0.92] tracking-[-0.035em]">
+                <span className="sr-only">Ben Okwulu: </span>
+                <span className="hero-word mr-[0.22em]" style={{ "--w": 0 } as React.CSSProperties}>Built.</span>
+                <span id="hero-measured" className="hero-word" style={{ "--w": 1 } as React.CSSProperties}>Measured.</span>
+                <br />
+                <span className="hero-word mr-[0.22em]" style={{ "--w": 2 } as React.CSSProperties}>Built</span>
+                <span className="hero-word italic text-lime" style={{ "--w": 3 } as React.CSSProperties}>again.</span>
+              </h1>
+              <HeroMeasure anchorId="hero-measured" />
+            </div>
 
             <div className="mt-8 grid gap-8 opacity-0 [animation:fade-up_1.1s_var(--ease-out-expo)_0.75s_forwards] motion-reduce:opacity-100 md:mt-12 md:grid-cols-[minmax(0,30rem)_auto] md:items-end md:gap-16">
               <p className="max-w-[30rem] text-base leading-relaxed text-ivory-2 md:text-lg">

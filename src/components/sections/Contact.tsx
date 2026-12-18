@@ -1,64 +1,65 @@
 import Image from "next/image";
 
 import selfie from "@/assets/photos/ben-mykaab.jpg";
-import { contact, site } from "@/content/site";
+import { contact } from "@/content/site";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { CopyButton } from "./CopyButton";
+import { InView } from "@/components/ui/InView";
 
-const ECHOES = 6;
+const TICKS = 32;
+
+const openTo = [
+  "AI systems that are measured, not assumed: retrieval, evaluation, voice",
+  "Backend APIs where the database enforces the rules",
+  "Careful frontend engineering: performance, accessibility, motion",
+];
 
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden border-t border-line pb-24 pt-28 md:pb-32 md:pt-40">
+    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden border-t border-line pb-[calc(var(--section-y)*0.8)] pt-[var(--section-y)]">
       <div className="container-x">
         <p className="eyebrow" data-reveal>
           <span className="text-lime">05</span> — Contact
         </p>
 
-        {/* Repetition → lasting effect: echoes settle into one sharp line. */}
-        <div data-reveal className="converge mt-14 select-none font-display text-[clamp(1.6rem,4.6vw,4.25rem)] font-[350] italic leading-[1.02] tracking-[-0.02em]" aria-hidden>
-          {Array.from({ length: ECHOES }, (_, i) => (
-            <p
-              key={i}
-              style={{ "--i": i, "--n": ECHOES - 1 - i } as React.CSSProperties}
-              className="converge-line"
-            >
-              {site.motto}
-            </p>
-          ))}
-        </div>
-        <p className="sr-only">{site.motto}</p>
-
-        <div className="mt-20 grid gap-16 md:mt-28 md:grid-cols-12 md:gap-8">
+        <div className="mt-10 grid gap-16 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-7">
             <h2
               id="contact-title"
               data-reveal
-              className="font-display text-[clamp(2.6rem,6.5vw,6.5rem)] font-[400] leading-[0.95] tracking-[-0.035em]"
+              className="font-display text-[clamp(2.8rem,7vw,7rem)] font-[400] leading-[0.93] tracking-[-0.035em]"
             >
               Let&rsquo;s build something <span className="italic text-lime">that lasts.</span>
             </h2>
             <p data-reveal className="mt-8 max-w-[34rem] text-lg leading-relaxed text-ivory-2">
-              I&rsquo;m open to engineering collaborations and professional opportunities,
-              especially work involving AI systems, backends or careful frontend engineering.
-              The quickest way to reach me is email.
+              I&rsquo;m open to engineering collaborations and professional opportunities. The
+              quickest way to reach me is email; I read both inboxes.
             </p>
 
-            <ul className="mt-12 divide-y divide-line border-y border-line">
+            <ol data-reveal className="mt-10 max-w-[36rem] border-t border-line">
+              {openTo.map((t, i) => (
+                <li key={t} className="grid grid-cols-[2.5rem_1fr] border-b border-line py-3.5 text-[15px] text-ivory-2">
+                  <span className="font-mono text-[11px] leading-6 text-lime">0{i + 1}</span>
+                  {t}
+                </li>
+              ))}
+            </ol>
+
+            <ul className="mt-12 grid gap-px overflow-hidden rounded-[3px] border border-line bg-line sm:grid-cols-2">
               {contact.emails.map((e, i) => (
-                <li key={e.address} data-reveal style={{ "--reveal-i": i } as React.CSSProperties} className="flex flex-wrap items-center justify-between gap-4 py-6">
-                  <div>
-                    <p className="eyebrow mb-2">{e.label}</p>
-                    <a href={`mailto:${e.address}`} className="link-underline break-all font-display text-[clamp(1.3rem,2.6vw,2.1rem)] tracking-tight hover:text-lime">
-                      {e.address}
-                    </a>
+                <li key={e.address} data-reveal style={{ "--reveal-i": i } as React.CSSProperties} className="flex flex-col justify-between gap-6 bg-ink p-6">
+                  <div className="flex items-center justify-between gap-4">
+                    <p className="eyebrow">{e.label}</p>
+                    <CopyButton value={e.address} />
                   </div>
-                  <CopyButton value={e.address} />
+                  <a href={`mailto:${e.address}`} className="link-underline w-fit break-all font-display text-[clamp(1.2rem,2vw,1.6rem)] tracking-tight hover:text-lime">
+                    {e.address}
+                  </a>
                 </li>
               ))}
             </ul>
 
-            <ul className="mt-10 flex flex-wrap gap-3">
+            <ul className="mt-6 flex flex-wrap gap-3">
               {contact.profiles.map((p) => (
                 <li key={p.handle} data-reveal>
                   <Magnetic strength={0.2}>
@@ -74,6 +75,7 @@ export function Contact() {
                         <span className="ml-2 text-mute">{p.note}</span>
                       </span>
                       <span aria-hidden className="text-mute transition-colors group-hover:text-lime">↗</span>
+                      <span className="sr-only">(opens in a new tab)</span>
                     </a>
                   </Magnetic>
                 </li>
@@ -81,7 +83,7 @@ export function Contact() {
             </ul>
           </div>
 
-          <figure data-reveal className="relative mx-auto w-[min(78%,22rem)] md:col-span-4 md:col-start-9 md:mt-6 md:w-full">
+          <figure data-reveal className="relative mx-auto w-[min(78%,22rem)] md:col-span-4 md:col-start-9 md:mt-4 md:w-full">
             <div className="photo-reveal relative aspect-[4/5] rotate-[2.5deg] overflow-hidden rounded-[2px] bg-ink-3 shadow-[0_40px_100px_-30px_var(--shadow-deep)] ring-1 ring-ivory/10 transition-transform duration-700 ease-[var(--ease-out-expo)] hover:rotate-0">
               <Image
                 src={selfie}
@@ -96,6 +98,24 @@ export function Contact() {
             </figcaption>
           </figure>
         </div>
+
+        {/* The closing line: the motto once, over a scale whose marks keep
+            being made, one after another. */}
+        <InView className="motto mt-[var(--block-y)] border-t border-line pt-12 md:pt-16">
+          <figure>
+            <blockquote>
+              <p className="font-display text-[clamp(2rem,5.4vw,5rem)] font-[350] italic leading-[1.02] tracking-[-0.025em]">
+                <span className="text-lime">Repetition</span> is the law of lasting effect.
+              </p>
+            </blockquote>
+            <div aria-hidden className="tally mt-8 flex h-6 items-end gap-[clamp(4px,1.2vw,14px)]">
+              {Array.from({ length: TICKS }, (_, i) => (
+                <span key={i} style={{ "--k": i } as React.CSSProperties} className={i % 8 === 0 ? "h-6" : i % 4 === 0 ? "h-4" : "h-2.5"} />
+              ))}
+            </div>
+            <figcaption className="eyebrow mt-5">The rule I work by: in learning, in code, in everything I ship.</figcaption>
+          </figure>
+        </InView>
       </div>
     </section>
   );

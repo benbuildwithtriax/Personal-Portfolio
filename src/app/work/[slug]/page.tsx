@@ -6,10 +6,9 @@ import { ViewTransition } from "react";
 
 import { getProject, projects, type Project } from "@/content/projects";
 import { site } from "@/content/site";
-import { ProjectVisual } from "@/components/work/ProjectVisual";
+import { CaseLead, CaseFeature } from "@/components/work/case/CaseShowcase";
 import { BrowserFrame } from "@/components/visuals/BrowserFrame";
 import { PhoneFrame } from "@/components/visuals/PhoneFrame";
-import { StreakDemo } from "@/components/visuals/StreakDemo";
 import { SplitText } from "@/components/ui/SplitText";
 
 export function generateStaticParams() {
@@ -47,8 +46,8 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   const next = projects[(i + 1) % projects.length];
 
   const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": project.id === "studio" ? "CreativeWork" : "SoftwareSourceCode",
+"@context": "https://schema.org",
+"@type": project.id === "studio" ? "CreativeWork" : "SoftwareSourceCode",
     name: project.title,
     description: project.summary,
     url: `${site.url}/work/${project.slug}`,
@@ -126,22 +125,9 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             </dl>
           </header>
 
-          <div data-reveal className="container-x mt-16 md:mt-24">
-            <ProjectVisual project={project} />
-          </div>
+          <CaseLead project={project} />
 
-          {project.id === "habits" && (
-            <section aria-labelledby="streak-title" className="container-x mt-10">
-              <h2 id="streak-title" className="sr-only">
-                Interactive streak calculation
-              </h2>
-              <div data-reveal>
-                <StreakDemo />
-              </div>
-            </section>
-          )}
-
-          <section aria-labelledby="overview-title" className="container-x mt-28 grid gap-8 md:mt-36 md:grid-cols-12">
+          <section aria-labelledby="overview-title" className="container-x mt-[var(--block-y)] grid gap-8 md:grid-cols-12">
             <h2 id="overview-title" className="eyebrow md:col-span-3 md:pt-2">
               Overview
             </h2>
@@ -162,7 +148,9 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             </div>
           </section>
 
-          <section aria-labelledby="decisions-title" className="container-x mt-28 md:mt-36">
+          <CaseFeature project={project} />
+
+          <section aria-labelledby="decisions-title" className="container-x mt-[var(--block-y)]">
             <div className="grid gap-8 md:grid-cols-12">
               <p className="eyebrow md:col-span-3 md:pt-4">Engineering decisions</p>
               <SplitText
@@ -189,7 +177,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             </ol>
           </section>
 
-          <section aria-labelledby="evidence-title" className="mt-28 border-y border-line bg-ink-2 py-20 md:mt-36 md:py-28">
+          <section id="evidence" aria-labelledby="evidence-title" className="scroll-mt-[var(--nav-h)] mt-[var(--block-y)] border-y border-line bg-ink-2 py-[calc(var(--block-y)*0.8)]">
             <div className="container-x">
               <h2 id="evidence-title" className="eyebrow">
                 Evidence
@@ -215,9 +203,9 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             </div>
           </section>
 
-          {project.shots.length > 0 && <Gallery project={project} />}
+          {project.id === "website" && <Gallery project={project} />}
 
-          <section aria-labelledby="stack-title" className="container-x mt-28 grid gap-8 md:mt-36 md:grid-cols-12">
+          <section aria-labelledby="stack-title" className="container-x mt-[var(--block-y)] grid gap-8 md:grid-cols-12">
             <h2 id="stack-title" className="eyebrow md:col-span-3 md:pt-2">
               Stack
             </h2>
@@ -244,7 +232,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             </ul>
           </section>
 
-          <nav aria-label="Next project" className="mt-28 border-t border-line md:mt-36">
+          <nav aria-label="Next project" className="mt-[var(--block-y)] border-t border-line">
             <Link
               href={`/work/${next.slug}`}
               prefetch
@@ -282,12 +270,13 @@ function Meta({ label, children }: { label: string; children: React.ReactNode })
 
 function Gallery({ project }: { project: Project }) {
   const desktop = project.shots.filter((s) => s.device === "desktop");
-  const mobile = project.shots.filter((s) => s.device === "mobile");
+  // Phone captures are shown in the viewer at the top of the page.
+  const mobile = project.id === "website" ? [] : project.shots.filter((s) => s.device === "mobile");
   const stills = project.shots.filter((s) => s.device === "still");
   const url = project.id === "website" ? "triax.com.ng" : "127.0.0.1:5500 · local demo data";
 
   return (
-    <section aria-labelledby="gallery-title" className="container-x mt-28 md:mt-36">
+    <section aria-labelledby="gallery-title" className="container-x mt-[var(--block-y)]">
       <div className="grid gap-8 md:grid-cols-12">
         <h2 id="gallery-title" className="eyebrow md:col-span-3 md:pt-2">
           {stills.length ? "Frames from the studio" : "Real screens"}

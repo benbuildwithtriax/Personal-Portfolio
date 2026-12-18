@@ -27,9 +27,15 @@ const chapters = [
   },
 ];
 
+const method = [
+  { name: "Change one variable", lab: "One reagent or condition at a time.", code: "One decision per change, so its effect can be seen." },
+  { name: "Measure", lab: "Record what happens.", code: "An evaluation set, a test suite, a lab performance run." },
+  { name: "Repeat", lab: "Until the result holds.", code: "Until the numbers hold, then build again." },
+];
+
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative py-28 md:py-40">
+    <section id="about" aria-labelledby="about-title" className="relative py-[var(--section-y)]">
       <div className="container-x">
         <SectionHeader
           index="01"
@@ -79,20 +85,33 @@ export function About() {
             ))}
           </ol>
 
-          <blockquote
-            data-reveal
-            className="relative md:col-span-6 md:col-start-7 md:mt-8"
-          >
-            <span aria-hidden className="absolute -left-2 -top-10 font-display text-8xl leading-none text-lime/30">
-              &ldquo;
-            </span>
-            <p className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-[350] italic leading-[1.15] tracking-tight">
-              {site.motto}
-            </p>
-            <footer className="eyebrow mt-5">
-              The rule I work by: in learning, in code, in everything I ship.
-            </footer>
-          </blockquote>
+          {/* The method, carried from the lab into software. */}
+          <figure data-reveal className="md:col-span-6 md:col-start-7 md:mt-6">
+            <figcaption className="eyebrow">The method, carried over</figcaption>
+            <ol className="relative mt-5 grid grid-cols-3 border-y border-line">
+              {method.map((step, i) => (
+                <li key={step.name} className="border-line py-5 pr-3 [&:not(:first-child)]:border-l [&:not(:first-child)]:pl-4">
+                  <p className="font-mono text-[10px] text-lime">0{i + 1}</p>
+                  <p className="mt-2 font-display text-[1.35rem] leading-tight tracking-tight md:text-2xl">{step.name}</p>
+                  <dl className="mt-3 space-y-2 text-[12.5px] leading-snug">
+                    <div>
+                      <dt className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-mute">Lab</dt>
+                      <dd className="text-ivory-2">{step.lab}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-mute">Code</dt>
+                      <dd className="text-ivory-2">{step.code}</dd>
+                    </div>
+                  </dl>
+                </li>
+              ))}
+            </ol>
+            {/* The loop back to the start. */}
+            <svg aria-hidden viewBox="0 0 600 26" preserveAspectRatio="none" className="mt-1 h-6 w-full">
+              <path d="M560 2 C 560 20, 560 22, 540 22 L 60 22 C 40 22, 40 20, 40 6" className="flow-dash fill-none stroke-lime/60" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+              <path d="M35 10 L40 3 L45 10" className="fill-none stroke-lime/60" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+            </svg>
+          </figure>
         </div>
       </div>
     </section>

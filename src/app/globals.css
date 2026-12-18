@@ -33,6 +33,9 @@
   color-scheme: dark;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --nav-h: 4.5rem;
+  /* Vertical rhythm: one scale for sections and for blocks inside them. */
+  --section-y: clamp(5.5rem, 10vw, 8.5rem);
+  --block-y: clamp(4rem, 7.5vw, 6.5rem);
   --shadow-deep: rgb(0 0 0 / 0.9);
   --grain-opacity: 0.045;
   --grain-filter: none;
@@ -121,7 +124,6 @@ a {
 .font-display {
   font-family: var(--font-display);
   font-optical-sizing: auto;
-  font-variation-settings: "SOFT" 50;
   letter-spacing: -0.02em;
 }
 
@@ -201,10 +203,10 @@ a {
 }
 @keyframes weight-shift {
   from {
-    font-variation-settings: "wght" 250, "SOFT" 100;
+    font-variation-settings: "wght" 250;
   }
   to {
-    font-variation-settings: "wght" 520, "SOFT" 0;
+    font-variation-settings: "wght" 520;
   }
 }
 
@@ -400,61 +402,6 @@ a {
   100% { top: calc(100% - 1.5rem); opacity: 0; }
 }
 
-/* Contact: the motto, repeated, settling into one sharp line. */
-.converge {
-  display: grid;
-  --step: 2.08em;
-  --echoes: 2;
-}
-@media (min-width: 48rem) {
-  .converge {
-    --step: 0.98em;
-    --echoes: 5;
-  }
-  .converge-line {
-    white-space: nowrap;
-  }
-}
-@media (max-width: 47.99rem) {
-  .converge-line:nth-child(-n + 3) {
-    display: none;
-  }
-}
-.converge-line {
-  grid-area: 1 / 1;
-  transform: translate3d(0, calc(var(--n) * var(--step) * -1), 0);
-  opacity: calc(0.1 + (1 - var(--n) / var(--echoes)) * 0.5);
-  filter: blur(calc(var(--n) * 1.1px));
-  color: var(--color-ivory);
-  transition:
-    transform 1.6s var(--ease-out-expo),
-    opacity 1.6s var(--ease-out-expo),
-    filter 1.6s var(--ease-out-expo);
-  transition-delay: calc(var(--n) * 90ms);
-}
-.converge-line:last-child {
-  opacity: 1;
-  filter: none;
-  color: var(--color-ivory);
-}
-.js .converge:not([data-revealed]) .converge-line {
-  transform: translate3d(0, calc(var(--n) * -1.6em), 0);
-  opacity: 0;
-  filter: blur(12px);
-}
-.converge {
-  padding-top: calc(var(--echoes) * var(--step));
-}
-
-/* Without motion the echoes are only visual noise: show the motto once. */
-@media (prefers-reduced-motion: reduce) {
-  .converge {
-    --echoes: 0;
-  }
-  .converge-line:not(:last-child) {
-    display: none;
-  }
-}
 
 
 /* ------------------------------------------------------------------
@@ -491,4 +438,259 @@ html[data-theme-switch="off"]::view-transition-old(root) {
   background-size: 4px 5px;
   background-position: 50% 100%;
   background-repeat: repeat-y;
+}
+
+/* ------------------------------------------------------------------
+   Hero: headline focus-in, crop marks and the measurement callout
+   ------------------------------------------------------------------ */
+.hero-word {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-word {
+    animation: hero-focus 1.2s var(--ease-out-expo) both;
+    animation-delay: calc(80ms + var(--w, 0) * 90ms);
+  }
+  .crop-marks > span {
+    animation: crop-in 0.9s var(--ease-out-expo) 0.7s both;
+  }
+  .measure-line {
+    transform-origin: left;
+    animation: measure-draw 0.55s var(--ease-out-expo) both;
+  }
+  .measure-read {
+    animation: measure-read 0.6s var(--ease-out-expo) 0.12s both;
+  }
+  .measure-timer {
+    animation-name: measure-timer;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+}
+@keyframes hero-focus {
+  from {
+    filter: blur(14px);
+    transform: translate3d(0, 0.16em, 0);
+    opacity: 0.35;
+  }
+}
+@keyframes measure-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes measure-read {
+  from {
+    opacity: 0;
+    transform: translate3d(0.5rem, 0, 0);
+  }
+}
+@keyframes measure-timer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes crop-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+.crop-marks > span {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--color-line-strong);
+  border-style: solid;
+  border-width: 0;
+}
+.crop-marks > span:nth-child(1) { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.crop-marks > span:nth-child(2) { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+.crop-marks > span:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+.crop-marks > span:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+
+/* Agent flow: panel content settles in when a stage is selected. */
+@media (prefers-reduced-motion: no-preference) {
+  .flow-panel {
+    animation: measure-read 0.5s var(--ease-out-expo) both;
+  }
+}
+
+/* Browser previews that scroll through the captured page while on screen. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-active] .frame-autoscroll {
+    animation: frame-scroll 18s var(--ease-in-out-quart) 1s infinite alternate;
+  }
+  [data-active] .group\/frame:hover .frame-autoscroll,
+  [data-active] .group\/frame:focus-visible .frame-autoscroll {
+    animation-play-state: paused;
+  }
+}
+@keyframes frame-scroll {
+  0%,
+  10% {
+    transform: translate3d(0, 0, 0);
+  }
+  90%,
+  100% {
+    transform: translate3d(0, calc(-100% + 62.5cqw), 0);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Project stage (home, desktop)
+   ------------------------------------------------------------------ */
+.stage-copy {
+  transition:
+    opacity 0.6s var(--ease-out-expo),
+    transform 0.8s var(--ease-out-expo);
+}
+.stage-copy[data-state="on"] {
+  transition-delay: 0.18s;
+}
+.stage-copy:not([data-state="on"]) {
+  opacity: 0;
+  pointer-events: none;
+}
+.stage-copy[data-state="next"] {
+  transform: translate3d(0, 2.5rem, 0);
+}
+.stage-copy[data-state="past"] {
+  transform: translate3d(0, -2.5rem, 0);
+}
+.stage-visual {
+  transition: clip-path 1s var(--ease-in-out-quart);
+  clip-path: inset(-10% -10% -10% -10%);
+}
+.stage-visual[data-state="next"] {
+  clip-path: inset(110% -10% -10% -10%);
+}
+.stage-visual[data-state="past"] {
+  clip-path: inset(-10% -10% 110% -10%);
+}
+.stage-visual-inner {
+  transition: transform 1.2s var(--ease-out-expo);
+}
+.stage-visual:not([data-state="on"]) .stage-visual-inner {
+  transform: scale(0.94) translate3d(0, 3%, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-copy,
+  .stage-visual,
+  .stage-visual-inner {
+    transition: none;
+  }
+}
+
+/* Evidence map connectors draw from the skill to each project. */
+.evidence-link {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .evidence-link {
+    animation: link-draw 0.7s var(--ease-out-expo) both;
+  }
+}
+@keyframes link-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* Contact: the scale beneath the motto. Marks are made one after another,
+   then the run starts again: repetition, drawn. Only while on screen. */
+.tally > span {
+  width: 1px;
+  background: var(--color-line-strong);
+  transform-origin: bottom;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .motto[data-active] .tally > span {
+    animation: tally 6.4s var(--ease-out-expo) infinite;
+    animation-delay: calc(var(--k) * 0.12s);
+  }
+}
+@keyframes tally {
+  0% {
+    background: var(--color-line-strong);
+    transform: scaleY(0.25);
+  }
+  6%,
+  70% {
+    background: var(--color-lime);
+    transform: scaleY(1);
+  }
+  100% {
+    background: var(--color-line-strong);
+    transform: scaleY(1);
+  }
+}
+
+/* Case studies: measurement bars, drawn like a reading being taken. Each bar
+   carries its value in --v (0..1). They draw while on screen. */
+.meter > i {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  transform: scaleX(var(--v));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .meter > i {
+    transform: scaleX(0);
+    transition: transform 1.3s var(--ease-out-expo);
+    transition-delay: calc(var(--d, 0) * 90ms + 120ms);
+  }
+  .js [data-active] .meter > i {
+    transform: scaleX(var(--v));
+  }
+}
+
+/* Studio pipeline: the rail fills stage by stage while on screen. */
+.pipeline-rail-fill {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .pipeline-rail-fill {
+    transform: scaleX(0);
+    transition: transform 2.4s var(--ease-in-out-quart) 0.2s;
+  }
+  .js [data-active] .pipeline-rail-fill {
+    transform: scaleX(1);
+  }
+  .js .pipeline-node {
+    transition: box-shadow 0.6s ease;
+    transition-delay: calc(var(--k) * 0.26s + 0.2s);
+  }
+  .js [data-active] .pipeline-node {
+    box-shadow: 0 0 0 5px color-mix(in oklab, var(--color-lime) 14%, transparent);
+  }
+}
+
+/* Sequence diagrams: each message is drawn in turn while on screen. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .sequence .seq-line {
+    transform: scaleX(0);
+    transition: transform 0.7s var(--ease-out-expo);
+    transition-delay: calc(var(--k) * 140ms + 150ms);
+  }
+  .js .sequence[data-active] .seq-line {
+    transform: scaleX(1);
+  }
+}
+
+/* Walkthrough: each new screen settles in. */
+@media (prefers-reduced-motion: no-preference) {
+  .walk-frame {
+    animation: walk-in 0.6s var(--ease-out-expo);
+  }
+}
+@keyframes walk-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
 }
