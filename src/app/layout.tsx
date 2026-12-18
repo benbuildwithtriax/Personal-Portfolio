@@ -68,6 +68,7 @@ export const metadata: Metadata = {
     description: site.description,
   },
   robots: { index: true, follow: true },
+  verification: { google: "L7bu0v41SUH1umxdFQ5i8J2zNVdN5AvbpWKsXohaC3w" },
   formatDetection: { telephone: false },
 };
 
