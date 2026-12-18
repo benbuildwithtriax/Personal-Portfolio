@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ben Okwulu: portfolio
 
-## Getting Started
+A personal software engineering portfolio: one long home page (hero, about, expertise, projects, journey, contact) and a case study for each of five projects.
 
-First, run the development server:
+Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4 and Motion. Every page is prerendered at build time.
+
+## Run it locally
+
+Requires Node.js 20.9 or later.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+To run a production build:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`npm run lint` runs ESLint. `npx tsc --noEmit` type-checks the project.
 
-## Learn More
+## Where things live
 
-To learn more about Next.js, take a look at the following resources:
+| Path | What it holds |
+| --- | --- |
+| `src/content/` | All the copy and data: `site.ts` (name, role, contact, nav), `projects.ts` (the five case studies), `expertise.ts` (the skills matrix), `journey.ts` (the timeline). |
+| `src/assets/` | Photos, project screenshots and stills, and the fonts used for social cards. |
+| `src/app/` | Routes, metadata, `sitemap.ts`, `robots.ts`, `manifest.ts` and the Open Graph images. |
+| `src/components/` | Sections, project visuals, the hero canvas and the UI primitives. |
+| `scripts/` | Playwright scripts: screenshot capture (`capture-*.mjs`), visual review (`review.mjs`) and accessibility checks (`a11y.mjs`). |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Most edits are content edits in `src/content/`: the pages render from those files.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Adding a profile link later
 
-## Deploy on Vercel
+Add it to `contact.profiles` in `src/content/site.ts`. To include it in search-engine data, add it to the `sameAs` list in `src/app/layout.tsx`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Checks
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+With a production server running on port 3100 (`npx next start -p 3100`):
+
+```bash
+node scripts/a11y.mjs http://localhost:3100
+```
+
+This runs axe (WCAG 2.2 A and AA rules) on every page, both with normal motion and with reduced motion. It also checks every internal link and image.
+
+## Deploying to Vercel
+
+1. Push the project to a GitHub repository. A private one is fine.
+2. In Vercel, choose **Add New → Project** and import the repository. The defaults are correct: framework Next.js, build command `next build`.
+3. Under **Environment Variables**, set `NEXT_PUBLIC_SITE_URL` to the final address, such as `https://benokwulu.com`. Do not add a trailing slash.
+   - The canonical URLs, sitemap, robots file and social-card links are all built from this value.
+   - If it is not set, Vercel's production domain is used instead.
+4. Deploy. To use a custom domain, add it under **Settings → Domains**, update `NEXT_PUBLIC_SITE_URL` to match, and redeploy.
+
+## Content notes
+
+- **Screenshots.** The project screenshots are real.
+  - Triax website: captured from the live site.
+  - Tech Shop: captured from a local run against demo data.
+  - Studio: frames rendered by the studio's own engine.
+- **Claims.** Figures quoted in the case studies come from the source repositories, such as test counts, evaluation results and performance measurements.
+- **Private code.** Private repositories are described but not linked.
+- **Fonts.** The social-card fonts (Fraunces, JetBrains Mono) are under the SIL Open Font License; the licence files are in `src/assets/og/`.
