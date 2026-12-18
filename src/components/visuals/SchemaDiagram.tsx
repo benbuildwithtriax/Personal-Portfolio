@@ -136,31 +136,31 @@ export function SchemaDiagram() {
           const accent = "accent" in r && r.accent;
           return (
             <g key={i}>
-              <path d={d} fill="none" stroke={accent ? "#c8f25a" : "rgba(236,231,221,0.28)"} strokeWidth={1.25} />
-              <path d={d} fill="none" stroke={accent ? "#c8f25a" : "rgba(236,231,221,0.55)"} strokeWidth={1.25} className="flow-dash" opacity={0.6} />
+              <path d={d} fill="none" strokeWidth={1.25} className={accent ? "stroke-lime" : "stroke-ivory/30"} />
+              <path d={d} fill="none" strokeWidth={1.25} className={`flow-dash ${accent ? "stroke-lime" : "stroke-ivory/55"}`} opacity={0.6} />
             </g>
           );
         })}
-        <text x={612} y={238} fill="#c8f25a" fontSize={11} fontFamily="var(--font-mono)">
+        <text x={612} y={238} className="fill-lime" fontSize={11} fontFamily="var(--font-mono)">
           composite FK
         </text>
-        <text x={612} y={252} fill="#8f8b83" fontSize={10} fontFamily="var(--font-mono)">
+        <text x={612} y={252} className="fill-mute" fontSize={10} fontFamily="var(--font-mono)">
           (category_id, user_id)
         </text>
 
         {tables.map((t) => (
           <g key={t.name}>
-            <rect x={t.x} y={t.y} width={W} height={height(t)} rx={3} fill="#131417" stroke={t.accent ? "#c8f25a" : "rgba(236,231,221,0.22)"} />
-            <rect x={t.x} y={t.y} width={W} height={HEAD - 6} rx={3} fill={t.accent ? "rgba(200,242,90,0.1)" : "rgba(236,231,221,0.04)"} />
-            <text x={t.x + 14} y={t.y + 19} fill="#ece7dd" fontSize={13} fontFamily="var(--font-mono)" fontWeight={500}>
+            <rect x={t.x} y={t.y} width={W} height={height(t)} rx={3} className={`fill-ink-2 ${t.accent ? "stroke-lime" : "stroke-ivory/25"}`} />
+            <rect x={t.x} y={t.y} width={W} height={HEAD - 6} rx={3} className={t.accent ? "fill-lime/10" : "fill-ivory/5"} />
+            <text x={t.x + 14} y={t.y + 19} className="fill-ivory" fontSize={13} fontFamily="var(--font-mono)" fontWeight={500}>
               {t.name}
             </text>
             {t.cols.map((c, i) => (
               <g key={c.name}>
-                <text x={t.x + 14} y={rowY(t, i)} fill="#ece7dd" fontSize={11.5} fontFamily="var(--font-mono)">
+                <text x={t.x + 14} y={rowY(t, i)} className="fill-ivory" fontSize={11.5} fontFamily="var(--font-mono)">
                   {c.name}
                 </text>
-                <text x={t.x + W - 14} y={rowY(t, i)} fill="#8f8b83" fontSize={10} fontFamily="var(--font-mono)" textAnchor="end">
+                <text x={t.x + W - 14} y={rowY(t, i)} className="fill-mute" fontSize={10} fontFamily="var(--font-mono)" textAnchor="end">
                   {c.tag ? `${c.type} · ${c.tag}` : c.type}
                 </text>
               </g>

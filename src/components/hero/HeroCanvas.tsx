@@ -116,6 +116,21 @@ export function HeroCanvas({ targetId }: { targetId: string }) {
     let frame = 0;
     let visible = true;
     let pulses: { e: number; p: number; speed: number }[] = [];
+    // Colours come from the theme tokens, as "r,g,b" for rgba() strings.
+    let pal = { fg: "236,231,221", accent: "200,242,90", mute: "143,139,131" };
+    function readPalette() {
+      const cs = getComputedStyle(document.documentElement);
+      const rgb = (name: string, fallback: string) => {
+        const hex = cs.getPropertyValue(name).trim().replace("#", "");
+        if (!/^[0-9a-f]{6}$/i.test(hex)) return fallback;
+        return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(",");
+      };
+      pal = {
+        fg: rgb("--color-ivory", pal.fg),
+        accent: rgb("--color-lime", pal.accent),
+        mute: rgb("--color-mute", pal.mute),
+      };
+    }
 
     function build() {
       const rect = canvas!.getBoundingClientRect();
@@ -249,7 +264,7 @@ export function HeroCanvas({ targetId }: { targetId: string }) {
       const latticeAlpha = (1 - m) * 0.16 * intro;
       if (latticeAlpha > 0.005) {
         ctx!.lineWidth = 1;
-        ctx!.strokeStyle = `rgba(236,231,221,${latticeAlpha})`;
+        ctx!.strokeStyle = `rgba(${pal.fg},${latticeAlpha})`;
         ctx!.beginPath();
         for (const e of latticeEdges) {
           ctx!.moveTo(px[e.a], py[e.a]);
@@ -270,7 +285,7 @@ export function HeroCanvas({ targetId }: { targetId: string }) {
       // System-graph edges fade in.
       const graphAlpha = m * 0.22;
       if (graphAlpha > 0.005) {
-        ctx!.strokeStyle = `rgba(236,231,221,${graphAlpha})`;
+        ctx!.strokeStyle = `rgba(${pal.fg},${graphAlpha})`;
         ctx!.beginPath();
         for (const e of graphEdges) {
           const ax = px[e.a], ay = py[e.a], bx = px[e.b], by = py[e.b];
@@ -282,7 +297,7 @@ export function HeroCanvas({ targetId }: { targetId: string }) {
 
         // Signals travelling through the system.
         if (!reduce && m > 0.6) {
-          ctx!.fillStyle = `rgba(200,242,90,${(m - 0.6) * 2.2})`;
+          ctx!.fillStyle = `rgba(${pal.accent},${(m - 0.6) * 2.2})`;
           for (const p of pulses) {
             p.p = (p.p + p.speed) % 1;
             const e = graphEdges[p.e];
@@ -301,7 +316,7 @@ export function HeroCanvas({ targetId }: { targetId: string }) {
         // Layer labels.
         ctx!.font = "500 10px ui-monospace, SFMono-Regular, Menlo, monospace";
         ctx!.textAlign = "center";
-        ctx!.fillStyle = `rgba(143,139,131,${clamp((m - 0.55) * 2.5)})`;
+        ctx!.fillStyle = `rgba(${pal.mute},${clamp((m - 0.55) * 2.5)})`;
         const labelY = graphTop - 36;
         LAYERS.forEach((label, i) => ctx!.fillText(label.toUpperCase(), layerX[i], labelY));
       }
@@ -310,7 +325,7 @@ export function HeroCanvas({ targetId }: { targetId: string }) {
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         const a = n.accent ? 0.95 : 0.5 + 0.2 * m;
-        ctx!.fillStyle = n.accent ? `rgba(200,242,90,${a * intro})` : `rgba(236,231,221,${a * intro})`;
+        ctx!.fillStyle = n.accent ? `rgba(${pal.accent},${a * intro})` : `rgba(${pal.fg},${a * intro})`;
         ctx!.beginPath();
         ctx!.arc(px[i], py[i], n.r + (n.accent ? 0.6 : 0) + m * 0.6, 0, Math.PI * 2);
         ctx!.fill();
@@ -327,6 +342,7 @@ export function HeroCanvas({ targetId }: { targetId: string }) {
       if (!frame && visible) frame = requestAnimationFrame(loop);
     };
 
+    readPalette();
     build();
     readScroll();
     start = performance.now();
@@ -351,6 +367,11 @@ export function HeroCanvas({ targetId }: { targetId: string }) {
       if (visible) kick();
     };
     const onScroll = () => readScroll();
+    const onTheme = () => {
+      readPalette();
+      if (reduce) draw(performance.now());
+      else kick();
+    };
     const onMove = (e: PointerEvent) => {
       const r = canvas.getBoundingClientRect();
       pointer = { x: e.clientX - r.left, y: e.clientY - r.top, active: true };
@@ -361,6 +382,7 @@ export function HeroCanvas({ targetId }: { targetId: string }) {
 
     document.addEventListener("visibilitychange", onVis);
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("themechange", onTheme);
     if (fine && !reduce) {
       window.addEventListener("pointermove", onMove, { passive: true });
       document.documentElement.addEventListener("pointerleave", onLeave);
@@ -372,6 +394,7 @@ export function HeroCanvas({ targetId }: { targetId: string }) {
       io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("themechange", onTheme);
       window.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("pointerleave", onLeave);
     };

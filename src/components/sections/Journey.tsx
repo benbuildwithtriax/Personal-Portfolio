@@ -62,7 +62,7 @@ export function Journey() {
                 />
                 {isProject && (
                   <svg aria-hidden viewBox="0 0 40 28" className="absolute left-[11px] top-[7px] hidden h-7 w-10 md:left-[calc(11.5rem+6px)] md:block">
-                    <path d="M0 1 C 18 1, 22 14, 40 14" fill="none" stroke="rgba(200,242,90,0.45)" strokeWidth="1" />
+                    <path d="M0 1 C 18 1, 22 14, 40 14" fill="none" className="stroke-lime/45" strokeWidth="1" />
                   </svg>
                 )}
                 <div className="md:pl-14">

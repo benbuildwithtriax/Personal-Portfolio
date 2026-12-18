@@ -82,7 +82,7 @@ export function Contact() {
           </div>
 
           <figure data-reveal className="relative mx-auto w-[min(78%,22rem)] md:col-span-4 md:col-start-9 md:mt-6 md:w-full">
-            <div className="photo-reveal relative aspect-[4/5] rotate-[2.5deg] overflow-hidden rounded-[2px] bg-ink-3 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)] ring-1 ring-ivory/10 transition-transform duration-700 ease-[var(--ease-out-expo)] hover:rotate-0">
+            <div className="photo-reveal relative aspect-[4/5] rotate-[2.5deg] overflow-hidden rounded-[2px] bg-ink-3 shadow-[0_40px_100px_-30px_var(--shadow-deep)] ring-1 ring-ivory/10 transition-transform duration-700 ease-[var(--ease-out-expo)] hover:rotate-0">
               <Image
                 src={selfie}
                 alt="Ben Okwulu in a white MyKaab T-shirt and green-tinted glasses"

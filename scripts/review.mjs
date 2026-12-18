@@ -3,6 +3,8 @@ import { chromium } from '@playwright/test';
 const [, , out, base = 'http://localhost:3100', width = '1440', height = '900', path = '/', tag = 'd'] = process.argv;
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: +width, height: +height }, deviceScaleFactor: 1 });
+// THEME=light previews the light theme (as if the visitor had chosen it).
+if (process.env.THEME === 'light') await ctx.addInitScript(() => localStorage.setItem('theme', 'light'));
 const page = await ctx.newPage();
 const errors = [];
 page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errors.push(`${m.type()}: ${m.text()}`); });

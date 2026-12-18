@@ -7,6 +7,8 @@ import { useEffect, useRef, useState } from "react";
 
 import { nav, site } from "@/content/site";
 
+import { ThemeLamp } from "./ThemeLamp";
+
 export function SiteNav() {
   const pathname = usePathname();
   const isHome = pathname === "/";
@@ -145,35 +147,39 @@ export function SiteNav() {
           ))}
         </ul>
 
-        <a
-          href={`mailto:${"benokwulu@gmail.com"}`}
-          className="hidden rounded-full border border-line-strong px-4 py-2 text-sm transition-colors duration-300 hover:border-lime hover:text-lime md:inline-block"
-        >
-          Say hello
-        </a>
+        <div className="flex items-center gap-4 md:gap-6">
+          <ThemeLamp />
 
-        <button
-          ref={toggleRef}
-          type="button"
-          className="relative z-10 -mr-2 grid size-11 place-items-center md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={() => setOpen((o) => !o)}
-        >
-          <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-          <span aria-hidden className="relative block h-3 w-6">
-            <span
-              className={`absolute left-0 h-px w-6 bg-ivory transition-transform duration-500 ease-[var(--ease-out-expo)] ${
-                open ? "top-1.5 rotate-45" : "top-0"
-              }`}
-            />
-            <span
-              className={`absolute left-0 h-px bg-ivory transition-all duration-500 ease-[var(--ease-out-expo)] ${
-                open ? "top-1.5 w-6 -rotate-45" : "top-3 w-4"
-              }`}
-            />
-          </span>
-        </button>
+          <a
+            href={`mailto:${"benokwulu@gmail.com"}`}
+            className="hidden rounded-full border border-line-strong px-4 py-2 text-sm transition-colors duration-300 hover:border-lime hover:text-lime md:inline-block"
+          >
+            Say hello
+          </a>
+
+          <button
+            ref={toggleRef}
+            type="button"
+            className="relative z-10 -mr-2 grid size-11 place-items-center md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((o) => !o)}
+          >
+            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+            <span aria-hidden className="relative block h-3 w-6">
+              <span
+                className={`absolute left-0 h-px w-6 bg-ivory transition-transform duration-500 ease-[var(--ease-out-expo)] ${
+                  open ? "top-1.5 rotate-45" : "top-0"
+                }`}
+              />
+              <span
+                className={`absolute left-0 h-px bg-ivory transition-all duration-500 ease-[var(--ease-out-expo)] ${
+                  open ? "top-1.5 w-6 -rotate-45" : "top-3 w-4"
+                }`}
+              />
+            </span>
+          </button>
+        </div>
       </nav>
 
       <AnimatePresence>

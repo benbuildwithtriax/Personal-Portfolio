@@ -20,12 +20,12 @@ export function BrowserFrame({
   sizes?: string;
 }) {
   return (
-    <div className="overflow-hidden rounded-md border border-line-strong bg-ink-3 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)]">
+    <div className="overflow-hidden rounded-md border border-line-strong bg-ink-3 shadow-[0_40px_120px_-40px_var(--shadow-deep)]">
       <div className="flex h-9 items-center gap-2 border-b border-line px-3.5">
         <span className="size-2.5 rounded-full bg-ivory/20" />
         <span className="size-2.5 rounded-full bg-ivory/20" />
         <span className="size-2.5 rounded-full bg-ivory/20" />
-        <span className="ml-3 flex-1 truncate rounded-sm bg-ink-4 px-3 py-1 text-center font-mono text-[11px] text-ivory-2/80">
+        <span className="ml-3 flex-1 truncate rounded-sm bg-ink-4 px-3 py-1 text-center font-mono text-[11px] text-ivory-2">
           {url}
         </span>
       </div>

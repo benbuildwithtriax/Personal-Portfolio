@@ -26,7 +26,7 @@ export function Hero() {
         {/* Soft vignette so text stays legible over the lattice. */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_60%,rgba(13,14,16,0.85),transparent_60%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_60%,color-mix(in_oklab,var(--color-ink)_85%,transparent),transparent_60%)]"
         />
 
         <div className="container-x relative flex h-full flex-col justify-end pb-[max(2.5rem,7vh)] pt-[calc(var(--nav-h)+2rem)] md:justify-center md:pb-0">

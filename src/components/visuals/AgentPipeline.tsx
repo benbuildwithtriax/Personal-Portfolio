@@ -47,7 +47,7 @@ export function AgentPipeline({ compact = false }: { compact?: boolean }) {
       <ol className="relative grid gap-0 lg:grid-cols-5 lg:gap-3">
         {/* Connector: vertical on small screens, horizontal on large. */}
         <span aria-hidden className="absolute bottom-6 left-[7px] top-6 w-px bg-line-strong lg:bottom-auto lg:left-6 lg:right-6 lg:top-[7px] lg:h-px lg:w-auto" />
-        <span aria-hidden className="pipe-dot absolute left-[4px] top-6 size-[7px] rounded-full bg-lime shadow-[0_0_12px_rgba(200,242,90,0.8)] lg:left-6 lg:top-[4px]" />
+        <span aria-hidden className="pipe-dot absolute left-[4px] top-6 size-[7px] rounded-full bg-lime shadow-[0_0_12px_color-mix(in_oklab,var(--color-lime)_80%,transparent)] lg:left-6 lg:top-[4px]" />
 
         {stages.map((s, i) => (
           <li key={s.k} className="relative pb-6 pl-8 last:pb-0 lg:pb-0 lg:pl-0 lg:pt-8">

@@ -13,7 +13,7 @@ export function Storefront({ shots }: { shots: Shot[] }) {
       <div className="absolute right-0 top-[8%] w-[72%] -rotate-[1.5deg] overflow-hidden rounded-md border border-line opacity-70 transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover/store:translate-x-3 group-hover/store:-rotate-[3deg]">
         <Image src={cart.src} alt={cart.alt} placeholder="blur" sizes="40vw" className="h-auto w-full" />
       </div>
-      <div className="relative w-[86%] overflow-hidden rounded-md border border-line-strong shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover/store:-translate-y-1">
+      <div className="relative w-[86%] overflow-hidden rounded-md border border-line-strong shadow-[0_40px_120px_-40px_var(--shadow-deep)] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover/store:-translate-y-1">
         <Image src={catalog.src} alt={catalog.alt} placeholder="blur" sizes="(min-width: 1024px) 48vw, 85vw" className="h-auto w-full" />
       </div>
       <PhoneFrame

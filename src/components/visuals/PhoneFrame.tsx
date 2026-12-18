@@ -13,7 +13,7 @@ export function PhoneFrame({
 }) {
   return (
     <div
-      className={`overflow-hidden rounded-[1.6rem] border-[5px] border-ink-4 bg-ink-4 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] ring-1 ring-ivory/10 ${className}`}
+      className={`overflow-hidden rounded-[1.6rem] border-[5px] border-ink-4 bg-ink-4 shadow-[0_30px_80px_-20px_var(--shadow-deep)] ring-1 ring-ivory/10 ${className}`}
     >
       <Image
         src={src}

@@ -8,6 +8,7 @@ import { Cursor } from "@/components/ui/Cursor";
 import { Providers } from "@/components/ui/Providers";
 import { contact, site } from "@/content/site";
 import { projects } from "@/content/projects";
+import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -74,7 +75,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#0d0e10",
-  colorScheme: "dark",
+  colorScheme: "dark light",
 };
 
 const jsonLd = {
@@ -136,13 +137,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        {/* Marks JS as available before first paint so reveal styles never
-            hide content from visitors without JavaScript. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js')",
-          }}
-        />
+        {/* Before first paint: mark JS as available (so reveal styles never
+            hide content without it) and apply a remembered light theme. */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

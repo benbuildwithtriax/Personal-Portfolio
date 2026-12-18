@@ -6,6 +6,8 @@ const browser = await chromium.launch();
 let total = 0;
 for (const rm of ["no-preference", "reduce"]) {
   const ctx = await browser.newContext({ reducedMotion: rm, viewport: { width: 1280, height: 800 } });
+  // THEME=light scans the light theme.
+  if (process.env.THEME === "light") await ctx.addInitScript(() => localStorage.setItem("theme", "light"));
   const page = await ctx.newPage();
   for (const p of paths) {
     const res = await page.goto(base + p, { waitUntil: "networkidle" });

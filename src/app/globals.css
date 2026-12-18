@@ -33,6 +33,30 @@
   color-scheme: dark;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --nav-h: 4.5rem;
+  --shadow-deep: rgb(0 0 0 / 0.9);
+  --grain-opacity: 0.045;
+  --grain-filter: none;
+}
+
+/* Light: warm paper and graphite. Every pairing keeps WCAG AA contrast;
+   the accent darkens from lime to a deep olive so text stays readable. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-ink: #f4f0e8;
+  --color-ink-2: #ece7dc;
+  --color-ink-3: #e4ded1;
+  --color-ink-4: #d8d1c2;
+  --color-ivory: #15161a;
+  --color-ivory-2: #3d3e43;
+  --color-mute: #5f5b54;
+  --color-lime: #436a06;
+  --color-lime-deep: #365604;
+  --color-ember: #9c4219;
+  --color-line: rgb(21 22 26 / 0.12);
+  --color-line-strong: rgb(21 22 26 / 0.26);
+  --shadow-deep: rgb(70 52 24 / 0.3);
+  --grain-opacity: 0.06;
+  --grain-filter: invert(1);
 }
 
 /* ------------------------------------------------------------------
@@ -69,7 +93,8 @@ body::after {
   inset: -50%;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.045;
+  opacity: var(--grain-opacity);
+  filter: var(--grain-filter);
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
@@ -429,4 +454,41 @@ a {
   .converge-line:not(:last-child) {
     display: none;
   }
+}
+
+
+/* ------------------------------------------------------------------
+   Theme switch: the lamp's light spreads from its knob (see lib/theme)
+   ------------------------------------------------------------------ */
+html[data-theme-switch]::view-transition-old(root),
+html[data-theme-switch]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-theme-switch="on"]::view-transition-new(root),
+html[data-theme-switch="off"]::view-transition-old(root) {
+  z-index: 2;
+}
+/* The cursor rides above the switch instead of freezing in the snapshot. */
+.cursor-layer {
+  view-transition-name: cursor;
+}
+::view-transition-group(cursor),
+::view-transition-new(cursor) {
+  animation: none;
+}
+::view-transition-old(cursor) {
+  display: none;
+}
+
+/* ------------------------------------------------------------------
+   Lamp pull-chain
+   ------------------------------------------------------------------ */
+.lamp-chain {
+  /* A ball chain: beads drawn with a repeating radial gradient, anchored to
+     the bottom so they travel with the knob when it is pulled. */
+  background-image: radial-gradient(circle at 50% 50%, currentColor 1.35px, transparent 1.9px);
+  background-size: 4px 5px;
+  background-position: 50% 100%;
+  background-repeat: repeat-y;
 }
