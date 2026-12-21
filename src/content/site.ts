@@ -40,6 +40,12 @@ export const contact = {
       href: "https://github.com/benbuildwithtriax",
       note: "Work at Triax",
     },
+    {
+      label: "LinkedIn",
+      handle: "Benjamin Okwulu",
+      href: "https://www.linkedin.com/in/benjamin-okwulu-57ab7640b",
+      note: "LinkedIn",
+    },
   ],
 } as const;
 

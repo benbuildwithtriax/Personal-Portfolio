@@ -36,7 +36,7 @@ Most edits are content edits in `src/content/`: the pages render from those file
 
 ### Adding a profile link later
 
-Add it to `contact.profiles` in `src/content/site.ts`. To include it in search-engine data, add it to the `sameAs` list in `src/app/layout.tsx`.
+Add it to `contact.profiles` in `src/content/site.ts`. The contact section, the footer and the search-engine data (`sameAs`) all read from that list. A new kind of profile also needs its icon in `src/components/sections/Contact.tsx`.
 
 ## Checks
 

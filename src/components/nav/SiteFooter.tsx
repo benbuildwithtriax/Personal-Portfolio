@@ -18,7 +18,7 @@ export function SiteFooter() {
               rel="noopener noreferrer"
               className="link-underline hover:text-ivory"
             >
-              GitHub · {p.handle}
+              {p.label} · {p.handle}
             </a>
           ))}
           <Link href="/#top" className="link-underline hover:text-ivory">
