@@ -23,6 +23,10 @@
   --breakpoint-xs: 30rem;
 }
 
+/* The pinned project stage needs room in both directions; a short or narrow
+   window gets the stacked panels instead. */
+@custom-variant stage (@media (min-width: 64rem) and (min-height: 36rem));
+
 @theme inline {
   --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
@@ -73,7 +77,8 @@ html {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  /* Set for in-page links only: see SmoothAnchors. */
+  html[data-smooth] {
     scroll-behavior: smooth;
   }
 }
@@ -345,6 +350,85 @@ a {
   }
 }
 
+/* Between case studies: the page moves a little in the direction of travel,
+   under a header and project bar that stay where they are. */
+html:not([data-theme-switch]) .site-header {
+  view-transition-name: site-header;
+}
+html:not([data-theme-switch]) .case-bar {
+  view-transition-name: case-bar;
+}
+::view-transition-group(site-header),
+::view-transition-group(case-bar) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header),
+::view-transition-old(case-bar) {
+  display: none;
+}
+::view-transition-new(site-header),
+::view-transition-new(case-bar) {
+  animation: none;
+}
+/* Clicks made during a transition reach the page. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(.case-forward) {
+  --shift: -48px;
+  animation: 200ms ease-in both case-out;
+}
+::view-transition-new(.case-forward) {
+  --shift: 72px;
+  animation: 520ms var(--ease-out-expo) 120ms both case-in;
+}
+::view-transition-old(.case-back) {
+  --shift: 48px;
+  animation: 200ms ease-in both case-out;
+}
+::view-transition-new(.case-back) {
+  --shift: -72px;
+  animation: 520ms var(--ease-out-expo) 120ms both case-in;
+}
+@keyframes case-out {
+  to {
+    opacity: 0;
+    transform: translateX(var(--shift));
+  }
+}
+@keyframes case-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--shift));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* Reading progress along the project bar. Without scroll timelines: nothing. */
+.case-progress {
+  transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  .case-progress {
+    animation: case-progress linear both !important;
+    animation-duration: auto !important;
+    animation-timeline: scroll(root) !important;
+  }
+}
+@keyframes case-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
 /* Hide scrollbars on horizontal galleries while keeping them scrollable. */
 .no-scrollbar {
   scrollbar-width: none;
@@ -524,6 +608,7 @@ html[data-theme-switch="off"]::view-transition-old(root) {
   [data-active] .frame-autoscroll {
     animation: frame-scroll 18s var(--ease-in-out-quart) 1s infinite alternate;
   }
+  [data-active] [data-paused] .frame-autoscroll,
   [data-active] .group\/frame:hover .frame-autoscroll,
   [data-active] .group\/frame:focus-visible .frame-autoscroll {
     animation-play-state: paused;
@@ -543,45 +628,150 @@ html[data-theme-switch="off"]::view-transition-old(root) {
 /* ------------------------------------------------------------------
    Project stage (home, desktop)
    ------------------------------------------------------------------ */
-.stage-copy {
-  transition:
-    opacity 0.6s var(--ease-out-expo),
-    transform 0.8s var(--ease-out-expo);
+.project-stage {
+  /* Height available to a preview: the screen less the nav, the rail, the
+     preview's own controls and some air. */
+  --ph: min(37rem, 100svh - 17.5rem);
 }
-.stage-copy[data-state="on"] {
-  transition-delay: 0.18s;
+.project-stage .preview-body {
+  min-height: var(--ph);
 }
-.stage-copy:not([data-state="on"]) {
-  opacity: 0;
+.stage-index {
+  font-size: clamp(4.25rem, min(9vw, 15svh), 8.5rem);
+}
+@media (max-height: 46rem) {
+  .stage-index {
+    display: none;
+  }
+}
+/* Text-heavy diagrams scale down on short screens instead of overflowing. */
+@media (max-height: 53rem) {
+  .project-stage .fit-short {
+    zoom: 0.9;
+  }
+}
+@media (max-height: 47rem) {
+  .project-stage .fit-short {
+    zoom: 0.78;
+  }
+}
+.stage-project:not([data-state="on"]) {
   pointer-events: none;
 }
-.stage-copy[data-state="next"] {
+.stage-copy {
+  transition:
+    opacity 0.6s var(--ease-out-expo) 0.18s,
+    transform 0.8s var(--ease-out-expo) 0.18s;
+}
+/* Leaving copy goes at once, so two titles are never read together. */
+.stage-project:not([data-state="on"]) .stage-copy {
+  opacity: 0;
+  transition-duration: 0.22s, 0.8s;
+  transition-delay: 0s;
+}
+.stage-project[data-state="next"] .stage-copy {
   transform: translate3d(0, 2.5rem, 0);
 }
-.stage-copy[data-state="past"] {
+.stage-project[data-state="past"] .stage-copy {
   transform: translate3d(0, -2.5rem, 0);
 }
 .stage-visual {
-  transition: clip-path 1s var(--ease-in-out-quart);
+  transition: clip-path 0.9s var(--ease-in-out-quart);
   clip-path: inset(-10% -10% -10% -10%);
 }
-.stage-visual[data-state="next"] {
+.stage-project[data-state="next"] .stage-visual {
   clip-path: inset(110% -10% -10% -10%);
 }
-.stage-visual[data-state="past"] {
+.stage-project[data-state="past"] .stage-visual {
   clip-path: inset(-10% -10% 110% -10%);
 }
 .stage-visual-inner {
-  transition: transform 1.2s var(--ease-out-expo);
+  transition: transform 1.1s var(--ease-out-expo);
 }
-.stage-visual:not([data-state="on"]) .stage-visual-inner {
-  transform: scale(0.94) translate3d(0, 3%, 0);
+.stage-project:not([data-state="on"]) .stage-visual-inner {
+  transform: scale(0.95) translate3d(0, 3%, 0);
+}
+.stage-scan {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage-scan {
+    animation: stage-scan 0.9s var(--ease-in-out-quart) both;
+  }
+  .stage-scan[data-dir="-1"] {
+    animation-direction: reverse;
+  }
+  .preview-swap {
+    animation: preview-swap 0.6s var(--ease-out-expo) both;
+  }
+  .flow-bracket-ride {
+    animation: bracket-ride 0.9s var(--ease-in-out-quart) both;
+  }
+}
+@keyframes stage-scan {
+  from {
+    top: 100%;
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 0.7;
+  }
+  to {
+    top: 8%;
+    opacity: 0;
+  }
+}
+/* A new view is uncovered left to right, like a sheet being pulled across. */
+@keyframes preview-swap {
+  from {
+    clip-path: inset(-10% 100% -10% -10%);
+  }
+  to {
+    clip-path: inset(-10% -10% -10% -10%);
+  }
+}
+/* The request takes the router's side path: up, across and down. */
+@keyframes bracket-ride {
+  0% {
+    left: 25%;
+    top: 55px;
+  }
+  18% {
+    left: 25%;
+    top: 8px;
+  }
+  82% {
+    left: 91.667%;
+    top: 8px;
+  }
+  100% {
+    left: 91.667%;
+    top: 55px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .stage-copy,
   .stage-visual,
   .stage-visual-inner {
-    transition: none;
+    transition: none !important;
+  }
+}
+
+/* Phones: a skill's branches unfold under it. */
+@media (prefers-reduced-motion: no-preference) {
+  .evidence-open {
+    animation: evidence-open 0.5s var(--ease-out-expo) both;
+  }
+}
+@keyframes evidence-open {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
   }
 }
 

@@ -3,16 +3,11 @@
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
-import { projects, type ProjectId } from "@/content/projects";
-import { skills, tiers, type Skill, type Tier } from "@/content/expertise";
+import { skills, tiers, type EvidenceId, type Skill, type Tier } from "@/content/expertise";
+import { EvidenceList } from "./EvidenceList";
+import { evidenceRows as rows } from "./evidenceRows";
 
-type Pid = ProjectId | "mykaab-app";
-type Selection = { kind: "skill"; name: string } | { kind: "project"; id: Pid } | null;
-
-const rows: { id: Pid; index: string; title: string; href: string; note: string }[] = [
-  ...projects.map((p) => ({ id: p.id as Pid, index: p.index, title: p.title, href: `/work/${p.slug}`, note: p.status })),
-  { id: "mykaab-app", index: "··", title: "MyKaab rider and driver apps", href: "/#journey", note: "UI redesign · in the journey" },
-];
+type Selection = { kind: "skill"; name: string } | { kind: "project"; id: EvidenceId } | null;
 
 const tierStyle: Record<Tier, string> = {
   production: "border-line-strong",
@@ -23,16 +18,36 @@ const tierStyle: Record<Tier, string> = {
 /**
  * Skills and projects, linked by evidence. Selecting a skill lights the
  * projects whose code uses it (with drawn connectors on wide screens);
- * selecting a project lights its skills. Phones get collapsible tiers and a
- * bottom sheet. The full matrix stays available as a table.
+ * selecting a project lights its skills. Narrow screens get EvidenceList, the
+ * same map as a single column. The full matrix stays available as a table.
  */
 export function EvidenceMap({ table }: { table: React.ReactNode }) {
+  return (
+    <div>
+      <div className="lg:hidden">
+        <EvidenceList />
+      </div>
+      <div className="hidden lg:block">
+        <WideMap />
+      </div>
+      <details className="group/table mt-14 border-t border-line pt-3">
+        <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-ivory-2 hover:text-ivory [&::-webkit-details-marker]:hidden">
+          <span aria-hidden className="transition-transform duration-300 group-open/table:rotate-90">›</span>
+          View everything as a table
+        </summary>
+        <div className="mt-6">{table}</div>
+      </details>
+    </div>
+  );
+}
+
+function WideMap() {
   const [sel, setSel] = useState<Selection>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const [paths, setPaths] = useState<string[]>([]);
 
   const selectedSkill = sel?.kind === "skill" ? skills.find((s) => s.name === sel.name) : undefined;
-  const litProjects = new Set<Pid>(
+  const litProjects = new Set<EvidenceId>(
     selectedSkill ? selectedSkill.projects : sel?.kind === "project" ? [sel.id] : [],
   );
   const litSkills = new Set(
@@ -42,13 +57,13 @@ export function EvidenceMap({ table }: { table: React.ReactNode }) {
 
   const toggleSkill = (name: string) =>
     setSel((s) => (s?.kind === "skill" && s.name === name ? null : { kind: "skill", name }));
-  const toggleProject = (id: Pid) =>
+  const toggleProject = (id: EvidenceId) =>
     setSel((s) => (s?.kind === "project" && s.id === id ? null : { kind: "project", id }));
 
   // Connectors from the selected skill to its projects (wide screens only).
   useLayoutEffect(() => {
     const root = wrap.current;
-    if (!root || !selectedSkill || !window.matchMedia("(min-width: 64rem)").matches) {
+    if (!root || !selectedSkill || !root.offsetWidth) {
       setPaths([]);
       return;
     }
@@ -80,12 +95,6 @@ export function EvidenceMap({ table }: { table: React.ReactNode }) {
     };
   }, [selectedSkill]);
 
-  // Wide screens show every tier; phones start with only the first open.
-  useEffect(() => {
-    if (!window.matchMedia("(min-width: 64rem)").matches) return;
-    wrap.current?.querySelectorAll<HTMLDetailsElement>("details[data-tier]").forEach((d) => (d.open = true));
-  }, []);
-
   // Escape clears the selection.
   useEffect(() => {
     if (!sel) return;
@@ -107,7 +116,7 @@ export function EvidenceMap({ table }: { table: React.ReactNode }) {
   return (
     <div ref={wrap} className="relative">
       {/* Connectors */}
-      <svg aria-hidden className="pointer-events-none absolute inset-0 hidden h-full w-full overflow-visible lg:block">
+      <svg aria-hidden className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
         {paths.map((d, k) => (
           <path key={`${sel && "name" in sel ? sel.name : ""}-${k}`} d={d} pathLength={1} className="evidence-link fill-none stroke-lime/70" strokeWidth={1} />
         ))}
@@ -117,20 +126,17 @@ export function EvidenceMap({ table }: { table: React.ReactNode }) {
         {summary}
       </p>
 
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="grid grid-cols-12 gap-10">
         {/* Skills, by how far they have gone */}
-        <div className="space-y-4 lg:col-span-7 lg:space-y-10">
+        <div className="col-span-7 space-y-10">
           {tiers.map((t) => {
             const list = skills.filter((s) => s.tier === t.id);
             return (
-              <details key={t.id} open={t.id === "production"} className="group/tier border-t border-line pt-5 lg:border-0 lg:pt-0" data-tier={t.id}>
-                <summary className="flex cursor-pointer list-none items-baseline justify-between gap-4 lg:pointer-events-none lg:cursor-default [&::-webkit-details-marker]:hidden">
-                  <span>
-                    <span className="font-display text-2xl tracking-tight">{t.label}</span>
-                    <span className="ml-3 font-mono text-[11px] text-mute">{list.length}</span>
-                  </span>
-                  <span aria-hidden className="font-mono text-mute transition-transform duration-300 group-open/tier:rotate-45 lg:hidden">+</span>
-                </summary>
+              <div key={t.id}>
+                <h3>
+                  <span className="font-display text-2xl tracking-tight">{t.label}</span>
+                  <span className="ml-3 font-mono text-[11px] text-mute">{list.length}</span>
+                </h3>
                 <p className="mt-2 text-sm text-mute">
                   {t.description}
                   {t.id === "foundations" && " Not presented as production expertise."}
@@ -149,14 +155,14 @@ export function EvidenceMap({ table }: { table: React.ReactNode }) {
                     </li>
                   ))}
                 </ul>
-              </details>
+              </div>
             );
           })}
         </div>
 
         {/* Projects: the evidence */}
-        <div className="lg:col-span-5 lg:col-start-8">
-          <div className="lg:sticky lg:top-[calc(var(--nav-h)+2rem)]">
+        <div className="col-span-5 col-start-8">
+          <div className="sticky top-[calc(var(--nav-h)+2rem)]">
             <div className="flex items-baseline justify-between border-b border-line pb-3">
               <p className="eyebrow">Where it&rsquo;s used</p>
               <button
@@ -187,9 +193,13 @@ export function EvidenceMap({ table }: { table: React.ReactNode }) {
                       <span className={`font-mono text-[11px] ${lit ? "text-lime" : "text-mute"}`}>{r.index}</span>
                       <span className="min-w-0">
                         <span className={`block truncate text-[15px] transition-colors ${lit ? "text-ivory" : "text-ivory-2"}`}>{r.title}</span>
-                        <span className="mt-0.5 block truncate font-mono text-[10.5px] text-mute">
-                          {count} skills · {r.note}
-                        </span>
+                        {selectedSkill?.evidence?.[r.id] ? (
+                          <span className="mt-0.5 block text-[13px] leading-snug text-ivory-2">{selectedSkill.evidence[r.id]}</span>
+                        ) : (
+                          <span className="mt-0.5 block truncate font-mono text-[10.5px] text-mute">
+                            {count} skill{count === 1 ? "" : "s"} · {r.note}
+                          </span>
+                        )}
                       </span>
                     </button>
                     <Link href={r.href} className="shrink-0 py-4 pl-2 font-mono text-[11px] text-mute transition-colors hover:text-lime" aria-label={`${r.title}${r.id === "mykaab-app" ? " in the journey" : " case study"}`}>
@@ -199,9 +209,9 @@ export function EvidenceMap({ table }: { table: React.ReactNode }) {
                 );
               })}
             </ul>
-            <p className="mt-4 hidden text-sm leading-relaxed text-mute lg:block">
+            <p className="mt-4 text-sm leading-relaxed text-mute">
               {selectedSkill
-                ? selectedSkill.note ?? "Lit rows are the projects whose code uses it."
+                ? selectedSkill.note ?? "Lit rows are the projects whose code uses it, and what it does there."
                 : sel?.kind === "project"
                   ? "Its skills are lit on the left."
                   : "Select a skill to see the projects that prove it, or a project to see its stack."}
@@ -209,52 +219,6 @@ export function EvidenceMap({ table }: { table: React.ReactNode }) {
           </div>
         </div>
       </div>
-
-      {/* Phones: the evidence for the selected skill in a bottom sheet. */}
-      <div
-        className={`fixed inset-x-3 bottom-3 z-40 rounded-xl border border-line-strong bg-ink-2/95 p-4 shadow-[0_20px_60px_-10px_var(--shadow-deep)] backdrop-blur transition-[transform,opacity] duration-500 ease-[var(--ease-out-expo)] lg:hidden ${
-          selectedSkill ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-[120%] opacity-0"
-        }`}
-        aria-hidden={!selectedSkill}
-      >
-        {selectedSkill && (
-          <>
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-lime">{tiers.find((t) => t.id === selectedSkill.tier)?.label}</p>
-                <p className="mt-1 font-display text-xl">{selectedSkill.name}</p>
-              </div>
-              <button type="button" onClick={() => setSel(null)} className="-m-2 grid size-10 place-items-center text-mute" aria-label="Close">
-                ×
-              </button>
-            </div>
-            {selectedSkill.projects.length ? (
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {selectedSkill.projects.map((id) => {
-                  const r = rows.find((x) => x.id === id)!;
-                  return (
-                    <li key={id}>
-                      <Link href={r.href} className="inline-flex items-center gap-2 rounded-full bg-lime px-3.5 py-2 text-xs font-medium text-ink">
-                        {r.title} <span aria-hidden>→</span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : (
-              <p className="mt-2 text-sm text-mute">{selectedSkill.note}</p>
-            )}
-          </>
-        )}
-      </div>
-
-      <details className="group/table mt-14 border-t border-line pt-5">
-        <summary className="inline-flex cursor-pointer list-none items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-mute hover:text-ivory [&::-webkit-details-marker]:hidden">
-          <span aria-hidden className="transition-transform duration-300 group-open/table:rotate-90">›</span>
-          View everything as a table
-        </summary>
-        <div className="mt-8">{table}</div>
-      </details>
     </div>
   );
 }

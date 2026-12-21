@@ -133,6 +133,8 @@ export function Cursor() {
       const text = t?.getAttribute("data-cursor") ?? "";
       if (!t) mode = "";
       else if (text) mode = "label";
+      // Controls that sit edge to edge: a wrapped ring would cover the next one.
+      else if (t.hasAttribute("data-cursor-free")) mode = "link";
       else {
         const b = t.getBoundingClientRect();
         mode = b.width <= MAX_WRAP.w && b.height <= MAX_WRAP.h ? "wrap" : "link";

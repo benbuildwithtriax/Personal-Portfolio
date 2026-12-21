@@ -2,11 +2,16 @@ import type { ProjectId } from "./projects";
 
 export type Tier = "production" | "built" | "foundations";
 
+/** The five projects, plus the MyKaab apps described in the journey. */
+export type EvidenceId = ProjectId | "mykaab-app";
+
 export type Skill = {
   name: string;
   tier: Tier;
   /** Projects where the code shows this skill in use. */
-  projects: (ProjectId | "mykaab-app")[];
+  projects: EvidenceId[];
+  /** What the skill does in each of them, in one line. */
+  evidence?: Partial<Record<EvidenceId, string>>;
   note?: string;
 };
 
@@ -28,7 +33,7 @@ export const tiers: { id: Tier; label: string; description: string }[] = [
   },
 ];
 
-export const matrixColumns: { id: ProjectId | "mykaab-app"; label: string }[] = [
+export const matrixColumns: { id: EvidenceId; label: string }[] = [
   { id: "agent", label: "AI Agent" },
   { id: "website", label: "Website" },
   { id: "studio", label: "Studio" },
@@ -38,31 +43,209 @@ export const matrixColumns: { id: ProjectId | "mykaab-app"; label: string }[] = 
 ];
 
 export const skills: Skill[] = [
-  { name: "Next.js · React", tier: "production", projects: ["website"] },
-  { name: "TypeScript", tier: "production", projects: ["website"] },
-  { name: "PostgreSQL", tier: "production", projects: ["website", "shop", "habits"] },
-  { name: "Prisma", tier: "production", projects: ["website"] },
-  { name: "CSS, Canvas & SVG motion", tier: "production", projects: ["website", "shop"] },
-  { name: "SEO & structured data", tier: "production", projects: ["website"] },
-  { name: "Playwright & axe testing", tier: "production", projects: ["website"] },
-  { name: "GitHub Actions CI", tier: "production", projects: ["website"] },
+  {
+    name: "Next.js · React",
+    tier: "production",
+    projects: ["website"],
+    evidence: {
+      website: "Next.js 16 and React 19, running at triax.com.ng.",
+    },
+  },
+  {
+    name: "TypeScript",
+    tier: "production",
+    projects: ["website"],
+    evidence: {
+      website: "The language of the whole site and its admin.",
+    },
+  },
+  {
+    name: "PostgreSQL",
+    tier: "production",
+    projects: ["website", "shop", "habits"],
+    evidence: {
+      website: "Holds the content behind the custom admin.",
+      shop: "CHECK constraints, atomic stock updates and 16 migrations.",
+      habits: "Composite keys enforce ownership and make check-ins idempotent.",
+    },
+  },
+  {
+    name: "Prisma",
+    tier: "production",
+    projects: ["website"],
+    evidence: {
+      website: "Data access for the site and its three-role admin.",
+    },
+  },
+  {
+    name: "CSS, Canvas & SVG motion",
+    tier: "production",
+    projects: ["website", "shop"],
+    evidence: {
+      website: "A hand-written canvas globe and six drawn hero scenes, no motion library.",
+      shop: "A hand-written frontend with no build step.",
+    },
+  },
+  {
+    name: "SEO & structured data",
+    tier: "production",
+    projects: ["website"],
+    evidence: {
+      website: "A dynamic sitemap, per-page metadata and JSON-LD on every page type.",
+    },
+  },
+  {
+    name: "Playwright & axe testing",
+    tier: "production",
+    projects: ["website"],
+    evidence: {
+      website: "Scans every page in the sitemap, in both themes, at two sizes.",
+    },
+  },
+  {
+    name: "GitHub Actions CI",
+    tier: "production",
+    projects: ["website"],
+    evidence: {
+      website: "The pipeline added on the first day of hardening.",
+    },
+  },
 
-  { name: "Python", tier: "built", projects: ["agent", "studio", "shop"] },
-  { name: "Retrieval (BM25 + embeddings)", tier: "built", projects: ["agent"] },
-  { name: "LLM integration & fallback", tier: "built", projects: ["agent"] },
-  { name: "AI evaluation harnesses", tier: "built", projects: ["agent"] },
-  { name: "Speech-to-text & TTS", tier: "built", projects: ["agent", "studio"] },
-  { name: "WebRTC voice (Pipecat)", tier: "built", projects: ["agent"] },
-  { name: "FastAPI", tier: "built", projects: ["agent"] },
-  { name: "Flask & SQLAlchemy", tier: "built", projects: ["shop"] },
-  { name: "Go (standard library)", tier: "built", projects: ["habits"] },
-  { name: "Auth, sessions & CSRF", tier: "built", projects: ["shop", "habits", "website"] },
-  { name: "Payments (Paystack)", tier: "built", projects: ["shop"] },
-  { name: "OpenAPI", tier: "built", projects: ["habits"] },
-  { name: "pytest", tier: "built", projects: ["agent", "shop"] },
-  { name: "Claude Code workflows", tier: "built", projects: ["studio"] },
-  { name: "FFmpeg & headless rendering", tier: "built", projects: ["studio"] },
-  { name: "Flutter UI", tier: "built", projects: ["mykaab-app"], note: "UI redesign of an existing app" },
+  {
+    name: "Python",
+    tier: "built",
+    projects: ["agent", "studio", "shop"],
+    evidence: {
+      agent: "The whole agent: retrieval, routing, voice and evaluation.",
+      studio: "The animation engine, built with Claude Code under my direction.",
+      shop: "The Flask backend.",
+    },
+  },
+  {
+    name: "Retrieval (BM25 + embeddings)",
+    tier: "built",
+    projects: ["agent"],
+    evidence: {
+      agent: "A hand-written BM25 index fused with MiniLM embeddings.",
+    },
+  },
+  {
+    name: "LLM integration & fallback",
+    tier: "built",
+    projects: ["agent"],
+    evidence: {
+      agent: "One retry, then a smaller model, only for failures it can fix.",
+    },
+  },
+  {
+    name: "AI evaluation harnesses",
+    tier: "built",
+    projects: ["agent"],
+    evidence: {
+      agent: "Separate harnesses for routing, retrieval, answers and speech.",
+    },
+  },
+  {
+    name: "Speech-to-text & TTS",
+    tier: "built",
+    projects: ["agent", "studio"],
+    evidence: {
+      agent: "Whisper with a product-name prompt, and an Azure Nigerian English voice.",
+      studio: "Character voices generated with Azure and ElevenLabs.",
+    },
+  },
+  {
+    name: "WebRTC voice (Pipecat)",
+    tier: "built",
+    projects: ["agent"],
+    evidence: {
+      agent: "Live browser calls that the caller can interrupt.",
+    },
+  },
+  {
+    name: "FastAPI",
+    tier: "built",
+    projects: ["agent"],
+    evidence: {
+      agent: "The HTTP API built for the Triax website.",
+    },
+  },
+  {
+    name: "Flask & SQLAlchemy",
+    tier: "built",
+    projects: ["shop"],
+    evidence: {
+      shop: "Eleven API blueprints over SQLAlchemy 2.",
+    },
+  },
+  {
+    name: "Go (standard library)",
+    tier: "built",
+    projects: ["habits"],
+    evidence: {
+      habits: "Routing, SQL and logging with net/http, database/sql and slog.",
+    },
+  },
+  {
+    name: "Auth, sessions & CSRF",
+    tier: "built",
+    projects: ["shop", "habits", "website"],
+    evidence: {
+      shop: "JWTs in httpOnly cookies, CSRF double-submit, revocable sessions.",
+      habits: "Only SHA-256 hashes of session tokens are stored.",
+      website: "An admin guard, and authorisation on server actions.",
+    },
+  },
+  {
+    name: "Payments (Paystack)",
+    tier: "built",
+    projects: ["shop"],
+    evidence: {
+      shop: "Signed webhooks, exact-amount checks and automatic refunds. Tested locally.",
+    },
+  },
+  {
+    name: "OpenAPI",
+    tier: "built",
+    projects: ["habits"],
+    evidence: {
+      habits: "A 3.1 specification, checked against the route table by a test.",
+    },
+  },
+  {
+    name: "pytest",
+    tier: "built",
+    projects: ["agent", "shop"],
+    evidence: {
+      agent: "509 test functions that need no network or API keys.",
+      shop: "219 test functions, with an isolated database per test.",
+    },
+  },
+  {
+    name: "Claude Code workflows",
+    tier: "built",
+    projects: ["studio"],
+    evidence: {
+      studio: "Seven skills, with an approval gate at every stage.",
+    },
+  },
+  {
+    name: "FFmpeg & headless rendering",
+    tier: "built",
+    projects: ["studio"],
+    evidence: {
+      studio: "SVG frames rasterised in headless Chrome and assembled with FFmpeg.",
+    },
+  },
+  {
+    name: "Flutter UI",
+    tier: "built",
+    projects: ["mykaab-app"],
+    evidence: {
+      "mykaab-app": "A UI redesign of an existing app.",
+    },
+    note: "UI redesign of an existing app",
+  },
 
   { name: "C", tier: "foundations", projects: [], note: "CS50: memory and data structures" },
   { name: "SQL", tier: "foundations", projects: [], note: "CS50, then every backend here" },

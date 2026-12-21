@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 
 import { getProject, projects, type Project } from "@/content/projects";
 import { site } from "@/content/site";
+import { CaseBar, CaseEnd } from "@/components/work/case/CaseNav";
 import { CaseLead, CaseFeature } from "@/components/work/case/CaseShowcase";
 import { BrowserFrame } from "@/components/visuals/BrowserFrame";
 import { PhoneFrame } from "@/components/visuals/PhoneFrame";
@@ -42,9 +42,6 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   const project = getProject(slug);
   if (!project) notFound();
 
-  const i = projects.findIndex((p) => p.slug === project.slug);
-  const next = projects[(i + 1) % projects.length];
-
   const jsonLd = {
 "@context": "https://schema.org",
 "@type": project.id === "studio" ? "CreativeWork" : "SoftwareSourceCode",
@@ -62,23 +59,22 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   };
 
   return (
-    <ViewTransition enter="page-in" exit="page-out" default="none">
-      <main id="main" className="pt-[calc(var(--nav-h)+3rem)] md:pt-[calc(var(--nav-h)+5rem)]">
+    <ViewTransition
+      enter={{ "nav-forward": "case-forward", "nav-back": "case-back", default: "page-in" }}
+      exit={{ "nav-forward": "case-forward", "nav-back": "case-back", default: "page-out" }}
+      default="none"
+    >
+      <main id="main" className="pt-[var(--nav-h)]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
+        <CaseBar project={project} />
         <article aria-labelledby="case-title">
           <header className="container-x">
-            <nav aria-label="Breadcrumb" className="font-mono text-xs text-mute">
-              <Link href="/#work" className="link-underline hover:text-ivory">
-                ← All projects
-              </Link>
-            </nav>
-
-            <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-12 md:gap-8">
+            <div className="mt-10 grid gap-6 md:mt-20 md:grid-cols-12 md:gap-8">
               <p className="eyebrow md:col-span-3 md:pt-5">
-                <span className="text-lime">{project.index}</span> — {project.category}
+                <span className="text-lime">{project.index}</span> / {String(projects.length).padStart(2, "0")} — {project.category}
               </p>
               <div className="md:col-span-9">
                 <ViewTransition name={`title-${project.slug}`} share="morph" default="none">
@@ -177,7 +173,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             </ol>
           </section>
 
-          <section id="evidence" aria-labelledby="evidence-title" className="scroll-mt-[var(--nav-h)] mt-[var(--block-y)] border-y border-line bg-ink-2 py-[calc(var(--block-y)*0.8)]">
+          <section id="evidence" aria-labelledby="evidence-title" className="scroll-mt-8 mt-[var(--block-y)] border-y border-line bg-ink-2 py-[calc(var(--block-y)*0.8)]">
             <div className="container-x">
               <h2 id="evidence-title" className="eyebrow">
                 Evidence
@@ -232,27 +228,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             </ul>
           </section>
 
-          <nav aria-label="Next project" className="mt-[var(--block-y)] border-t border-line">
-            <Link
-              href={`/work/${next.slug}`}
-              prefetch
-              data-cursor="Next"
-              className="container-x group flex flex-col gap-4 py-16 md:flex-row md:items-end md:justify-between md:py-24"
-            >
-              <span>
-                <span className="eyebrow block">Next project · {next.index}</span>
-                <span className="mt-4 block font-display text-[clamp(2.4rem,7vw,6.5rem)] leading-[0.95] tracking-[-0.035em] transition-colors duration-500 group-hover:text-lime">
-                  {next.title}
-                </span>
-              </span>
-              <span
-                aria-hidden
-                className="grid size-16 shrink-0 place-items-center rounded-full border border-line-strong text-xl transition-all duration-500 group-hover:border-lime group-hover:bg-lime group-hover:text-ink md:size-20"
-              >
-                →
-              </span>
-            </Link>
-          </nav>
+          <CaseEnd project={project} />
         </article>
       </main>
     </ViewTransition>

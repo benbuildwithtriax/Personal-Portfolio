@@ -31,17 +31,18 @@ const groups = [
   },
 ];
 
-export function TestBreakdown() {
+/** `compact` (home page) drops the footnote and tightens the rows. */
+export function TestBreakdown({ compact = false }: { compact?: boolean }) {
   const max = Math.max(...tests.map((t) => t.n));
   return (
     <InView>
       <div className="flex flex-wrap items-baseline justify-between gap-4">
-        <p className="font-display text-[clamp(3rem,6vw,5rem)] leading-none tracking-tight">72</p>
+        <p className={`font-display leading-none tracking-tight ${compact ? "text-4xl" : "text-[clamp(3rem,6vw,5rem)]"}`}>72</p>
         <p className="font-mono text-[11px] text-mute">
           test functions · <span className="text-lime">■</span> unit 39 · <span className="text-ivory">■</span> integration, real PostgreSQL 33
         </p>
       </div>
-      <ul className="mt-8 space-y-4">
+      <ul className={compact ? "mt-6 space-y-3" : "mt-8 space-y-4"}>
         {tests.map((t, i) => (
           <li key={t.pkg + t.kind} className="grid grid-cols-[minmax(8.5rem,11rem)_1fr_2rem] items-center gap-x-4 gap-y-1">
             <span className="truncate font-mono text-[11.5px] text-ivory-2">{t.pkg}</span>
@@ -53,25 +54,27 @@ export function TestBreakdown() {
           </li>
         ))}
       </ul>
-      <p className="mt-8 text-[13px] leading-relaxed text-mute">
-        Counted from the repository&rsquo;s <code className="font-mono text-[12px]">*_test.go</code> files
-        (TestMain excluded; subtests not counted). Integration tests refuse any database whose name
-        doesn&rsquo;t end in <code className="font-mono text-[12px]">_test</code>.
-      </p>
+      {!compact && (
+        <p className="mt-8 text-[13px] leading-relaxed text-mute">
+          Counted from the repository&rsquo;s <code className="font-mono text-[12px]">*_test.go</code> files
+          (TestMain excluded; subtests not counted). Integration tests refuse any database whose name
+          doesn&rsquo;t end in <code className="font-mono text-[12px]">_test</code>.
+        </p>
+      )}
     </InView>
   );
 }
 
-export function EndpointMap() {
+export function EndpointMap({ compact = false }: { compact?: boolean }) {
   return (
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-4">
-        <p className="font-display text-[clamp(3rem,6vw,5rem)] leading-none tracking-tight">23</p>
+        <p className={`font-display leading-none tracking-tight ${compact ? "text-4xl" : "text-[clamp(3rem,6vw,5rem)]"}`}>23</p>
         <p className="font-mono text-[11px] text-mute">endpoints · OpenAPI 3.1, checked against the route table by a test</p>
       </div>
-      <dl className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+      <dl className={compact ? "mt-5 gap-x-8 space-y-4 sm:columns-2" : "mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2"}>
         {groups.map((g) => (
-          <div key={g.name} className="border-t border-line pt-3">
+          <div key={g.name} className="break-inside-avoid border-t border-line pt-3">
             <dt className="eyebrow">{g.name}</dt>
             <dd>
               <ul className="mt-2 space-y-1">

@@ -7,7 +7,9 @@ import { matrixColumns, skills, tiers, type Skill } from "@/content/expertise";
 type ColId = (typeof matrixColumns)[number]["id"];
 
 export function EvidenceMatrix() {
-  const [col, setCol] = useState<ColId | null>(null);
+  const [picked, setPicked] = useState<ColId | null>(null);
+  const [hover, setHover] = useState<ColId | null>(null);
+  const col = hover ?? picked;
   const [row, setRow] = useState<string | null>(null);
 
   const dimRow = (s: Skill) =>
@@ -16,17 +18,17 @@ export function EvidenceMatrix() {
 
   return (
     <div>
-      {/* Column focus controls double as a legend on small screens. */}
+      {/* On phones, choosing a project filters the rows; wider, it dims the rest. */}
       <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Highlight the skills used in a project">
         {matrixColumns.map((c) => (
           <button
             key={c.id}
             type="button"
-            aria-pressed={col === c.id}
-            onClick={() => setCol((v) => (v === c.id ? null : c.id))}
-            onMouseEnter={() => setCol(c.id)}
-            onMouseLeave={() => setCol(null)}
-            className={`rounded-full border px-4 py-2 font-mono text-xs transition-colors duration-300 ${
+            aria-pressed={picked === c.id}
+            onClick={() => setPicked((v) => (v === c.id ? null : c.id))}
+            onPointerEnter={(e) => e.pointerType === "mouse" && setHover(c.id)}
+            onPointerLeave={() => setHover(null)}
+            className={`min-h-9 rounded-full border px-4 font-mono text-xs max-lg:min-h-11 transition-colors duration-300 ${
               col === c.id
                 ? "border-lime bg-lime text-ink"
                 : "border-line-strong text-ivory-2 hover:border-ivory"
@@ -60,7 +62,10 @@ export function EvidenceMatrix() {
           </tr>
         </thead>
         {tiers.map((tier) => (
-          <tbody key={tier.id}>
+          <tbody
+            key={tier.id}
+            className={picked && !skills.some((s) => s.tier === tier.id && s.projects.includes(picked)) ? "max-md:hidden" : ""}
+          >
             <tr>
               <th
                 scope="colgroup"
@@ -78,10 +83,10 @@ export function EvidenceMatrix() {
               .map((s) => (
                 <tr
                   key={s.name}
-                  onMouseEnter={() => setRow(s.name)}
-                  onMouseLeave={() => setRow(null)}
+                  onPointerEnter={(e) => e.pointerType === "mouse" && setRow(s.name)}
+                  onPointerLeave={() => setRow(null)}
                   className={`group border-t border-line transition-opacity duration-300 ${
-                    dimRow(s) ? "opacity-25" : ""
+                    dimRow(s) ? `opacity-25 ${picked && !s.projects.includes(picked) ? "max-md:hidden" : ""}` : ""
                   }`}
                 >
                   <th scope="row" className="py-3.5 pr-4 font-normal">

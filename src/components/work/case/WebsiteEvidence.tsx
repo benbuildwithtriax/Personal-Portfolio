@@ -26,32 +26,38 @@ const seo = [
   "Structured data escaped against injection",
 ];
 
+export function Readings({ className }: { className?: string }) {
+  return (
+    <ul className={className}>
+      {readings.map((r, i) => (
+        <li key={r.label}>
+          <div className="flex items-baseline justify-between gap-4">
+            <span className="text-[15px] text-ivory">{r.label}</span>
+            <span className="font-mono text-xs text-mute">
+              {r.fmt(r.before)} → <span className="text-lime">{r.fmt(r.after)}</span>
+            </span>
+          </div>
+          <span className="meter mt-3 block h-1.5 bg-ivory/12" style={{ "--v": 1, "--d": i } as React.CSSProperties}>
+            <i className="bg-ivory/25" />
+          </span>
+          <span
+            className="meter -mt-1.5 block h-1.5"
+            style={{ "--v": r.after / r.before, "--d": i + 2 } as React.CSSProperties}
+          >
+            <i className="bg-lime" />
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function WebsiteEvidence() {
   return (
     <div className="grid gap-16 lg:grid-cols-12 lg:gap-8">
       <InView className="lg:col-span-7">
         <p className="eyebrow">Measured before → after</p>
-        <ul className="mt-8 space-y-8">
-          {readings.map((r, i) => (
-            <li key={r.label} data-reveal>
-              <div className="flex items-baseline justify-between gap-4">
-                <span className="text-[15px] text-ivory">{r.label}</span>
-                <span className="font-mono text-xs text-mute">
-                  {r.fmt(r.before)} → <span className="text-lime">{r.fmt(r.after)}</span>
-                </span>
-              </div>
-              <span className="meter mt-3 block h-1.5 bg-ivory/12" style={{ "--v": 1, "--d": i } as React.CSSProperties}>
-                <i className="bg-ivory/25" />
-              </span>
-              <span
-                className="meter -mt-1.5 block h-1.5"
-                style={{ "--v": r.after / r.before, "--d": i + 2 } as React.CSSProperties}
-              >
-                <i className="bg-lime" />
-              </span>
-            </li>
-          ))}
-        </ul>
+        <Readings className="mt-8 space-y-8" />
         <p className="mt-8 max-w-[36rem] text-[13px] leading-relaxed text-mute">
           From the project&rsquo;s performance and upgrade reports. Page-speed figures are lab
           measurements on one machine, not real-visitor data; the best home-page run is listed in

@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 /**
  * The habit tracker's PostgreSQL schema after migrations 0001–0008,
  * transcribed from the migration files. SVG on wide screens, a list on
@@ -118,7 +120,9 @@ function path(r: (typeof relations)[number]) {
   }
 }
 
-export function SchemaDiagram() {
+/** `compact` (home page): on phones, lists only the key and checked columns. */
+export function SchemaDiagram({ compact = false }: { compact?: boolean }) {
+  const title = useId();
   return (
     <figure className="rounded-[2px] border border-line bg-ink-2 p-5 md:p-8">
       <div className="mb-4 flex items-center justify-between font-mono text-[11px] text-mute">
@@ -126,8 +130,8 @@ export function SchemaDiagram() {
         <span className="hidden sm:inline">every user_id is ON DELETE CASCADE</span>
       </div>
 
-      <svg viewBox="0 0 960 520" role="img" aria-labelledby="schema-title" className="hidden w-full md:block">
-        <title id="schema-title">
+      <svg viewBox="0 0 960 520" role="img" aria-labelledby={title} className="hidden w-full md:block">
+        <title id={title}>
           Entity relationship diagram: users own sessions, categories and habits; habits own
           completions; a habit&rsquo;s category must belong to the same user.
         </title>
@@ -174,7 +178,7 @@ export function SchemaDiagram() {
           <li key={t.name} className={`rounded-[2px] border p-4 ${t.accent ? "border-lime/60" : "border-line"}`}>
             <p className="font-mono text-sm text-ivory">{t.name}</p>
             <ul className="mt-2 space-y-1">
-              {t.cols.map((c) => (
+              {t.cols.filter((c) => !compact || c.tag).map((c) => (
                 <li key={c.name} className="flex justify-between gap-3 font-mono text-[11px]">
                   <span className="text-ivory-2">{c.name}</span>
                   <span className="text-right text-mute">{c.tag ? `${c.type} · ${c.tag}` : c.type}</span>

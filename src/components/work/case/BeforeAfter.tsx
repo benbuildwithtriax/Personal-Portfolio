@@ -12,7 +12,18 @@ export const AFTER_LABEL = "Current implementation";
  * A wipe between the codebase as inherited and the site as it is now. The
  * range input is the control, so it works with a keyboard and screen reader.
  */
-export function BeforeAfter({ pairs, note }: { pairs: Pair[]; note: string }) {
+export function BeforeAfter({
+  pairs,
+  note,
+  compact = false,
+  sizes = "(min-width: 1024px) 88vw, 94vw",
+}: {
+  pairs: Pair[];
+  note: string;
+  /** On the home page: tighter spacing around the same control. */
+  compact?: boolean;
+  sizes?: string;
+}) {
   const [k, setK] = useState(0);
   const [pos, setPos] = useState(50);
   const id = useId();
@@ -20,7 +31,7 @@ export function BeforeAfter({ pairs, note }: { pairs: Pair[]; note: string }) {
 
   return (
     <figure>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+      <div className={`${compact ? "mb-3" : "mb-5"} flex flex-wrap items-center justify-between gap-x-4 gap-y-2`}>
         <div role="group" aria-label="Page" className="flex flex-wrap gap-2">
           {pairs.map((x, i) => (
             <button
@@ -28,7 +39,7 @@ export function BeforeAfter({ pairs, note }: { pairs: Pair[]; note: string }) {
               type="button"
               aria-pressed={i === k}
               onClick={() => setK(i)}
-              className={`rounded-full border px-3.5 py-1.5 font-mono text-[11px] transition-colors ${
+              className={`min-h-8 rounded-full border px-3.5 font-mono max-md:min-h-11 text-[11px] transition-colors ${
                 i === k ? "border-lime bg-lime text-ink" : "border-line-strong text-ivory-2 hover:border-ivory/60"
               }`}
             >
@@ -41,13 +52,13 @@ export function BeforeAfter({ pairs, note }: { pairs: Pair[]; note: string }) {
         </label>
       </div>
 
-      <div className="relative overflow-hidden rounded-md border border-line-strong bg-ink-3 shadow-[0_40px_120px_-40px_var(--shadow-deep)]">
+      <div className="relative overflow-hidden rounded-md outline-offset-3 outline-lime has-[:focus-visible]:outline-2 border border-line-strong bg-ink-3 shadow-[0_40px_120px_-40px_var(--shadow-deep)]">
         <div className="relative aspect-[16/10]">
           <Image
             src={p.after}
             alt={`${p.page}, ${AFTER_LABEL.toLowerCase()}: ${p.alt}`}
             placeholder="blur"
-            sizes="(min-width: 1024px) 88vw, 94vw"
+            sizes={sizes}
             className="absolute inset-0 h-full w-full object-cover object-top"
           />
           <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
@@ -55,7 +66,7 @@ export function BeforeAfter({ pairs, note }: { pairs: Pair[]; note: string }) {
               src={p.before}
               alt={`${p.page}, as inherited`}
               placeholder="blur"
-              sizes="(min-width: 1024px) 88vw, 94vw"
+              sizes={sizes}
               className="absolute inset-0 h-full w-full object-cover object-top"
             />
           </div>
@@ -64,10 +75,10 @@ export function BeforeAfter({ pairs, note }: { pairs: Pair[]; note: string }) {
               ⟷
             </span>
           </div>
-          <span className="pointer-events-none absolute bottom-3 left-3 rounded-sm bg-ink/85 px-2.5 py-1 font-mono text-[10.5px] text-ivory backdrop-blur">
+          <span className="pointer-events-none absolute bottom-3 left-3 rounded-sm bg-ink/85 px-2.5 py-1 font-mono text-[10.5px] max-sm:bottom-auto max-sm:left-2 max-sm:top-2 max-sm:px-2 max-sm:text-[9.5px] text-ivory backdrop-blur">
             {BEFORE_LABEL}
           </span>
-          <span className="pointer-events-none absolute bottom-3 right-3 rounded-sm bg-lime px-2.5 py-1 font-mono text-[10.5px] text-ink">
+          <span className="pointer-events-none absolute bottom-3 right-3 rounded-sm bg-lime px-2.5 py-1 font-mono text-[10.5px] max-sm:bottom-2 max-sm:right-2 max-sm:px-2 max-sm:text-[9.5px] text-ink">
             {AFTER_LABEL}
           </span>
           <input
@@ -78,11 +89,11 @@ export function BeforeAfter({ pairs, note }: { pairs: Pair[]; note: string }) {
             value={pos}
             onChange={(e) => setPos(Number(e.target.value))}
             aria-valuetext={`${pos}% showing the inherited version`}
-            className="before-after-range absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+            className="before-after-range absolute inset-0 h-full w-full cursor-ew-resize touch-pan-y opacity-0"
           />
         </div>
       </div>
-      <figcaption className="mt-4 max-w-[48rem] font-mono text-xs leading-relaxed text-mute">{note}</figcaption>
+      <figcaption className={`max-w-[48rem] text-mute ${compact ? "mt-3 text-[12px] leading-snug" : "mt-4 font-mono text-xs leading-relaxed"}`}>{note}</figcaption>
     </figure>
   );
 }

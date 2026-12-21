@@ -8,6 +8,7 @@ import cart from "@/assets/work/shop/walkthrough/cart-desktop.webp";
 import checkout from "@/assets/work/shop/walkthrough/checkout-desktop.webp";
 import orders from "@/assets/work/shop/walkthrough/orders-desktop.webp";
 import adminDash from "@/assets/work/shop/walkthrough/admin-dashboard-desktop.webp";
+import dark from "@/assets/work/shop/catalog-desktop-dark.webp";
 import adminOrders from "@/assets/work/shop/walkthrough/admin-orders-desktop.webp";
 
 /**
@@ -58,5 +59,11 @@ export const shopSteps: Step[] = [
     title: "Orders, as the admin sees them",
     body: "Each order with its status, its lines and where it is going, filterable by state.",
     desktop: { src: adminOrders, alt: "Admin orders list with two pending demo orders and their delivery details" },
+  },
+  {
+    name: "Dark mode",
+    title: "The catalogue in dark mode",
+    body: "The shop has a dark theme of its own, across the same screens.",
+    desktop: { src: dark, alt: "Tech Shop catalogue in its dark theme" },
   },
 ];

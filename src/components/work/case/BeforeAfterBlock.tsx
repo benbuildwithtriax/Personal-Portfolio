@@ -10,7 +10,7 @@ import servicesAfter from "@/assets/work/triax/services-desktop.webp";
 import { BeforeAfter, type Pair } from "./BeforeAfter";
 import { Block } from "./Block";
 
-const pairs: Pair[] = [
+export const pairs: Pair[] = [
   { page: "Home", before: homeBefore, after: homeAfter, alt: "hero headline with a photo card, then with the canvas globe and product tiles" },
   { page: "About", before: aboutBefore, after: aboutAfter, alt: "hero headline with a team photo, then with an animated map of the offices" },
   { page: "Products", before: productsBefore, after: productsAfter, alt: "hero headline with a photo, then with the rotating product carousel" },

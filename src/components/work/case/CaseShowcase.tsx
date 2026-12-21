@@ -24,7 +24,7 @@ export function CaseLead({ project }: { project: Project }) {
   switch (project.id) {
     case "agent":
       return (
-        <Lead label="Follow one question through the system. Choose a stage.">
+        <Lead label="Choose a request to follow through the system, or a stage to see what it does.">
           <AgentFlow />
         </Lead>
       );

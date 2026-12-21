@@ -30,7 +30,7 @@ npm start
 | `src/assets/` | Photos, project screenshots and stills, and the fonts used for social cards. |
 | `src/app/` | Routes, metadata, `sitemap.ts`, `robots.ts`, `manifest.ts` and the Open Graph images. |
 | `src/components/` | Sections, project visuals, the hero canvas and the UI primitives. |
-| `scripts/` | Playwright scripts: screenshot capture (`capture-*.mjs`), visual review (`review.mjs`) and accessibility checks (`a11y.mjs`). |
+| `scripts/` | Playwright scripts: screenshot capture (`capture-*.mjs`), visual review (`review.mjs`), accessibility checks (`a11y.mjs`) and interaction tests (`interactions.mjs`). |
 
 Most edits are content edits in `src/content/`: the pages render from those files.
 
@@ -44,9 +44,12 @@ With a production server running on port 3100 (`npx next start -p 3100`):
 
 ```bash
 node scripts/a11y.mjs http://localhost:3100
+node scripts/interactions.mjs http://localhost:3100
 ```
 
-This runs axe (WCAG 2.2 A and AA rules) on every page, both with normal motion and with reduced motion. It also checks every internal link and image.
+`a11y.mjs` runs axe (WCAG 2.2 A and AA rules) on every page, both with normal motion and with reduced motion. It also checks every internal link and image. Set `THEME=light` for the light theme and `VIEWPORT=390x844` for a phone.
+
+`interactions.mjs` drives the project stage, the previews, the agent diagram, the evidence map and the case-study navigation in a real browser, from 320px to desktop. `ONLY=stage` runs the tests whose name contains "stage".
 
 ## Deploying to Vercel
 

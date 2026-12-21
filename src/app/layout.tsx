@@ -4,6 +4,7 @@ import { Fraunces, Geist, JetBrains_Mono } from "next/font/google";
 import { SiteNav } from "@/components/nav/SiteNav";
 import { SiteFooter } from "@/components/nav/SiteFooter";
 import { RevealObserver } from "@/components/ui/RevealObserver";
+import { SmoothAnchors } from "@/components/ui/SmoothAnchors";
 import { Cursor } from "@/components/ui/Cursor";
 import { Providers } from "@/components/ui/Providers";
 import { contact, site } from "@/content/site";
@@ -159,6 +160,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <SiteFooter />
           <RevealObserver />
+          <SmoothAnchors />
           <Cursor />
         </Providers>
       </body>

@@ -106,8 +106,8 @@ export const projects: Project[] = [
         body: "The main model (gpt-oss-120b on Groq) gets one retry. The smaller gpt-oss-20b is tried once, and only for rate limits, server errors, timeouts or dropped connections, never for request errors that would simply fail again. If both fail, the customer hears a polite apology instead of an exception.",
       },
       {
-        title: "Checked after generation, too",
-        body: "Post-processing removes speed promises the knowledge does not support (\"immediately\"), unconditional refund promises and refusals that contradict an answer, and makes sure the right contact details are present.",
+        title: "Validation is its own stage",
+        body: "Between the model and the reply, code checks every generated answer. It removes speed promises the knowledge does not support (\"immediately\"), unconditional refund promises and refusals that contradict an answer, and makes sure the right contact details are present.",
       },
       {
         title: "Voice that can be interrupted",

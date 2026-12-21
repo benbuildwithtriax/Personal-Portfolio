@@ -97,7 +97,7 @@ export function SiteNav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ${
+      className={`site-header fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ${
         solid
           ? "border-b border-line bg-ink/80 backdrop-blur-xl backdrop-saturate-150"
           : "border-b border-transparent bg-transparent"
