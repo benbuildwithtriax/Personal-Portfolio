@@ -171,7 +171,7 @@ export function AgentFlow({ compact = false, active = true }: { compact?: boolea
                 className="group relative flex min-w-0 cursor-pointer items-center gap-3 rounded-[2px] py-1.5 text-left outline-offset-4 md:flex-col md:py-0 md:text-center"
               >
                 <span
-                  className={`relative z-10 grid size-10 shrink-0 place-items-center rounded-full border font-mono text-[11px] transition-[background-color,border-color,color,box-shadow] duration-500 ${
+                  className={`relative z-10 grid size-10 shrink-0 place-items-center rounded-full border font-mono text-[11px] transition-[border-color,box-shadow] duration-500 ${
                     on
                       ? "border-lime bg-lime text-ink shadow-[0_0_0_6px_color-mix(in_oklab,var(--color-lime)_16%,transparent)]"
                       : done

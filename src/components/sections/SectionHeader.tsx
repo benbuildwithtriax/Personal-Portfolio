@@ -27,8 +27,10 @@ export function SectionHeader({
           accent={accent}
           className="weight-shift font-display text-[clamp(2.4rem,6vw,5.75rem)] font-[400] leading-[0.98] tracking-[-0.03em]"
         />
+        {/* Not revealed on scroll: this text is often the largest thing on a
+            phone screen, and must not wait for scripts to appear. */}
         {intro ? (
-          <div data-reveal className="mt-8 max-w-[38rem] text-lg leading-relaxed text-ivory-2">
+          <div className="mt-8 max-w-[38rem] text-lg leading-relaxed text-ivory-2">
             {intro}
           </div>
         ) : null}

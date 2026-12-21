@@ -89,7 +89,7 @@ export function Contact() {
                 src={selfie}
                 alt="Ben Okwulu in a white MyKaab T-shirt and green-tinted glasses"
                 placeholder="blur"
-                sizes="(min-width: 768px) 30vw, 70vw"
+                sizes="(min-width: 1440px) 422px, (min-width: 768px) 30vw, 70vw"
                 className="h-full w-full object-cover"
               />
             </div>

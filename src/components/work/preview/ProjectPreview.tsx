@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 
 import type { Project, Shot } from "@/content/projects";
+import { stageSizes } from "@/lib/stageSizes";
 import { InView } from "@/components/ui/InView";
 import { AgentFlow } from "@/components/visuals/AgentFlow";
 import { BrowserFrame } from "@/components/visuals/BrowserFrame";
@@ -23,7 +24,7 @@ type View = { id: string; label: string; caption: string; render: (c: Ctx) => Re
 
 /** Frames keep their shape and never outgrow the stage (see --ph in globals). */
 const WIDE = "mx-auto w-full stage:max-w-[calc((var(--ph)-2.25rem)*1.6)]";
-const FRAME_SIZES = "(min-width: 1024px) 56vw, 94vw";
+const FRAME_SIZES = stageSizes(782, 55, "90vw");
 const LOCAL = "127.0.0.1 · local demo";
 
 const find = (shots: Shot[], word: string) =>
@@ -58,11 +59,12 @@ const views: Record<Exclude<Project["id"], "agent">, View[]> = {
         const phone = find(project.shots, "home on a phone");
         return (
           <div className={`${WIDE} relative pb-[8%] pr-[6%]`}>
-            <BrowserFrame src={full.src} alt={full.alt} url="triax.com.ng" autoScroll scrollable={false} eager={eager} sizes={FRAME_SIZES} />
+            <BrowserFrame src={full.src} alt={full.alt} url="triax.com.ng" autoScroll scrollable={false} eager={eager} sizes={stageSizes(735, 52, "86vw")} />
             <PhoneFrame
               src={phone.src}
               alt={phone.alt}
               eager={eager}
+              sizes={stageSizes(155, 11, "(min-width: 640px) 19vw, 24vw")}
               className="absolute bottom-0 right-0 w-[21%] rotate-[2deg] transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] max-sm:w-[27%] [[data-active]_&]:-translate-y-[5%] [[data-active]_&]:rotate-[4deg]"
             />
           </div>

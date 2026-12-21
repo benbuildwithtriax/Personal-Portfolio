@@ -200,6 +200,9 @@ const tests = [
   }],
   ["agent: six stages, same names, on home and case study", {}, async (page, check) => {
     const read = (root) => page.locator(`${root} [role=tab]`).evaluateAll((els) => els.map((e) => e.querySelector("span + span > span").textContent.trim()));
+    // The previews are built only when the stage is near.
+    await page.locator(".project-stage").scrollIntoViewIfNeeded();
+    await page.locator(".project-stage [role=tab]").first().waitFor({ state: "attached" });
     check(JSON.stringify(await read(".project-stage")) === JSON.stringify(stages), "home stages");
     await page.goto(`${base}/work/ai-customer-care-agent`);
     check(JSON.stringify(await read("main")) === JSON.stringify(stages), "case-study stages");

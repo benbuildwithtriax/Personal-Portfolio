@@ -52,7 +52,7 @@ export function About() {
                 src={portrait}
                 alt="Ben Okwulu, smiling, in a lavender kaftan and black-framed glasses"
                 placeholder="blur"
-                sizes="(min-width: 768px) 38vw, 90vw"
+                sizes="(min-width: 1440px) 536px, (min-width: 768px) 38vw, 90vw"
                 className="h-full w-full object-cover"
               />
               <div aria-hidden className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-ivory/10" />

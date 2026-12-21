@@ -79,7 +79,8 @@ export function ProjectStage() {
     };
   }, [put]);
 
-  // Fetch the first view of every project just before the stage arrives.
+  // Build the previews, and fetch their first views, just before the stage
+  // arrives. On phones the stage is never shown, so this never runs.
   useEffect(() => {
     const el = track.current;
     if (!el) return;
@@ -210,7 +211,13 @@ export function ProjectStage() {
               <StageCopy project={p} />
               <div className="stage-visual col-span-7 min-w-0 xl:-mr-[calc(var(--gutter)*0.5)]">
                 <div className="stage-visual-inner">
-                  <ProjectPreview project={p} active={k === active} eager={near} />
+                  {near ? (
+                    <ProjectPreview project={p} active={k === active} eager />
+                  ) : (
+                    <noscript>
+                      <ProjectPreview project={p} active={k === active} />
+                    </noscript>
+                  )}
                 </div>
               </div>
             </article>
