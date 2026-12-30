@@ -201,7 +201,7 @@ export const projects: Project[] = [
       "Work ran in deliberate phases: security and reliability first, then a design system, page-by-page redesigns, motion, a light theme, SEO and structured data, performance, and finally accessibility milestones tested with automated tools and two independent test rounds.",
     ],
     contribution:
-      "Everything after the initial import is Ben's work (267 commits). The original codebase, and who wrote it, predates the repository's history and is not claimed here.",
+      "Everything after the initial import is Ben's work (283 commits). The original codebase, and who wrote it, predates the repository's history and is not claimed here.",
     decisions: [
       {
         title: "Harden before redesigning",
@@ -233,7 +233,7 @@ export const projects: Project[] = [
       { value: "~50%", label: "Smaller first visit", detail: "about 1,066 KB to 517 KB on Home" },
       { value: "527", label: "Automated a11y checks passing", detail: "draft report, 0 failed" },
       { value: "1.3 s", label: "Home LCP, best lab run", detail: "phone emulation, from 2.1–4.6 s (22 Oct 2026); an 8-run re-measure next day found a median of 2.35 s and no clear change" },
-      { value: "267", label: "Commits", detail: "21 Oct – 18 Dec 2026" },
+      { value: "283", label: "Commits", detail: "21 Oct – 21 Dec 2026" },
     ],
     stack: [
       "Next.js 16",

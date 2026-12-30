@@ -17,9 +17,11 @@ export const site = {
   description:
     "Ben Okwulu is a software developer in Nigeria building AI systems, backends and web products — a retrieval-based customer care agent, the Triax Technologies website, a society of a hundred simulated people, an interactive time machine and more.",
   motto: "Repetition is the law of lasting effect.",
-  // Sum of commits authored by Ben since 1 July 2026 across the six
-  // repositories shown on this site (counted with git on 2026-12-18).
-  commitsSinceJuly: 647,
+  // Sum of commits authored by Ben since 1 July 2026 across the eight
+  // repositories behind the work shown on this site, all branches, merges
+  // included (counted with git on 2026-12-30). The portfolio's own
+  // repository is not counted.
+  commitsSinceJuly: 695,
 } as const;
 
 export const contact = {
