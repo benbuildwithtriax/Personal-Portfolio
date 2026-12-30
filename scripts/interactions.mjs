@@ -4,7 +4,7 @@
 import { chromium } from "@playwright/test";
 
 const base = process.argv[2] ?? "http://localhost:3100";
-const slugs = ["ai-customer-care-agent", "triax-website", "human-nature-simulator", "chronos", "mykaab-ai-advertising-studio", "triax-tech-shop", "triax-habit-tracker"];
+const slugs = ["ai-customer-care-agent", "triax-website", "human-nature-simulator", "chronos", "mykaab-ai-advertising-studio", "tech-shop", "triax-habit-tracker"];
 const N = slugs.length;
 const stages = ["Input", "Router", "Retrieval", "Model", "Validation", "Output"];
 const browser = await chromium.launch();
@@ -196,7 +196,7 @@ const tests = [
         check((await buttons.nth(i).getAttribute("aria-pressed")) === "true", `${name} not marked`);
       }
     }
-    check(n === 34, `views seen: ${n}`);
+    check(n === 35, `views seen: ${n}`);
     await settled(page, N - 1, check, "still on the last project");
   }],
   ["agent: six stages, same names, on home and case study", {}, async (page, check) => {
@@ -326,7 +326,7 @@ for (const [w, h] of [[320, 640], [360, 740], [375, 667], [390, 844], [430, 932]
         await page.waitForTimeout(1900);
         check((await b.getAttribute("aria-current")) === "true", `panel rail ${k}`);
       }
-      const shop = page.locator("#project-triax-tech-shop");
+      const shop = page.locator("#project-tech-shop");
       for (const v of ["Cart", "Phone"]) {
         await shop.getByRole("button", { name: v, exact: true }).tap();
         await page.waitForTimeout(200);

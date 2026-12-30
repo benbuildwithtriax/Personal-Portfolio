@@ -11,13 +11,20 @@ import triaxHomeMobile from "@/assets/work/triax/home-mobile.webp";
 import triaxProductsMobile from "@/assets/work/triax/products-mobile.webp";
 import triaxAboutMobile from "@/assets/work/triax/about-mobile.webp";
 
-import shopCatalog from "@/assets/work/shop/catalog-desktop.webp";
-import shopCatalogDark from "@/assets/work/shop/catalog-desktop-dark.webp";
-import shopProduct from "@/assets/work/shop/product-desktop.webp";
+import shopHome from "@/assets/work/shop/home-desktop.webp";
+import shopListing from "@/assets/work/shop/listing-desktop.webp";
 import shopCart from "@/assets/work/shop/cart-desktop.webp";
-import shopAdmin from "@/assets/work/shop/admin-desktop.webp";
+import shopProduct from "@/assets/work/shop/product-desktop.webp";
+import shopSearch from "@/assets/work/shop/search-desktop.webp";
+import shopCompare from "@/assets/work/shop/compare-desktop.webp";
 import shopLogin from "@/assets/work/shop/login-desktop.webp";
-import shopCatalogMobile from "@/assets/work/shop/catalog-mobile.webp";
+import shopAdmin from "@/assets/work/shop/admin-dashboard-desktop.webp";
+import shopAnalytics from "@/assets/work/shop/admin-analytics-desktop.webp";
+import shopOrders from "@/assets/work/shop/admin-orders-desktop.webp";
+import shopInventory from "@/assets/work/shop/admin-inventory-desktop.webp";
+import shopProductDark from "@/assets/work/shop/product-dark-desktop.webp";
+import shopHomeMobile from "@/assets/work/shop/home-mobile.webp";
+import shopListingMobile from "@/assets/work/shop/listing-mobile.webp";
 import shopProductMobile from "@/assets/work/shop/product-mobile.webp";
 
 import simSociety from "@/assets/work/simulator/society-desktop.webp";
@@ -546,50 +553,56 @@ export const projects: Project[] = [
   },
   {
     id: "shop",
-    slug: "triax-tech-shop",
+    slug: "tech-shop",
     index: "06",
-    title: "Triax Tech Shop",
+    title: "Tech Shop",
     shortTitle: "Tech Shop",
     category: "Full-stack e-commerce · Payments · Security",
-    period: "Jul – Oct 2026",
-    status: "Complete and tested locally · not deployed",
-    role: "Sole developer: backend, frontend and design",
+    period: "Jul – Dec 2026",
+    status: "Live demo · open source",
+    role: "Sole developer of the original; December rebuild directed, built with Claude Code",
     summary:
-      "An online electronics store with a real checkout: Paystack payments, stock reservations, automatic refunds and an admin back office, built with Flask and PostgreSQL and a hand-written frontend.",
+      "A complete online store for technology products: a server-rendered storefront, a checkout that reserves stock and confirms payment on the server, and an admin area for running the business. The public demo runs on sample data with simulated payments.",
     pitch:
-      "A storefront where money only moves once it is verified: Paystack webhooks, held stock, automatic refunds and revocable sessions, backed by 219 test functions.",
+      "A store where prices, stock and payment are all decided on the server, with an admin area anyone can open read-only. 360 tests, and live to try.",
     overview: [
-      "The Tech Shop was Ben's first substantial application, started in his first week at Triax. It grew from a simple catalogue into a complete store: accounts with email verification, a catalogue with categories and galleries, wishlists, reviews from verified buyers, a cart, Nigerian delivery details, Paystack checkout, order history, refunds and an admin dashboard.",
-      "In October the project went through a one-day hardening pass, about 25 commits, followed the next day by payments, refunds and email verification. That pass turned a working app into one that is careful about money, stock and sessions.",
+      "The shop was Ben's first substantial application, started in his first week at Triax as the Triax Tech Shop. By October it had accounts, a cart, Paystack checkout, stock holds, automatic refunds and a one-day security hardening pass, but it only ever ran on a local machine.",
+      "In December it was rebuilt as Tech Shop, a general technology store, and deployed. Pages are now rendered on the server with Jinja. The catalogue gained brands, product options with their own price and stock, search with suggestions, filters that live in the URL, compare, promo codes and delivery pricing. The admin area grew into a dashboard, analytics, orders, an inventory ledger, customers, promo codes and settings.",
+      "The live site is a demonstration. Its 34 products, 10 brands, customers and orders are invented, every page says so, and checkout ends on a simulated payment page where the visitor picks the outcome. The sign-in page lets anyone open the admin area as a viewer that can look at every screen and change nothing.",
     ],
     contribution:
-      "Built entirely by Ben over 79 commits, from the first scaffold to the payment flow. The screenshots come from a local copy running against demo data.",
+      "Ben built the original shop over 79 commits from July to October; 35 of those were co-authored with Claude Code. The December rebuild and deployment were directed by Ben through written briefs and written with Claude Code, and its six commits record the co-authorship. The repository is public.",
     decisions: [
       {
-        title: "Money only moves once it's verified",
-        body: "An order is marked paid only after Paystack confirms the exact amount, and webhooks are signature-checked. A payment that lands after the hold expires re-reserves the stock if it is still available. If it isn't, the order is refunded automatically.",
+        title: "One function prices everything",
+        body: "The cart preview and the real order are priced by the same server function, including option prices, the promo code and delivery. Prices sent by the browser are ignored, so the total a customer sees is the total the order carries.",
       },
       {
-        title: "Stock is held, not oversold",
-        body: "Unpaid orders hold their stock for 30 minutes. Decrements are atomic and use server-side prices, which fixed a check-then-act race. Status transitions use compare-and-set, so a cancellation restocks exactly once.",
+        title: "Stock is a ledger",
+        body: "Every change to stock goes through one service. Taking stock is a single conditional update that cannot go below zero, and each change writes a movement record with its reason. Placing an order reserves its stock for 30 minutes; expiry, cancellation and refund return it.",
       },
       {
-        title: "Sessions that can be revoked",
-        body: "JWTs live in httpOnly cookies with CSRF double-submit protection. Access tokens last 15 minutes and refresh silently. Logout revokes the session's tokens, and a token-version bump ends every session after a password change or reset.",
+        title: "Payment is confirmed by the server",
+        body: "An order is marked paid only after the provider confirms it for exactly the expected amount, by signed webhook or by server-side verification. The browser's return from the payment page is never trusted. Paystack and the simulated provider sit behind the same interface.",
       },
       {
-        title: "Abuse-aware by default",
-        body: "Logins are rate-limited per IP and per account, and take the same time whether or not the email exists. Reset tokens are hashed and expire after 15 minutes, uploads are checked by content and re-encoded to strip EXIF data, and production refuses to start with unsafe settings.",
+        title: "A demo that can't be changed",
+        body: "The read-only viewer is enforced on the server: every admin route that writes refuses it, rather than the interface hiding a button. Customer names, emails, phones and addresses are masked for it, and search by customer is switched off so masked details cannot be guessed.",
       },
       {
-        title: "Rules that live in the database",
-        body: "Sixteen Alembic migrations, CHECK constraints, prices in whole naira (decimals rejected), case-insensitive emails, indexed foreign keys, and archiving instead of deletion for products that have order history.",
+        title: "No build step, strict policy",
+        body: "Pages arrive as complete HTML and plain ES modules add the cart, search and admin screens. Because nothing is inlined, the Content-Security-Policy allows scripts and styles only from the site itself.",
+      },
+      {
+        title: "It refuses to start unsafe",
+        body: "In production the app checks its own configuration at start-up and will not run with a placeholder secret, SQLite, debug mode, insecure cookies, a test payment key, or simulated payments outside demo mode. On Vercel the failure page names the settings to fix, never their values.",
       },
     ],
     metrics: [
-      { value: "219", label: "Test functions", detail: "253 cases once parametrised; isolated database per test" },
-      { value: "16", label: "Database migrations" },
-      { value: "11", label: "API blueprints" },
+      { value: "360", label: "API and page tests", detail: "collected by pytest from 303 test functions, 30 Dec 2026" },
+      { value: "6", label: "Browser journeys", detail: "Playwright, each at desktop and phone size" },
+      { value: "17", label: "Database migrations" },
+      { value: "34", label: "Demo products", detail: "9 categories, 10 invented brands" },
       { value: "30 min", label: "Stock hold per unpaid order" },
     ],
     stack: [
@@ -598,29 +611,45 @@ export const projects: Project[] = [
       "SQLAlchemy 2",
       "Alembic",
       "PostgreSQL",
+      "Jinja",
       "Marshmallow",
       "Flask-JWT-Extended",
       "Flask-Limiter",
       "Paystack",
       "Pillow",
       "pytest",
-      "HTML · CSS · JavaScript",
+      "Playwright",
+      "HTML · CSS · ES modules",
+      "Vercel",
     ],
-    links: [],
-    privateNote: "Private repository.",
+    language: "Python",
+    links: [
+      { label: "Open Tech Shop", href: "https://techshophq.vercel.app/", kind: "live" },
+      { label: "Source on GitHub", href: "https://github.com/benbuildwithtriax/Tech-Shop", kind: "source" },
+    ],
     shots: [
-      { src: shopCatalog, alt: "Triax Tech Shop catalogue with a featured Bluetooth speaker", caption: "Catalogue with the featured-product banner", device: "desktop" },
-      { src: shopProduct, alt: "Product page for wireless headphones with a gallery and add-to-cart", caption: "Product page with gallery and reviews", device: "desktop" },
-      { src: shopCart, alt: "Cart with Nigerian delivery details and a Paystack payment button", caption: "Cart and delivery details before Paystack", device: "desktop" },
-      { src: shopAdmin, alt: "Admin dashboard with stock, revenue and an add-item form", caption: "Admin: inventory, stats and catalogue management", device: "desktop" },
-      { src: shopCatalogDark, alt: "Tech Shop catalogue in dark mode", caption: "Dark mode", device: "desktop" },
-      { src: shopLogin, alt: "Tech Shop sign-in page", caption: "Sign in", device: "desktop" },
-      { src: shopCatalogMobile, alt: "Tech Shop catalogue on a phone", caption: "Catalogue on a phone", device: "mobile" },
-      { src: shopProductMobile, alt: "Tech Shop product page on a phone", caption: "Product page on a phone", device: "mobile" },
+      { src: shopHome, alt: "Tech Shop home page with the headline Technology, considered and a featured phone, under a banner saying the store is a demonstration", caption: "Home: the storefront, labelled as a demonstration", device: "desktop" },
+      { src: shopListing, alt: "Audio category listing with filters for brand, price, rating and availability beside product cards", caption: "Listing: filters that live in the URL", device: "desktop", url: "category/audio" },
+      { src: shopCart, alt: "Cart with a phone and a monitor, the promo code WELCOME10 applied, free delivery unlocked and a total of ₦1,129,500", caption: "Cart: priced by the server, promo code applied", device: "desktop", url: "cart" },
+      { src: shopProduct, alt: "Product page for the Kestrel One phone with a gallery, storage options, price and add-to-cart", caption: "Product page with options and live stock", device: "desktop", url: "product/kestrel-one" },
+      { src: shopSearch, alt: "Search box with live suggestions for the letters nim", caption: "Search with live suggestions", device: "desktop" },
+      { src: shopCompare, alt: "Compare page with three products side by side and their specifications in rows", caption: "Compare: up to four products side by side", device: "desktop", url: "compare" },
+      { src: shopLogin, alt: "Sign-in page with a button labelled View the admin area (read-only)", caption: "Sign in, or open the admin area read-only", device: "desktop", url: "login" },
+      { src: shopAdmin, alt: "Admin dashboard under a read-only demo banner: revenue, orders, average order value, a revenue chart and orders needing attention", caption: "Admin dashboard, through the read-only viewer", device: "desktop", url: "admin" },
+      { src: shopAnalytics, alt: "Admin analytics with revenue and orders per day compared with the previous period", caption: "Analytics: a period against the one before", device: "desktop", url: "admin/analytics" },
+      { src: shopOrders, alt: "Admin orders list with statuses and payment states, customer details masked", caption: "Orders, with customer details masked", device: "desktop", url: "admin/orders" },
+      { src: shopInventory, alt: "Admin inventory with stock levels per product and low-stock alerts", caption: "Inventory: stock levels and the movement ledger", device: "desktop", url: "admin/inventory" },
+      { src: shopProductDark, alt: "The Kestrel One product page in the dark theme", caption: "Dark theme", device: "desktop", url: "product/kestrel-one" },
+      { src: shopHomeMobile, alt: "Tech Shop home page on a phone", caption: "Home on a phone", device: "mobile" },
+      { src: shopListingMobile, alt: "Audio listing on a phone", caption: "Listing on a phone", device: "mobile" },
+      { src: shopProductMobile, alt: "Kestrel One product page on a phone", caption: "Product on a phone", device: "mobile" },
     ],
     limitations: [
-      "Not deployed. The README has a deployment checklist (gunicorn or waitress, Redis-backed rate limits, a live webhook URL) that hasn't been run yet.",
-      "The frontend has no build step, which keeps it simple but means no bundling or type checking.",
+      "The live site is a demonstration: sample data and simulated payments. By the project's own notes it has not been run against live Paystack, a real SMTP server or Vercel Blob.",
+      "One currency and market: prices are in naira and delivery covers Nigerian states. Customers cannot cancel their own orders; staff do it from the admin area.",
+      "Search is simple text matching, and recommendations are simple counts. Catalogue pictures are generated illustrations, not photographs.",
+      "Rate-limit counters on Vercel are kept per function instance unless Redis is connected, which is weaker than on a single server.",
+      "The pinned Pillow release has an open advisory with no fixed version yet; uploads are limited to administrators and re-encoded.",
     ],
     visual: "storefront",
   },

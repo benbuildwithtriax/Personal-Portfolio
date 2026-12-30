@@ -44,10 +44,10 @@ export const journey: Milestone[] = [
   {
     date: "Jul – Oct 2026",
     title: "Triax Tech Shop",
-    body: "From scaffold to Paystack payments and automatic refunds over 79 commits, including a one-day security hardening pass.",
+    body: "From scaffold to Paystack payments and automatic refunds over 79 commits, including a one-day security hardening pass. Rebuilt and deployed in December as Tech Shop.",
     commit: "d0f74c2",
     kind: "project",
-    slug: "triax-tech-shop",
+    slug: "tech-shop",
   },
   {
     date: "Sep 2026",

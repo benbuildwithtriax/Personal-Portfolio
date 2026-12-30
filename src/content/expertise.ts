@@ -71,7 +71,7 @@ export const skills: Skill[] = [
     projects: ["website", "shop", "habits"],
     evidence: {
       website: "Holds the content behind the custom admin.",
-      shop: "CHECK constraints, atomic stock updates and 16 migrations.",
+      shop: "CHECK constraints, atomic stock updates and 17 migrations.",
       habits: "Composite keys enforce ownership and make check-ins idempotent.",
     },
   },
@@ -91,7 +91,7 @@ export const skills: Skill[] = [
       website: "A hand-written canvas globe and six drawn hero scenes, no motion library.",
       chronos: "An SVG year dial and an atlas drawn without a map library.",
       simulator: "A force-directed network and line charts in hand-written SVG.",
-      shop: "A hand-written frontend with no build step.",
+      shop: "Server-rendered pages with hand-written CSS and ES modules, no build step.",
     },
   },
   {
@@ -193,7 +193,7 @@ export const skills: Skill[] = [
     tier: "built",
     projects: ["shop"],
     evidence: {
-      shop: "Eleven API blueprints over SQLAlchemy 2.",
+      shop: "A JSON API and server-rendered pages over SQLAlchemy 2.",
     },
   },
   {
@@ -219,7 +219,7 @@ export const skills: Skill[] = [
     tier: "built",
     projects: ["shop"],
     evidence: {
-      shop: "Signed webhooks, exact-amount checks and automatic refunds. Tested locally.",
+      shop: "Signed webhooks, exact-amount checks and automatic refunds. Tested; the live demo simulates payment.",
     },
   },
   {
@@ -236,7 +236,7 @@ export const skills: Skill[] = [
     projects: ["agent", "shop"],
     evidence: {
       agent: "509 test functions that need no network or API keys.",
-      shop: "219 test functions, with an isolated database per test.",
+      shop: "360 API and page tests, plus six browser journeys.",
     },
   },
   {

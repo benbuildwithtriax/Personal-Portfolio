@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 31536000,
   },
+  async redirects() {
+    // The shop dropped "Triax" from its name; keep the old address working.
+    return [{ source: "/work/triax-tech-shop", destination: "/work/tech-shop", permanent: true }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

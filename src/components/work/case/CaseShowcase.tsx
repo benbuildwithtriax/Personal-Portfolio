@@ -16,7 +16,6 @@ import { DayLoop, MindStudy, SimChecks } from "./SimulatorEvidence";
 import { Walkthrough, type Step } from "./Walkthrough";
 import { Sequence, type Message } from "./Sequence";
 import { TestBreakdown, EndpointMap } from "./HabitsEvidence";
-import { shopSteps } from "./shopSteps";
 import { BeforeAfterBlock } from "./BeforeAfterBlock";
 import { Block } from "./Block";
 
@@ -63,15 +62,9 @@ export function CaseLead({ project }: { project: Project }) {
       return (
         <div data-reveal className="container-x mt-16 md:mt-24">
           <Walkthrough
-            demo
-            steps={shopSteps}
-            url="127.0.0.1 · local demo"
-            note={
-              <>
-                <span className="text-ember">Demonstration.</span> Captured from a local copy on demo data. Tested locally,
-                not deployed; the payment provider was not connected and no payment was made.
-              </>
-            }
+            steps={shopTour(project)}
+            url={host(project)}
+            note={`A visit to the live demo, then its admin area through the public read-only viewer. Sample data and simulated payments; no account was created and no order placed. Captured ${CAPTURED}.`}
           />
         </div>
       );
@@ -151,7 +144,7 @@ export function CaseFeature({ project }: { project: Project }) {
     case "shop":
       return (
         <Block eyebrow="Checkout, server side" title="Money moves only once it is verified." intro="What happens between the cart and a paid order. The prices, the hold and the verification all live on the server.">
-          <Sequence lanes={["Browser", "Shop API", "Paystack"]} messages={shopMessages} offNote="Dashed: steps that need Paystack, not exercised in the local demo shown above" />
+          <Sequence lanes={["Browser", "Shop API", "Payment provider"]} messages={shopMessages} offNote="Dashed: steps that involve the provider. On the live demo a simulated provider stands in for Paystack and the visitor chooses the outcome" />
         </Block>
       );
     case "habits":
@@ -199,6 +192,21 @@ const CAPTURED = "30 December 2026";
 
 const host = (project: Project) => new URL(liveLink(project)!.href).host;
 const shot = (project: Project, word: string) => project.shots.find((s) => s.caption.toLowerCase().includes(word))!;
+
+function shopTour(project: Project): Step[] {
+  return tour(project, [
+    ["home:", "Storefront", "Featured products, categories, brands and deals, rendered on the server. A banner on every page says the store is a demonstration.", "home on a phone"],
+    ["listing:", "Listing", "Filter by brand, price, rating, availability and offers. Each filter is part of the address, so a result can be shared or bookmarked.", "listing on a phone"],
+    ["product page", "Product", "Options such as storage carry their own price and stock. A product with options cannot be added until one is chosen.", "product on a phone"],
+    ["compare:", "Compare", "Up to four products with their specifications lined up in rows."],
+    ["cart:", "Cart", "Works before signing in and merges into the account afterwards. The promo code and free delivery here were applied by the server."],
+    ["sign in", "The way in", "Checkout needs an account. For anyone curious about the other side, one button opens the admin area as a viewer."],
+    ["admin dashboard", "Admin", "Revenue, orders and what needs attention, over sample orders. The viewer can open every screen; the server refuses every write."],
+    ["analytics:", "Analytics", "Any period compared with the one before it, with revenue by category and delivery state and a CSV export."],
+    ["orders,", "Orders", "Status, payment and fulfilment for each order. Names, emails and addresses are masked for the viewer."],
+    ["inventory:", "Inventory", "Stock per product and option, low-stock alerts, and a history of every change with its reason."],
+  ]);
+}
 
 /** Walkthrough steps drawn from a project's captured screens: [caption word, name, body, phone caption word]. */
 function tour(project: Project, list: [string, string, string, string?][]): Step[] {
@@ -248,14 +256,15 @@ function studioChapters(project: Project): Chapter[] {
 }
 
 const shopMessages: Message[] = [
-  { from: 0, to: 1, label: "POST /cart/checkout", detail: "Only for a verified email; 403 otherwise." },
-  { from: 1, to: 1, label: "Reserve stock, fix the amount", detail: "Prices come from the server, in kobo. Stock is held for 30 minutes." },
-  { from: 1, to: 2, label: "Initialise a transaction", detail: "NGN, amount in kobo.", off: true },
-  { from: 1, to: 0, label: "201 · authorization_url", detail: "The browser goes to Paystack's page to pay.", off: true },
-  { from: 0, to: 1, label: "POST /payments/verify", detail: "On return, with the payment reference.", off: true },
-  { from: 1, to: 2, label: "Verify the transaction", detail: "Accepted only if status, amount, currency and reference all match.", off: true },
-  { from: 2, to: 1, label: "Webhook · charge.success", detail: "HMAC-SHA512 signature checked, then verified again.", off: true },
-  { from: 1, to: 1, label: "Mark paid, exactly once", detail: "A compare-and-set update: one paid order, one email. A late payment re-reserves stock or is refunded automatically." },
+  { from: 0, to: 1, label: "POST /api/cart/quote", detail: "The cart preview. Priced by the same function that prices the order." },
+  { from: 0, to: 1, label: "POST /api/cart/checkout", detail: "Signed in, delivery details validated first. A bad address never reserves stock." },
+  { from: 1, to: 1, label: "Reserve stock, fix the amount", detail: "Server prices only. Each line is a conditional update that cannot go below zero. Held for 30 minutes." },
+  { from: 0, to: 1, label: "POST /api/payments/orders/:id/pay", detail: "Asks for a payment page for this order." },
+  { from: 1, to: 2, label: "Initialise a transaction", detail: "Amount in kobo, with the order's reference.", off: true },
+  { from: 0, to: 1, label: "POST /api/payments/verify", detail: "On return, with the reference. The return itself proves nothing.", off: true },
+  { from: 1, to: 2, label: "Verify the transaction", detail: "Accepted only for exactly the expected amount.", off: true },
+  { from: 2, to: 1, label: "Webhook", detail: "HMAC-SHA512 signature checked against the raw body.", off: true },
+  { from: 1, to: 1, label: "Mark paid, exactly once", detail: "A compare-and-set update. A payment that lands after the hold expired re-reserves stock or is refunded." },
 ];
 
 const authMessages: Message[] = [

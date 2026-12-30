@@ -46,12 +46,12 @@ export const measurements: Measurement[] = [
   },
   {
     id: "shop-tests",
-    value: "219",
-    quantity: "Test functions",
-    method: "pytest suite across 21 files, each test on an isolated database; 253 cases once parametrised",
-    source: "Counted in the repository's tests/",
-    project: "Triax Tech Shop",
-    href: "/work/triax-tech-shop#evidence",
+    value: "360",
+    quantity: "API and page tests",
+    method: "pytest collects 360 tests from 303 test functions; six browser journeys run separately at two sizes",
+    source: "Collected from the repository's tests/ on 30 December 2026",
+    project: "Tech Shop",
+    href: "/work/tech-shop#evidence",
   },
   {
     id: "habit-tests",

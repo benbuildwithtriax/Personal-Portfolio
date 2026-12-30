@@ -17,7 +17,6 @@ import { StudioCollage } from "@/components/visuals/StudioCollage";
 import { BeforeAfter } from "@/components/work/case/BeforeAfter";
 import { pairs } from "@/components/work/case/BeforeAfterBlock";
 import { EndpointMap, TestBreakdown } from "@/components/work/case/HabitsEvidence";
-import { shopSteps } from "@/components/work/case/shopSteps";
 import { Readings } from "@/components/work/case/WebsiteEvidence";
 
 type Ctx = { project: Project; active: boolean; eager: boolean };
@@ -26,24 +25,9 @@ type View = { id: string; label: string; caption: string; render: (c: Ctx) => Re
 /** Frames keep their shape and never outgrow the stage (see --ph in globals). */
 const WIDE = "mx-auto w-full stage:max-w-[calc((var(--ph)-2.25rem)*1.6)]";
 const FRAME_SIZES = stageSizes(782, 55, "90vw");
-const LOCAL = "127.0.0.1 · local demo";
 
 const find = (shots: Shot[], word: string) =>
   shots.find((s) => s.caption.toLowerCase().includes(word)) ?? shots[0];
-
-function shopView(name: string, label: string, caption: string): View {
-  const step = shopSteps.find((s) => s.name === name)!;
-  return {
-    id: label.toLowerCase(),
-    label,
-    caption,
-    render: () => (
-      <div className={WIDE}>
-        <BrowserFrame src={step.desktop.src} alt={step.desktop.alt} url={LOCAL} scrollable={false} sizes={FRAME_SIZES} />
-      </div>
-    ),
-  };
-}
 
 /** A captured screen of a live project, in a browser frame at its own address. */
 function screen(id: string, label: string, word: string, caption: string): View {
@@ -239,26 +223,27 @@ const views: Record<Exclude<Project["id"], "agent">, View[]> = {
     {
       id: "overview",
       label: "Overview",
-      caption: "A local copy on demo data. Not deployed.",
+      caption: `The live demo: sample data, simulated payments. ${CAPTURED}`,
       render: ({ project, eager }) => (
         <div className="mx-auto w-full stage:max-w-[calc(var(--ph)*1.5)]">
           <Storefront shots={project.shots} eager={eager} />
         </div>
       ),
     },
-    shopView("Product", "Product", "One item, with price and live stock. Local demo data."),
-    shopView("Cart", "Cart", "Two demo items and a demo address. Totals come from the server."),
-    shopView("Checkout handover", "Checkout", "The order holds its stock for 30 minutes. No payment provider was connected."),
-    shopView("Admin", "Admin", "The back office. Revenue is zero because nothing was paid."),
+    screen("product", "Product", "product page", "Options carry their own price and stock."),
+    screen("cart", "Cart", "cart:", "Two items and a promo code. The server sets every figure."),
+    screen("compare", "Compare", "compare:", "Up to four products, side by side."),
+    screen("admin", "Admin", "admin dashboard", "Open to any visitor, read-only. The server refuses every write."),
+    screen("inventory", "Inventory", "inventory:", "Every stock change is recorded with its reason."),
     {
       id: "phone",
       label: "Phone",
-      caption: "Catalogue and product page on a phone. Local demo data.",
+      caption: "Home, a listing and a product at 390 pixels wide.",
       render: ({ project }) => (
         <Phones shots={project.shots.filter((s) => s.device === "mobile")} label="Tech Shop on a phone" />
       ),
     },
-    shopView("Dark mode", "Dark", "The same catalogue in the shop's own dark theme."),
+    screen("dark", "Dark", "dark theme", "The shop's own dark theme."),
   ],
   habits: [
     {

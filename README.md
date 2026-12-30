@@ -64,7 +64,7 @@ node scripts/interactions.mjs http://localhost:3100
 
 - **Screenshots.** The project screenshots are real.
   - Triax website: captured from the live site.
-  - Tech Shop: captured from a local run against demo data.
+  - Tech Shop: captured from the live demo with `scripts/capture-techshop.mjs` (visitor pages and the read-only admin viewer).
   - Studio: frames rendered by the studio's own engine.
   - Chronos and the Human Nature Simulator: captured from the live apps with `scripts/capture-chronos.mjs` and `scripts/capture-hns.mjs`.
 - **The simulator's relationship map.** `capture-hns.mjs` founds a society from a named seed in the live app and saves its state at five days; `scripts/build-society.mjs <capture-dir>` turns those saves into `src/content/society.generated.json`. The people, ties and figures are the simulator's own.

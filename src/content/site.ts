@@ -21,7 +21,7 @@ export const site = {
   // repositories behind the work shown on this site, all branches, merges
   // included (counted with git on 2026-12-30). The portfolio's own
   // repository is not counted.
-  commitsSinceJuly: 695,
+  commitsSinceJuly: 701,
 } as const;
 
 export const contact = {
