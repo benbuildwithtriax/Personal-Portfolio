@@ -1,4 +1,4 @@
-import type { Step } from "./ShopWalkthrough";
+import type { Step } from "./Walkthrough";
 
 import catalog from "@/assets/work/shop/walkthrough/catalog-desktop.webp";
 import catalogMobile from "@/assets/work/shop/walkthrough/catalog-mobile.webp";

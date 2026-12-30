@@ -1,15 +1,19 @@
-import type { Project } from "@/content/projects";
+import { liveLink, type Project } from "@/content/projects";
 import { AgentFlow } from "@/components/visuals/AgentFlow";
+import { BrowserFrame } from "@/components/visuals/BrowserFrame";
 import { HabitTrace } from "@/components/visuals/HabitTrace";
 import { SchemaDiagram } from "@/components/visuals/SchemaDiagram";
+import { SocietyMap } from "@/components/visuals/SocietyMap";
 import { StreakDemo } from "@/components/visuals/StreakDemo";
+import { YearRuler } from "@/components/visuals/YearRuler";
 
 import { EvalLedger } from "./EvalLedger";
 import { SiteViewer } from "./SiteViewer";
 import { WebsiteEvidence } from "./WebsiteEvidence";
 import { StudioGallery, type Chapter } from "./StudioGallery";
 import { StudioPipeline } from "./StudioPipeline";
-import { ShopWalkthrough } from "./ShopWalkthrough";
+import { DayLoop, MindStudy, SimChecks } from "./SimulatorEvidence";
+import { Walkthrough, type Step } from "./Walkthrough";
 import { Sequence, type Message } from "./Sequence";
 import { TestBreakdown, EndpointMap } from "./HabitsEvidence";
 import { shopSteps } from "./shopSteps";
@@ -37,6 +41,18 @@ export function CaseLead({ project }: { project: Project }) {
         </div>
       );
     }
+    case "simulator":
+      return (
+        <Lead label="One society, founded in the live app from the seed “harmattan”, at five days in its first year. Point at a person to see their ties.">
+          <SocietyMap />
+        </Lead>
+      );
+    case "chronos":
+      return (
+        <div data-reveal className="container-x mt-16 md:mt-24">
+          <Walkthrough steps={chronosTour(project)} url={host(project)} note={`Seven ways into one archive. Captured from the live site, ${CAPTURED}.`} />
+        </div>
+      );
     case "studio":
       return (
         <div data-reveal className="mt-16 md:mt-24">
@@ -46,7 +62,17 @@ export function CaseLead({ project }: { project: Project }) {
     case "shop":
       return (
         <div data-reveal className="container-x mt-16 md:mt-24">
-          <ShopWalkthrough steps={shopSteps} />
+          <Walkthrough
+            demo
+            steps={shopSteps}
+            url="127.0.0.1 · local demo"
+            note={
+              <>
+                <span className="text-ember">Demonstration.</span> Captured from a local copy on demo data. Tested locally,
+                not deployed; the payment provider was not connected and no payment was made.
+              </>
+            }
+          />
         </div>
       );
     case "habits":
@@ -75,6 +101,47 @@ export function CaseFeature({ project }: { project: Project }) {
           </Block>
         </>
       );
+    case "simulator":
+      return (
+        <>
+          <Block eyebrow="One simulated day" title="Eighteen phases, in a fixed order." intro="A day is one function call. The order matters: people feel before they decide, decide before the economy settles, and the record is written last, from what actually happened.">
+            <DayLoop />
+          </Block>
+          <Block eyebrow="Inside one mind" title="Any decision can be asked why." intro="The interface does not explain behaviour after the fact. It shows the calculation that produced it.">
+            <MindStudy mind={shot(project, "mind tab")} decision={shot(project, "one decision")} />
+          </Block>
+          <Block eyebrow="The interface" title="Built for watching, then for interfering." intro="The same town as above, on day 365, in the sections a visitor moves between.">
+            <div data-reveal>
+              <Walkthrough steps={simulatorTour(project)} url={host(project)} note={`Captured from the live app, ${CAPTURED}. Seed “harmattan”, day 365.`} />
+            </div>
+          </Block>
+          <Block eyebrow="Verification" title="Tested as an engine, then as behaviour." intro="A simulation can run without errors and still be wrong. Three scripts check three different things: that the books balance, that character shows up in conduct, and that the interface tells the truth about both.">
+            <SimChecks />
+          </Block>
+        </>
+      );
+    case "chronos": {
+      const [record, fork] = [shot(project, "documented record"), shot(project, "the fork")];
+      return (
+        <>
+          <Block eyebrow="The collection" title="A century on one line." intro="Every year from 1900 to 2025 is a graduation, and each of the archive's 89 events is a mark over its year. Drag along it, or use the arrow keys.">
+            <div data-reveal>
+              <YearRuler />
+            </div>
+          </Block>
+          <Block eyebrow="Fact and speculation" title="Where the record ends." intro="A counterfactual is only useful if the reader can tell which part is history. Each scenario gives the documented record first, names a single point of departure, and grades every step after it.">
+            <div className="grid gap-x-8 gap-y-12 md:grid-cols-2">
+              {[record, fork].map((s, k) => (
+                <figure key={s.caption} data-reveal style={{ "--reveal-i": k } as React.CSSProperties} className="min-w-0">
+                  <BrowserFrame src={s.src} alt={s.alt} url={`${host(project)}/${s.url}`} scrollable={false} sizes="(min-width: 768px) 45vw, 92vw" />
+                  <figcaption className="mt-4 font-mono text-xs text-mute">{s.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </Block>
+        </>
+      );
+    }
     case "studio":
       return (
         <Block eyebrow="The pipeline" title="Nine stages, a gate between each." intro="The agent works as producer and must stop at every gate for an explicit, recorded approval. Direction and implementation are kept apart below.">
@@ -126,6 +193,49 @@ function Lead({ label, children }: { label: string; children: React.ReactNode })
     </div>
   );
 }
+
+/** When the two live projects were captured. */
+const CAPTURED = "30 December 2026";
+
+const host = (project: Project) => new URL(liveLink(project)!.href).host;
+const shot = (project: Project, word: string) => project.shots.find((s) => s.caption.toLowerCase().includes(word))!;
+
+/** Walkthrough steps drawn from a project's captured screens: [caption word, name, body, phone caption word]. */
+function tour(project: Project, list: [string, string, string, string?][]): Step[] {
+  return list.map(([word, name, body, phone]) => {
+    const desktop = shot(project, word);
+    return {
+      name,
+      title: desktop.caption,
+      body,
+      desktop,
+      mobile: phone ? shot(project, phone) : undefined,
+      url: desktop.url ? `${host(project)}/${desktop.url}` : host(project),
+    };
+  });
+}
+
+const chronosTour = (project: Project) =>
+  tour(project, [
+    ["time navigator", "By year", "The dial on the home page. Drag the hand, use the arrow keys, or let it travel on its own. Each year's headline is already in the page; the fuller context is fetched once.", "dial on a phone"],
+    ["a year page", "Into a year", "Every year from 1900 to 2025 has its own page: the world and Nigeria that year, and a ledger of what someone born then went on to live through.", "1969 on a phone"],
+    ["timeline:", "In order", "All 89 events, filtered by theme, region and decade at three levels of zoom. The filters live in the URL, so a view can be shared."],
+    ["atlas:", "By place", "84 of the 89 events sit where they happened, on a map drawn without a map library. Replaying the century adds them year by year.", "atlas on a phone"],
+    ["connections:", "By connection", "Put one entry at the centre to see what came before it and what followed. Every link states its reason."],
+    ["compare:", "Side by side", "Two years, two decades or two centuries, read against each other."],
+    ["africa through time", "Africa, on its own terms", "Fourteen kingdoms, empires and histories from before 1900, on a time band that reaches back five thousand years."],
+  ]);
+
+const simulatorTour = (project: Project) =>
+  tour(project, [
+    ["the society:", "The Society", "The front page: a reading of the town written from its figures, its whole history on one line with the turning points marked, and a map of where everyone is.", "town on a phone"],
+    ["stories:", "Stories", "Feuds, courtships, households under strain, rises and falls. A thread is opened, advanced and closed only by events that occurred.", "stories on a phone"],
+    ["relationships:", "Relationships", "A force-directed network written by hand: allies drawn together, enemies pushed apart, ties filtered by kind and strength.", "network on a phone"],
+    ["observatory:", "Observatory", "Indicators over time, on hand-written SVG charts."],
+    ["god mode:", "God Mode", "Economic decrees, crises, opportunities and interventions on one person. Each is entered in the record, with an account of what it changed."],
+    ["laboratory:", "Laboratory", "Three copies of this town run for 180 days: left alone, with a boom, with a collapse. Running the same design again reproduces it exactly."],
+    ["paper theme", "Paper", "The same front page in the light theme."],
+  ]);
 
 function studioChapters(project: Project): Chapter[] {
   const by = (...words: string[]) => project.shots.filter((s) => words.some((w) => s.caption.toLowerCase().includes(w)));

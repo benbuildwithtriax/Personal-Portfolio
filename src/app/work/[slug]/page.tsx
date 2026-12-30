@@ -3,7 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 
-import { getProject, projects, type Project } from "@/content/projects";
+import { getProject, liveLink, projects, sourceLink, type Project } from "@/content/projects";
 import { site } from "@/content/site";
 import { CaseBar, CaseEnd } from "@/components/work/case/CaseNav";
 import { CaseLead, CaseFeature } from "@/components/work/case/CaseShowcase";
@@ -49,12 +49,13 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
     description: project.summary,
     url: `${site.url}/work/${project.slug}`,
     author: { "@type": "Person", name: site.name, url: site.url },
-    ...(project.id === "habits"
+    ...(sourceLink(project)
       ? {
-          codeRepository: project.links[0]?.href,
-          programmingLanguage: "Go",
+          codeRepository: sourceLink(project)!.href,
+          programmingLanguage: project.language,
         }
       : {}),
+    ...(liveLink(project) ? { sameAs: liveLink(project)!.href } : {}),
     keywords: project.stack.join(", "),
   };
 
@@ -88,6 +89,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
                 <p className="mt-8 max-w-[44rem] text-xl leading-relaxed text-ivory-2 opacity-0 [animation:fade-up_1s_var(--ease-out-expo)_0.25s_forwards] motion-reduce:opacity-100">
                   {project.summary}
                 </p>
+                <OpenLinks project={project} only="live" className="mt-9 opacity-0 [animation:fade-up_1s_var(--ease-out-expo)_0.4s_forwards] motion-reduce:opacity-100" />
               </div>
             </div>
 
@@ -95,10 +97,10 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               <Meta label="Role">{project.role}</Meta>
               <Meta label="Timeline">{project.period}</Meta>
               <Meta label="Status">{project.status}</Meta>
-              <Meta label="Links">
-                {project.links.length ? (
+              <Meta label="Source">
+                {sourceLink(project) ? (
                   <ul className="space-y-1">
-                    {project.links.map((l) => (
+                    {project.links.filter((l) => l.kind === "source").map((l) => (
                       <li key={l.href}>
                         <a
                           href={l.href}
@@ -113,7 +115,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
                   </ul>
                 ) : null}
                 {project.privateNote ? (
-                  <span className={project.links.length ? "mt-2 block text-mute" : "text-mute"}>
+                  <span className={sourceLink(project) ? "mt-2 block text-mute" : "text-mute"}>
                     {project.privateNote}
                   </span>
                 ) : null}
@@ -228,10 +230,60 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             </ul>
           </section>
 
+          {project.links.length > 0 && (
+            <section aria-labelledby="open-title" className="container-x mt-20 grid gap-8 md:grid-cols-12">
+              <h2 id="open-title" className="eyebrow md:col-span-3 md:pt-4">
+                {liveLink(project) ? "See it running" : "Read the code"}
+              </h2>
+              <OpenLinks project={project} reveal className="md:col-span-9" />
+            </section>
+          )}
+
           <CaseEnd project={project} />
         </article>
       </main>
     </ViewTransition>
+  );
+}
+
+/** The way out to the running software and its source, where they are public. */
+function OpenLinks({
+  project,
+  only,
+  reveal = false,
+  className = "",
+}: {
+  project: Project;
+  only?: "live";
+  reveal?: boolean;
+  className?: string;
+}) {
+  const links = project.links.filter((l) => !only || l.kind === only);
+  if (!links.length) return null;
+  return (
+    <ul data-reveal={reveal ? "" : undefined} className={`flex flex-wrap items-center gap-x-7 gap-y-4 ${className}`}>
+      {links.map((l) => (
+        <li key={l.href}>
+          <a
+            href={l.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="Open"
+            className={
+              l.kind === "live"
+                ? "group inline-flex min-h-12 items-center gap-3 rounded-full bg-lime px-6 text-sm font-medium text-ink transition-colors duration-300 hover:bg-ivory"
+                : "link-underline inline-flex min-h-11 items-center text-sm text-ivory-2 hover:text-ivory"
+            }
+          >
+            {l.label}
+            <span aria-hidden className={l.kind === "live" ? "transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" : ""}>
+              ↗
+            </span>
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
 

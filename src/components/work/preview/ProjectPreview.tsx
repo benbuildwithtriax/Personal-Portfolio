@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 
-import type { Project, Shot } from "@/content/projects";
+import { liveLink, type Project, type Shot } from "@/content/projects";
 import { stageSizes } from "@/lib/stageSizes";
 import { InView } from "@/components/ui/InView";
 import { AgentFlow } from "@/components/visuals/AgentFlow";
@@ -11,6 +11,7 @@ import { BrowserFrame } from "@/components/visuals/BrowserFrame";
 import { HabitTrace } from "@/components/visuals/HabitTrace";
 import { PhoneFrame } from "@/components/visuals/PhoneFrame";
 import { SchemaDiagram } from "@/components/visuals/SchemaDiagram";
+import { SocietyMap } from "@/components/visuals/SocietyMap";
 import { Storefront } from "@/components/visuals/Storefront";
 import { StudioCollage } from "@/components/visuals/StudioCollage";
 import { BeforeAfter } from "@/components/work/case/BeforeAfter";
@@ -44,6 +45,42 @@ function shopView(name: string, label: string, caption: string): View {
   };
 }
 
+/** A captured screen of a live project, in a browser frame at its own address. */
+function screen(id: string, label: string, word: string, caption: string): View {
+  return {
+    id,
+    label,
+    caption,
+    render: ({ project, eager }) => {
+      const s = find(project.shots, word);
+      const host = new URL(liveLink(project)!.href).host;
+      return (
+        <div className={WIDE}>
+          <BrowserFrame src={s.src} alt={s.alt} url={s.url ? `${host}/${s.url}` : host} scrollable={false} eager={eager && id === "dial"} sizes={FRAME_SIZES} />
+        </div>
+      );
+    },
+  };
+}
+
+/** A desktop capture with a phone capture standing in front of it. */
+function Desk({ frame, phone, url, eager, autoScroll = false }: { frame: Shot; phone: Shot; url: string; eager: boolean; autoScroll?: boolean }) {
+  return (
+    <div className={`${WIDE} relative pb-[8%] pr-[6%]`}>
+      <BrowserFrame src={frame.src} alt={frame.alt} url={url} autoScroll={autoScroll} scrollable={false} eager={eager} sizes={stageSizes(735, 52, "86vw")} />
+      <PhoneFrame
+        src={phone.src}
+        alt={phone.alt}
+        eager={eager}
+        sizes={stageSizes(155, 11, "(min-width: 640px) 19vw, 24vw")}
+        className="absolute bottom-0 right-0 w-[21%] rotate-[2deg] transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] max-sm:w-[27%] [[data-active]_&]:-translate-y-[5%] [[data-active]_&]:rotate-[4deg]"
+      />
+    </div>
+  );
+}
+
+const CAPTURED = "Captured from the live site, 30 December 2026.";
+
 /**
  * What each project can show on the home page. Everything here is genuine:
  * captured screens, approved stills, or diagrams drawn from the code.
@@ -55,20 +92,7 @@ const views: Record<Exclude<Project["id"], "agent">, View[]> = {
       label: "Desktop",
       caption: "triax.com.ng, captured whole on 18 December 2026.",
       render: ({ project, eager }) => {
-        const full = project.fullPage!;
-        const phone = find(project.shots, "home on a phone");
-        return (
-          <div className={`${WIDE} relative pb-[8%] pr-[6%]`}>
-            <BrowserFrame src={full.src} alt={full.alt} url="triax.com.ng" autoScroll scrollable={false} eager={eager} sizes={stageSizes(735, 52, "86vw")} />
-            <PhoneFrame
-              src={phone.src}
-              alt={phone.alt}
-              eager={eager}
-              sizes={stageSizes(155, 11, "(min-width: 640px) 19vw, 24vw")}
-              className="absolute bottom-0 right-0 w-[21%] rotate-[2deg] transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] max-sm:w-[27%] [[data-active]_&]:-translate-y-[5%] [[data-active]_&]:rotate-[4deg]"
-            />
-          </div>
-        );
+        return <Desk frame={project.fullPage!} phone={find(project.shots, "home on a phone")} url="triax.com.ng" eager={eager} autoScroll />;
       },
     },
     {
@@ -106,6 +130,55 @@ const views: Record<Exclude<Project["id"], "agent">, View[]> = {
           </InView>
         </Sheet>
       ),
+    },
+  ],
+  simulator: [
+    {
+      id: "network",
+      label: "A year of ties",
+      caption: "One real society from the live app, seed “harmattan”, at five days.",
+      render: ({ active }) => (
+        <div className="mx-auto w-full stage:max-w-[calc((var(--ph)-8.5rem)*1.6)]">
+          <SocietyMap compact auto active={active} />
+        </div>
+      ),
+    },
+    screen("town", "The town", "the society:", "Day 365 of the same town. " + CAPTURED.replace("site", "app")),
+    screen("stories", "Stories", "stories:", "Threads opened and closed only by events on record."),
+    {
+      id: "mind",
+      label: "A mind",
+      caption: "One resident's dossier: a decision opened, and what he remembers.",
+      render: ({ project }) => (
+        <div className="mx-auto grid w-full grid-cols-2 items-start gap-3 sm:gap-5 stage:max-w-[calc(var(--ph)*1.3)]">
+          <Still shot={find(project.shots, "one decision")} sizes="(min-width: 1024px) 26vw, 47vw" className="shadow-[0_30px_80px_-30px_var(--shadow-deep)]" />
+          <Still shot={find(project.shots, "mind tab")} sizes="(min-width: 1024px) 26vw, 47vw" className="shadow-[0_30px_80px_-30px_var(--shadow-deep)] sm:mt-8" />
+        </div>
+      ),
+    },
+    screen("lab", "Laboratory", "laboratory:", "Three copies of the town, 180 days: left alone, a boom, a collapse."),
+    screen("paper", "Paper", "paper theme", "The same front page in the light theme."),
+    {
+      id: "phone",
+      label: "Phone",
+      caption: "The town, its stories and its network at 390 pixels wide.",
+      render: ({ project }) => (
+        <Phones shots={project.shots.filter((s) => s.device === "mobile")} label="The Human Nature Simulator on a phone" />
+      ),
+    },
+  ],
+  chronos: [
+    screen("dial", "The dial", "time navigator", CAPTURED),
+    screen("year", "1969", "a year page", "One of 126 year pages."),
+    screen("atlas", "Atlas", "atlas:", "84 events placed on a map drawn without a map library."),
+    screen("connections", "Connections", "connections:", "161 entries, 396 links, each with its stated reason."),
+    screen("what-if", "What if", "the fork", "A solid line for the record, a dashed one for what never happened."),
+    screen("africa", "Africa", "africa through time", "Five thousand years of African history on one time band."),
+    {
+      id: "phone",
+      label: "Phone",
+      caption: "The dial, a year and the Atlas at 390 pixels wide.",
+      render: ({ project }) => <Phones shots={project.shots.filter((s) => s.device === "mobile")} label="Chronos on a phone" />,
     },
   ],
   studio: [

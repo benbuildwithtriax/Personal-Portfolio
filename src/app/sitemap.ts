@@ -4,7 +4,7 @@ import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 
 // Dates reflect when the content of each page last changed.
-const updated = new Date("2026-12-21");
+const updated = new Date("2026-12-30");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

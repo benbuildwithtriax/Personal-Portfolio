@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ViewTransition, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
-import { projects, type Project } from "@/content/projects";
+import { liveLink, projects, type Project } from "@/content/projects";
 import { ProjectPreview } from "@/components/work/preview/ProjectPreview";
 
 const N = projects.length;
@@ -241,7 +241,7 @@ export function ProjectStage() {
         {/* Rail */}
         <nav aria-label="Projects on stage" onKeyDown={onRailKey} className="relative border-t border-line">
           <div className="container-x flex items-stretch gap-6">
-            <ol className="grid min-w-0 flex-1 grid-cols-5">
+            <ol className="grid min-w-0 flex-1" style={{ gridTemplateColumns: `repeat(${N}, minmax(0, 1fr))` }}>
               {projects.map((p, k) => (
                 <li key={p.slug} className="relative min-w-0">
                   <button
@@ -316,6 +316,7 @@ function StepButton({
 
 function StageCopy({ project: p }: { project: Project }) {
   const href = `/work/${p.slug}`;
+  const live = liveLink(p);
   return (
     <div className="stage-copy col-span-5 flex h-full flex-col justify-end pb-[clamp(1.25rem,5svh,3.5rem)]">
       <p className="flex items-center gap-4 font-mono text-[11px] text-mute">
@@ -369,6 +370,20 @@ function StageCopy({ project: p }: { project: Project }) {
           <span className="text-ivory-2">{p.period}</span>
           <br />
           {p.status}
+          {live && (
+            <>
+              <br />
+              <a
+                href={live.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="Open"
+                className="link-underline mt-1 inline-block text-[11px] text-lime"
+              >
+                {live.label} ↗<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </>
+          )}
         </p>
       </div>
     </div>

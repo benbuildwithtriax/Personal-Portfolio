@@ -2,7 +2,7 @@ import type { ProjectId } from "./projects";
 
 export type Tier = "production" | "built" | "foundations";
 
-/** The five projects, plus the MyKaab apps described in the journey. */
+/** The projects, plus the MyKaab apps described in the journey. */
 export type EvidenceId = ProjectId | "mykaab-app";
 
 export type Skill = {
@@ -19,7 +19,7 @@ export const tiers: { id: Tier; label: string; description: string }[] = [
   {
     id: "production",
     label: "In production",
-    description: "Running on a live site today: triax.com.ng.",
+    description: "Running on a live site today: triax.com.ng, and the two independent projects, Chronos and the Human Nature Simulator.",
   },
   {
     id: "built",
@@ -36,6 +36,8 @@ export const tiers: { id: Tier; label: string; description: string }[] = [
 export const matrixColumns: { id: EvidenceId; label: string }[] = [
   { id: "agent", label: "AI Agent" },
   { id: "website", label: "Website" },
+  { id: "simulator", label: "Simulator" },
+  { id: "chronos", label: "Chronos" },
   { id: "studio", label: "Studio" },
   { id: "shop", label: "Shop" },
   { id: "habits", label: "Habits" },
@@ -46,17 +48,21 @@ export const skills: Skill[] = [
   {
     name: "Next.js · React",
     tier: "production",
-    projects: ["website"],
+    projects: ["website", "chronos", "simulator"],
     evidence: {
       website: "Next.js 16 and React 19, running at triax.com.ng.",
+      chronos: "Next.js 16 with every page prerendered, live on Vercel.",
+      simulator: "React 19 on Vite, with the whole society in one Zustand store.",
     },
   },
   {
     name: "TypeScript",
     tier: "production",
-    projects: ["website"],
+    projects: ["website", "simulator", "chronos"],
     evidence: {
       website: "The language of the whole site and its admin.",
+      simulator: "An 8,360-line simulation engine with no React or DOM in it.",
+      chronos: "Typed content: events, years and what-if scenarios checked by a script.",
     },
   },
   {
@@ -80,26 +86,38 @@ export const skills: Skill[] = [
   {
     name: "CSS, Canvas & SVG motion",
     tier: "production",
-    projects: ["website", "shop"],
+    projects: ["website", "chronos", "simulator", "shop"],
     evidence: {
       website: "A hand-written canvas globe and six drawn hero scenes, no motion library.",
+      chronos: "An SVG year dial and an atlas drawn without a map library.",
+      simulator: "A force-directed network and line charts in hand-written SVG.",
       shop: "A hand-written frontend with no build step.",
     },
   },
   {
     name: "SEO & structured data",
     tier: "production",
-    projects: ["website"],
+    projects: ["website", "chronos"],
     evidence: {
       website: "A dynamic sitemap, per-page metadata and JSON-LD on every page type.",
+      chronos: "JSON-LD for events, people and pages, and a share card for each year.",
     },
   },
   {
     name: "Playwright & axe testing",
     tier: "production",
-    projects: ["website"],
+    projects: ["website", "chronos"],
     evidence: {
       website: "Scans every page in the sitemap, in both themes, at two sizes.",
+      chronos: "72 Playwright tests, run on desktop and phone profiles.",
+    },
+  },
+  {
+    name: "Simulation & systems design",
+    tier: "production",
+    projects: ["simulator"],
+    evidence: {
+      simulator: "A seeded engine: 18 phases a day, conserved money, recorded causes.",
     },
   },
   {
@@ -224,9 +242,11 @@ export const skills: Skill[] = [
   {
     name: "Claude Code workflows",
     tier: "built",
-    projects: ["studio"],
+    projects: ["studio", "simulator", "chronos"],
     evidence: {
       studio: "Seven skills, with an approval gate at every stage.",
+      simulator: "Built from my written briefs; every commit records the co-authorship.",
+      chronos: "Code and entries written to my briefs and editorial rules.",
     },
   },
   {

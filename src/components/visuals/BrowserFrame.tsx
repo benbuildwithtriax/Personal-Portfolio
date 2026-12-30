@@ -35,7 +35,7 @@ export function BrowserFrame({
         <span className="size-2.5 rounded-full bg-ivory/20" />
         <span className="size-2.5 rounded-full bg-ivory/20" />
         <span className="size-2.5 rounded-full bg-ivory/20" />
-        <span className="ml-3 flex-1 truncate rounded-sm bg-ink-4 px-3 py-1 text-center font-mono text-[11px] text-ivory-2">
+        <span className="ml-3 min-w-0 flex-1 truncate rounded-sm bg-ink-4 px-3 py-1 text-center font-mono text-[11px] text-ivory-2">
           {url}
         </span>
         {autoScroll && <FramePause />}

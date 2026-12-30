@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { projects } from "@/content/projects";
+import { liveLink, projects } from "@/content/projects";
 import { InView } from "@/components/ui/InView";
 import { ProjectPreview } from "@/components/work/preview/ProjectPreview";
 import { PanelRail } from "./PanelRail";
@@ -17,6 +17,7 @@ export function ProjectPanels() {
       <ol className="container-x">
         {projects.map((p) => {
           const href = `/work/${p.slug}`;
+          const live = liveLink(p);
           return (
             <li
               key={p.slug}
@@ -62,6 +63,20 @@ export function ProjectPanels() {
                   Read the case study<span className="sr-only">: {p.title}</span>
                   <span aria-hidden>→</span>
                 </Link>
+                {live && (
+                  <a
+                    href={live.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 flex min-h-12 items-center justify-between px-6 font-mono text-[11px] text-lime"
+                  >
+                    <span>
+                      {live.label}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </span>
+                    <span aria-hidden>↗</span>
+                  </a>
+                )}
               </article>
             </li>
           );

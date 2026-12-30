@@ -96,4 +96,20 @@ export const journey: Milestone[] = [
     kind: "project",
     slug: "triax-website",
   },
+  {
+    date: "22 – 23 Dec 2026",
+    title: "Chronos, the Internet Time Machine",
+    body: "An idea from outside work, taken from a brief to a live site in two days: 126 years to step into, 89 events, and a dial to move between them.",
+    commit: "ebf4dda",
+    kind: "project",
+    slug: "chronos",
+  },
+  {
+    date: "22 – 24 Dec 2026",
+    title: "The Human Nature Simulator",
+    body: "A hundred simulated people in a browser, with the engine built first and the interface for asking why built on top of it.",
+    commit: "14d0536",
+    kind: "project",
+    slug: "human-nature-simulator",
+  },
 ];

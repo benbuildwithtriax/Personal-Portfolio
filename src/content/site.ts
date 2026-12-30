@@ -15,7 +15,7 @@ export const site = {
     (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000"),
   title: "Ben Okwulu — Software developer",
   description:
-    "Ben Okwulu is a software developer in Nigeria building AI systems, backends and web products — a retrieval-based customer care agent, the Triax Technologies website, a Go habit-tracking API and more.",
+    "Ben Okwulu is a software developer in Nigeria building AI systems, backends and web products — a retrieval-based customer care agent, the Triax Technologies website, a society of a hundred simulated people, an interactive time machine and more.",
   motto: "Repetition is the law of lasting effect.",
   // Sum of commits authored by Ben since 1 July 2026 across the six
   // repositories shown on this site (counted with git on 2026-12-18).

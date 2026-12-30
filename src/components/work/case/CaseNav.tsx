@@ -9,7 +9,7 @@ const toward = (from: number, to: number) => [to > from ? "nav-forward" : "nav-b
 
 /**
  * Sits under the site header for the whole case study: which project this
- * is, where it falls among the five, and the way to any other. A hairline
+ * is, where it falls among the others, and the way to any of them. A hairline
  * along its edge shows how far down the page the reader is.
  */
 export function CaseBar({ project }: { project: Project }) {
@@ -30,15 +30,15 @@ export function CaseBar({ project }: { project: Project }) {
           <span className="sm:hidden">All</span>
         </Link>
 
-        {/* Phones and tablets: where you are. */}
-        <p className="min-w-0 flex-1 truncate text-center font-mono text-[11px] text-ivory lg:hidden">
+        {/* Narrower screens: where you are. */}
+        <p className="min-w-0 flex-1 truncate text-center font-mono text-[11px] text-ivory xl:hidden">
           <span className="text-lime">{project.index}</span>
           <span className="text-mute"> / {String(N).padStart(2, "0")}</span>
           <span className="max-[359px]:hidden">&ensp;{project.shortTitle}</span>
         </p>
 
-        {/* Wide screens: all five. */}
-        <ol className="hidden min-w-0 flex-1 justify-center gap-2 lg:flex">
+        {/* Wide screens: every project. */}
+        <ol className="hidden min-w-0 flex-1 justify-center gap-1 xl:flex">
           {projects.map((p, k) => (
             <li key={p.slug}>
               <Link
@@ -85,7 +85,7 @@ function Step({ to, label, type, children }: { to: Project; label: string; type:
   );
 }
 
-/** The end of a case study: on to the next, back to the last, or any of the five. */
+/** The end of a case study: on to the next, back to the last, or any other. */
 export function CaseEnd({ project }: { project: Project }) {
   const i = projects.indexOf(project);
   const prev = at(i - 1);
@@ -117,11 +117,11 @@ export function CaseEnd({ project }: { project: Project }) {
           </span>
         </Link>
 
-        <ol className="grid border-t border-line lg:grid-cols-5">
+        <ol className="grid border-t border-line lg:grid-cols-[repeat(var(--n),minmax(0,1fr))]" style={{ "--n": N } as React.CSSProperties}>
           {projects.map((p, k) => (
             <li key={p.slug} className="border-line max-lg:border-b lg:not-first:border-l">
               {k === i ? (
-                <p aria-current="page" className="flex min-h-14 items-center gap-3 text-sm text-mute lg:h-full lg:flex-col lg:items-start lg:gap-2 lg:px-5 lg:py-6">
+                <p aria-current="page" className="flex min-h-14 items-center gap-3 text-sm text-mute lg:h-full lg:flex-col lg:items-start lg:gap-2 lg:px-4 lg:py-6">
                   <span className="font-mono text-[11px] text-lime">{p.index}</span>
                   <span className="text-ivory">{p.shortTitle}</span>
                   <span className="font-mono text-[10.5px] max-lg:ml-auto">You are here</span>
@@ -130,7 +130,7 @@ export function CaseEnd({ project }: { project: Project }) {
                 <Link
                   href={`/work/${p.slug}`}
                   transitionTypes={toward(i, k)}
-                  className="flex min-h-14 items-center gap-3 text-sm text-ivory-2 outline-offset-[-3px] transition-colors hover:text-lime lg:h-full lg:flex-col lg:items-start lg:gap-2 lg:px-5 lg:py-6"
+                  className="flex min-h-14 items-center gap-3 text-sm text-ivory-2 outline-offset-[-3px] transition-colors hover:text-lime lg:h-full lg:flex-col lg:items-start lg:gap-2 lg:px-4 lg:py-6"
                 >
                   <span className="font-mono text-[11px] text-mute">{p.index}</span>
                   {p.shortTitle}

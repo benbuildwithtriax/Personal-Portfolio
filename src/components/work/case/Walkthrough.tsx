@@ -12,13 +12,27 @@ export type Step = {
   body: string;
   desktop: { src: StaticImageData; alt: string };
   mobile?: { src: StaticImageData; alt: string };
+  /** Shown in the browser frame for this step, in place of the walkthrough's. */
+  url?: string;
 };
 
 /**
- * A non-transactional walk through the shop, captured from a local copy
- * running on demo data. Nothing here takes a payment.
+ * A walk through real captured screens, one step at a time, on a desktop or
+ * a phone. `note` says where the captures come from; `demo` marks them as a
+ * demonstration rather than a running service.
  */
-export function ShopWalkthrough({ steps }: { steps: Step[] }) {
+export function Walkthrough({
+  steps,
+  note,
+  url,
+  demo = false,
+}: {
+  steps: Step[];
+  note: React.ReactNode;
+  /** The address shown in the browser frame. */
+  url: string;
+  demo?: boolean;
+}) {
   const [k, setK] = useState(0);
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
   const s = steps[k];
@@ -26,11 +40,12 @@ export function ShopWalkthrough({ steps }: { steps: Step[] }) {
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[3px] border border-dashed border-ember/60 px-4 py-3">
-        <p className="font-mono text-[11px] leading-relaxed text-ivory-2">
-          <span className="text-ember">Demonstration.</span> Captured from a local copy on demo data. Tested
-          locally, not deployed; the payment provider was not connected and no payment was made.
-        </p>
+      <div
+        className={`flex flex-wrap items-center justify-between gap-4 ${
+          demo ? "rounded-[3px] border border-dashed border-ember/60 px-4 py-3" : ""
+        }`}
+      >
+        <p className={`font-mono text-[11px] leading-relaxed ${demo ? "text-ivory-2" : "text-mute"}`}>{note}</p>
         <div role="group" aria-label="Device" className="inline-flex rounded-full border border-line-strong p-1">
           {(["desktop", "mobile"] as const).map((v) => (
             <button
@@ -49,7 +64,7 @@ export function ShopWalkthrough({ steps }: { steps: Step[] }) {
       </div>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
-        <ol className="lg:col-span-4" aria-label="Walkthrough steps">
+        <ol className="min-w-0 lg:col-span-4" aria-label="Walkthrough steps">
           {steps.map((x, i) => (
             <li key={x.name} className="border-t border-line last:border-b">
               <button
@@ -76,7 +91,7 @@ export function ShopWalkthrough({ steps }: { steps: Step[] }) {
           ))}
         </ol>
 
-        <div className="lg:col-span-8" aria-live="polite">
+        <div className="min-w-0 lg:col-span-8" aria-live="polite">
           <p className="sr-only">
             Step {k + 1} of {steps.length}: {s.title}
           </p>
@@ -86,7 +101,7 @@ export function ShopWalkthrough({ steps }: { steps: Step[] }) {
                 <PhoneFrame src={s.mobile.src} alt={s.mobile.alt} sizes="(min-width: 1024px) 20vw, 60vw" />
               </div>
             ) : (
-              <BrowserFrame src={s.desktop.src} alt={s.desktop.alt} url="127.0.0.1 · local demo" scrollable={false} sizes="(min-width: 1024px) 60vw, 94vw" />
+              <BrowserFrame src={s.desktop.src} alt={s.desktop.alt} url={s.url ?? url} scrollable={false} sizes="(min-width: 1024px) 60vw, 94vw" />
             )}
           </div>
           <div className="mt-5 flex items-center justify-between gap-4">

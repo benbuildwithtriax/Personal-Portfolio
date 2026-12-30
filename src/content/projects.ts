@@ -20,6 +20,34 @@ import shopLogin from "@/assets/work/shop/login-desktop.webp";
 import shopCatalogMobile from "@/assets/work/shop/catalog-mobile.webp";
 import shopProductMobile from "@/assets/work/shop/product-mobile.webp";
 
+import simSociety from "@/assets/work/simulator/society-desktop.webp";
+import simStories from "@/assets/work/simulator/stories-desktop.webp";
+import simNetwork from "@/assets/work/simulator/network-desktop.webp";
+import simObservatory from "@/assets/work/simulator/observatory-desktop.webp";
+import simGod from "@/assets/work/simulator/god-desktop.webp";
+import simLab from "@/assets/work/simulator/lab-desktop.webp";
+import simPaper from "@/assets/work/simulator/society-paper-desktop.webp";
+import simMind from "@/assets/work/simulator/mind-panel.webp";
+import simDecision from "@/assets/work/simulator/decision-panel.webp";
+import simSocietyMobile from "@/assets/work/simulator/society-mobile.webp";
+import simStoriesMobile from "@/assets/work/simulator/stories-mobile.webp";
+import simNetworkMobile from "@/assets/work/simulator/network-mobile.webp";
+
+import chronosHome from "@/assets/work/chronos/home-desktop.webp";
+import chronosYear from "@/assets/work/chronos/year-1969-desktop.webp";
+import chronosLedger from "@/assets/work/chronos/year-1969-ledger-desktop.webp";
+import chronosTimeline from "@/assets/work/chronos/timeline-desktop.webp";
+import chronosAtlas from "@/assets/work/chronos/atlas-desktop.webp";
+import chronosConnections from "@/assets/work/chronos/connections-desktop.webp";
+import chronosCompare from "@/assets/work/chronos/compare-desktop.webp";
+import chronosWhatIf from "@/assets/work/chronos/what-if-desktop.webp";
+import chronosFork from "@/assets/work/chronos/what-if-steps-desktop.webp";
+import chronosAfrica from "@/assets/work/chronos/africa-desktop.webp";
+import chronosTech from "@/assets/work/chronos/technology-desktop.webp";
+import chronosHomeMobile from "@/assets/work/chronos/home-mobile.webp";
+import chronosYearMobile from "@/assets/work/chronos/year-1969-mobile.webp";
+import chronosAtlasMobile from "@/assets/work/chronos/atlas-mobile.webp";
+
 import studioCompound from "@/assets/work/studio/board-compound.webp";
 import studioCar from "@/assets/work/studio/board-car.webp";
 import studioMamaBisi from "@/assets/work/studio/board-mama-bisi.webp";
@@ -29,18 +57,21 @@ import studioExpressions from "@/assets/work/studio/cast-expressions.webp";
 import studioMascotConcepts from "@/assets/work/studio/mascot-concepts.webp";
 import studioMascotTurnaround from "@/assets/work/studio/mascot-turnaround.webp";
 
-export type ProjectId = "agent" | "website" | "studio" | "shop" | "habits";
+export type ProjectId = "agent" | "website" | "simulator" | "chronos" | "studio" | "shop" | "habits";
 
 export type Shot = {
   src: StaticImageData;
   alt: string;
   caption: string;
   device: "desktop" | "mobile" | "still";
+  /** The address a captured screen was taken from, shown in its frame. */
+  url?: string;
 };
 
 export type Metric = { value: string; label: string; detail?: string };
 export type Decision = { title: string; body: string };
-export type Link = { label: string; href: string };
+/** `live` opens the running software; `source` its public repository. */
+export type Link = { label: string; href: string; kind: "live" | "source" };
 
 export type Project = {
   id: ProjectId;
@@ -61,13 +92,15 @@ export type Project = {
   decisions: Decision[];
   metrics: Metric[];
   stack: string[];
+  /** Main implementation language, for a project whose source is public. */
+  language?: string;
   links: Link[];
   privateNote?: string;
   shots: Shot[];
   /** Optional full-page capture used in the browser-frame visual. */
   fullPage?: Shot;
   limitations: string[];
-  visual: "pipeline" | "browser" | "reel" | "storefront" | "schema";
+  visual: "pipeline" | "browser" | "society" | "archive" | "reel" | "storefront" | "schema";
 };
 
 export const projects: Project[] = [
@@ -217,7 +250,7 @@ export const projects: Project[] = [
       "GitHub Actions",
       "Railway · Cloudflare",
     ],
-    links: [{ label: "Visit triax.com.ng", href: "https://triax.com.ng/" }],
+    links: [{ label: "Visit triax.com.ng", href: "https://triax.com.ng/", kind: "live" }],
     privateNote: "Private repository owned by Triax Technologies.",
     shots: [
       { src: triaxHome, alt: "Triax Technologies home page with a dotted globe and orbiting product tiles", caption: "Home: the globe hero with Triax products in orbit", device: "desktop" },
@@ -243,9 +276,200 @@ export const projects: Project[] = [
     visual: "browser",
   },
   {
+    id: "simulator",
+    slug: "human-nature-simulator",
+    index: "03",
+    title: "The Human Nature Simulator",
+    shortTitle: "Simulator",
+    category: "Simulation · Behavioural modelling · Systems design",
+    period: "Dec 2026",
+    status: "Live · open source",
+    role: "Independent project: concept and direction; built with Claude Code",
+    summary:
+      "An artificial society of a hundred simulated people that runs entirely in the browser. Each has a temperament, ambitions, memories and private motives. They befriend, quarrel, marry, grieve and raise children, and any decision can be opened to see how it was weighed.",
+    pitch:
+      "A seeded, rule-based society: a hundred minds each weigh up to 27 actions a day, money is conserved, causes are recorded as they happen, and any intervention can be set against the history it replaced.",
+    overview: [
+      "The question behind it: how much of what a community does can be produced by individuals who each simply follow their own character? The simulator answers by construction. Nothing is scripted and there is no language model. Behaviour comes from a programmed engine of personality-weighted decisions, relationships, a closed economy and chance.",
+      "A hundred founders, some of them kin, are generated from a seed. Each simulated day runs eighteen phases in a fixed order, from grief and mood through decisions, the economy and politics to the written record. People act on thirteen traits, six moods, their goals, what they remember of one another, and seven private drives that stay hidden until their own conduct gives them away.",
+      "The interface is built for watching and for asking why: a front page that reads the town from its figures, story threads opened and closed only by events that occurred, a dossier for every resident, a live relationship network, and a God Mode and a Laboratory for interfering and measuring what changed.",
+    ],
+    contribution:
+      "An independent project. Ben conceived it and directed the build through written briefs; the code was written with Claude Code under that direction, and all 13 commits (22–24 December 2026) record the co-authorship. The repository is public.",
+    decisions: [
+      {
+        title: "An engine that knows nothing about the screen",
+        body: "The simulation is 8,360 lines of plain TypeScript with no React and no DOM, and the whole world is one JSON-serialisable object. The interface only reads it. That is what lets the same engine run headless in the test scripts and in side-by-side copies in the Laboratory.",
+      },
+      {
+        title: "Seeded, so it can be replayed",
+        body: "A seed word is hashed into a mulberry32 generator whose state is saved with the world. Private drives and kinship draw from their own streams, so adding one never disturbs the other. The same seed founds the same hundred people and, left alone, the same history: the society shown on this page was run twice and matched tie for tie.",
+      },
+      {
+        title: "Decisions that can explain themselves",
+        body: "Each option is scored as a sum of named terms: traits, mood, goals, drives, memories of the person involved, grief, money. The choice is a softmax whose temperature rises with impulsiveness and falls with conscientiousness, so deliberate people nearly always take the best option and impulsive ones do not. The top factors, the alternatives and the measured outcome are kept, and the interface shows that calculation rather than a reconstruction.",
+      },
+      {
+        title: "Minds with a past",
+        body: "A person holds up to 32 memories that fade unless reinforced; the strongest never quite go, and agreeable people forgive sooner. A private drive is revealed only after three choices in which it weighed. Loss is modelled in stages, and whether a death brings grief or relief depends on what the tie had become.",
+      },
+      {
+        title: "Invariants checked every simulated day",
+        body: "Money is conserved by construction: every flow is a paired transfer, and the supply changes only through God Mode or migration. A soak test runs 400 days on three seeds and asserts it daily, along with bounds on moods and memory, symmetric partners and kin, and that a recorded cause never comes after its effect.",
+      },
+      {
+        title: "Interfere, then ask what would have happened",
+        body: "Every God Mode act keeps a copy of the world as it was, which can be stepped forward to today and compared with what actually followed. The Laboratory runs up to four copies of a society with different interventions, once or 5 to 20 times over, and calls a difference consistent only when at least 90% of runs agree in direction.",
+      },
+    ],
+    metrics: [
+      { value: "100", label: "Simulated residents", detail: "13 traits, 6 moods and 7 private drives each" },
+      { value: "18", label: "Phases in a simulated day", detail: "a fixed order, from grief to the written record" },
+      { value: "80", label: "Behaviour checks", detail: "statistical tests over 8 seeded societies, counted in scripts/behaviour.ts" },
+      { value: "61", label: "Browser checks", detail: "against the production build at three widths, counted in scripts/e2e.mjs" },
+      { value: "8,360", label: "Lines of engine", detail: "plain TypeScript, no React or DOM" },
+    ],
+    stack: [
+      "TypeScript",
+      "React 19",
+      "Vite 8",
+      "Zustand",
+      "Tailwind CSS 4",
+      "SVG (hand-written charts and force layout)",
+      "IndexedDB",
+      "Web Audio",
+      "tsx test scripts",
+      "puppeteer-core",
+      "Vercel",
+    ],
+    language: "TypeScript",
+    links: [
+      { label: "Open the simulator", href: "https://human-nature-simulator.vercel.app/", kind: "live" },
+      { label: "Source on GitHub", href: "https://github.com/benbuildwithtriax/human-nature-simulator", kind: "source" },
+    ],
+    shots: [
+      { src: simSociety, alt: "The Society front page for the town of Wolds Hollow on day 365: population, happiness and wealth figures, a year-long record line and a town map", caption: "The Society: the town read from its own figures", device: "desktop", url: "#/society" },
+      { src: simStories, alt: "Stories section listing unfolding threads such as the rise of Bess Pike and a feud between Kurt Hale and Tay Hale, with concluded threads alongside", caption: "Stories: threads opened and closed only by events", device: "desktop", url: "#/stories" },
+      { src: simNetwork, alt: "Relationships section showing a force-directed network of about a hundred residents with coloured ties and counts for each kind of tie", caption: "Relationships: the live social network", device: "desktop", url: "#/relationships" },
+      { src: simObservatory, alt: "Observatory section with indicator tiles and line charts for mood, stability, wealth and unemployment", caption: "Observatory: indicators over time", device: "desktop", url: "#/observatory" },
+      { src: simGod, alt: "God Mode section with controls for time, economic conditions, events, opportunities and crises", caption: "God Mode: every way to interfere", device: "desktop", url: "#/god" },
+      { src: simLab, alt: "Laboratory results comparing three copies of the society, left alone, with a boom and with a collapse, as a table and a chart of happiness over 180 days", caption: "Laboratory: three copies of one town, compared", device: "desktop", url: "#/lab" },
+      { src: simPaper, alt: "The Society front page in the light paper theme", caption: "The paper theme", device: "desktop", url: "#/society" },
+      { src: simMind, alt: "Dossier for Kurt Hale, Mind tab: two private motivations revealed, desire for recognition and desire for control, and a list of what he remembers with strengths", caption: "A dossier's Mind tab: revealed motives and memories", device: "still" },
+      { src: simDecision, alt: "Dossier for Kurt Hale, Life tab, with one decision opened to show the factors that were weighed, the alternatives considered with their scores and what followed that day", caption: "One decision, opened", device: "still" },
+      { src: simSocietyMobile, alt: "The Society front page on a phone", caption: "The town on a phone", device: "mobile" },
+      { src: simStoriesMobile, alt: "The Stories section on a phone", caption: "Stories on a phone", device: "mobile" },
+      { src: simNetworkMobile, alt: "The relationship network on a phone", caption: "The network on a phone", device: "mobile" },
+    ],
+    limitations: [
+      "It is a model built from rules that were chosen, not one fitted to data about people. The tests show the engine behaves as designed; they do not show that people do.",
+      "The what-would-have-happened replay is a single alternate history, and the interface declines it beyond 720 days. Laboratory runs share the main thread; there is no Web Worker.",
+      "By the project's own measurements a day takes about 20 ms to compute at first and 30 to 40 ms after a thousand days, so very long histories slow down.",
+      "Its notes record one mechanic, suspicion, as implemented but not yet verified by a behaviour test, and the browser tests run in Chrome only.",
+    ],
+    visual: "society",
+  },
+  {
+    id: "chronos",
+    slug: "chronos",
+    index: "04",
+    title: "Chronos",
+    shortTitle: "Chronos",
+    category: "Interactive history · Information design · Next.js",
+    period: "Dec 2026",
+    status: "Live · open source",
+    role: "Independent project: concept and direction; built with Claude Code",
+    summary:
+      "Chronos, the Internet Time Machine, is an interactive museum of world history. Turn a dial to step into any year from 1900 to 2025, follow the links between events, watch a century fill a map, set two moments side by side, or walk a road history did not take.",
+    pitch:
+      "A time machine built as an instrument: a hand-drawn year dial, an atlas with no map library, connections that are stated rather than inferred, and alternate histories that mark exactly where the record ends.",
+    overview: [
+      "Most history on the web is a page to read. Chronos is built to be operated: the visitor chooses a year, a place, a link or a question, and the archive arranges itself around that choice.",
+      "The collection is curated rather than complete: 89 events with their background, consequences and sources, a page for each of 126 years, 13 decades, 42 people, seven technology galleries, 14 African kingdoms and histories reaching back five thousand years, and six what-if scenarios. African and Nigerian history is treated as part of the main story, not as a footnote to it.",
+      "Every page is prerendered. The working parts (the dial, the atlas, the connections explorer, the compare tool and search) are written by hand on React and SVG, with no map, graph or search library underneath.",
+    ],
+    contribution:
+      "An independent project. Ben conceived Chronos, set its editorial standards and directed the build through written briefs; the code and the historical entries were written with Claude Code under that direction, and all 19 commits (22–23 December 2026) record the co-authorship. The repository is public.",
+    decisions: [
+      {
+        title: "A dial, not a date picker",
+        body: "The Time Navigator is a hand-drawn SVG dial with one graduation per year. Dragging reads the pointer's angle, with a dead zone so the hand cannot jump across the gap; to a keyboard or screen reader it is a slider, moving a year with the arrows and a decade with Page Up and Page Down. It can also travel on its own at 2, 5 or 12 years a second.",
+      },
+      {
+        title: "Certainty is part of the data",
+        body: "The data model has four levels of certainty: established, interpretation, disputed and hypothetical. A what-if scenario states its point of departure, gives the documented record first, then grades each later step as likely, plausible or speculative, and draws everything past the departure with a dashed rule.",
+      },
+      {
+        title: "Connections stated, never inferred",
+        body: "The connections engine holds no scores and makes no guesses. A link exists only where the content declares one, and each carries its reason. The live explorer shows 161 entries joined by 396 connections, finds the shortest route between two of them with a hand-written breadth-first search, and keeps its state in the URL.",
+      },
+      {
+        title: "An atlas with no map library",
+        body: "A build script projects Natural Earth coastlines and rivers with a hand-coded Equal Earth projection into one SVG, and the markers use the same maths. The map shows points and never borders, a stated decision for a century in which borders moved. The African time band uses a piecewise scale so that five thousand years fit on one line.",
+      },
+      {
+        title: "Search that retrieves, never generates",
+        body: "Search is a hand-written index with normalisation, synonyms and a small stemmer, weighted towards titles. It understands years, decades and questions such as \"when I was born\", and answers only by quoting records from the archive. The index is fetched the first time search is opened, not before.",
+      },
+      {
+        title: "Content held to checks",
+        body: "A content check fails if a cross-link does not resolve, a year between 1900 and 2025 is missing, an event is unplaced without saying so, or a coordinate is off the globe. Photographs pass a licence check against the Wikimedia Commons API, which refuses non-free files and records each credit.",
+      },
+    ],
+    metrics: [
+      { value: "126", label: "Years to step into", detail: "1900 to 2025, each with its own page and share card" },
+      { value: "89", label: "Events, with sources", detail: "background, what happened, why it mattered, disputed points and references" },
+      { value: "396", label: "Stated connections", detail: "between 161 entries, as shown on the live Connections page" },
+      { value: "610", label: "Pages in the sitemap", detail: "counted on the live site, 30 Dec 2026; all prerendered" },
+      { value: "72", label: "Playwright tests", detail: "test() calls in 7 files, run on desktop and phone profiles" },
+    ],
+    stack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "Framer Motion",
+      "SVG (hand-written dial and atlas)",
+      "Natural Earth data",
+      "Wikimedia Commons API",
+      "Web Audio",
+      "next/og",
+      "Playwright",
+      "Vercel",
+    ],
+    language: "TypeScript",
+    links: [
+      { label: "Open Chronos", href: "https://chronos-time-travel-ten.vercel.app/", kind: "live" },
+      { label: "Source on GitHub", href: "https://github.com/benbuildwithtriax/chronos", kind: "source" },
+    ],
+    shots: [
+      { src: chronosHome, alt: "Chronos home page: the headline Turn the dial, step into any year of the modern world, beside a circular gold year dial set to 1960", caption: "The Time Navigator: a dial with a graduation for every year", device: "desktop", url: "" },
+      { src: chronosYear, alt: "The world in 1969: a large orange year over a photograph of an astronaut on the Moon", caption: "A year page: the world in 1969", device: "desktop", url: "time-machine/1969" },
+      { src: chronosLedger, alt: "Further down the 1969 page: numbered world events and a section for Nigeria in that year", caption: "The same year, further down: the world, then Nigeria", device: "desktop", url: "time-machine/1969" },
+      { src: chronosTimeline, alt: "Timeline page with filters for theme, region and decade above entries for 1903 and 1914 with photographs", caption: "Timeline: 89 events, filtered by theme, region and decade", device: "desktop", url: "timeline" },
+      { src: chronosAtlas, alt: "Atlas page: a dark world map with gold points where events happened, a list of recent events and a year slider at 2025", caption: "Atlas: the century filling the map", device: "desktop", url: "atlas" },
+      { src: chronosConnections, alt: "Connections page centred on Nigeria's Independence, with what came before listed on the left and what followed on the right", caption: "Connections: one entry at the centre, its neighbours either side", device: "desktop", url: "connections" },
+      { src: chronosCompare, alt: "Compare page setting 1960 beside 2020, with the line 60 years apart", caption: "Compare: two years side by side", device: "desktop", url: "compare" },
+      { src: chronosWhatIf, alt: "What if Apollo 11 had failed: a scenario marked hypothetical, opening with part one, the record, marked established fact", caption: "A what-if scenario opens with the documented record", device: "desktop", url: "what-if/apollo-11-fails" },
+      { src: chronosFork, alt: "The point of departure on 21 July 1969, and a fork diagram: a solid line for what actually happened and a dashed line with five steps graded likely, plausible and speculative", caption: "The fork: a solid line for the record, a dashed one for what never happened", device: "desktop", url: "what-if/apollo-11-fails" },
+      { src: chronosAfrica, alt: "Africa through time: a map of Africa beside a time band of kingdoms and city-states, set to 1350 CE", caption: "Africa through time: five thousand years on one band", device: "desktop", url: "africa" },
+      { src: chronosTech, alt: "Technology gallery for computers, opening on a photograph of ENIAC", caption: "A technology gallery: computers, from ENIAC on", device: "desktop", url: "technology/computers" },
+      { src: chronosHomeMobile, alt: "The Chronos year dial on a phone", caption: "The dial on a phone", device: "mobile" },
+      { src: chronosYearMobile, alt: "The 1969 year page on a phone", caption: "1969 on a phone", device: "mobile" },
+      { src: chronosAtlasMobile, alt: "The Atlas on a phone", caption: "The Atlas on a phone", device: "mobile" },
+    ],
+    limitations: [
+      "The collection is curated, not complete: 89 events and a selective snapshot of each year, and the centuries before 1900 are thin.",
+      "By the repository's own editorial review, only the year snapshots have had a second, independent fact-check. The events, decades and people profiles have not, and the review lists the claims still to be confirmed against primary sources.",
+      "The link checker cannot reach some sources that block scripts, and does not yet cover the references on people's pages.",
+      "Dark theme only.",
+    ],
+    visual: "archive",
+  },
+  {
     id: "studio",
     slug: "mykaab-ai-advertising-studio",
-    index: "03",
+    index: "05",
     title: "MyKaab AI Advertising Studio",
     shortTitle: "MyKaab Studio",
     category: "AI-assisted production · Procedural animation",
@@ -323,7 +547,7 @@ export const projects: Project[] = [
   {
     id: "shop",
     slug: "triax-tech-shop",
-    index: "04",
+    index: "06",
     title: "Triax Tech Shop",
     shortTitle: "Tech Shop",
     category: "Full-stack e-commerce · Payments · Security",
@@ -403,7 +627,7 @@ export const projects: Project[] = [
   {
     id: "habits",
     slug: "triax-habit-tracker",
-    index: "05",
+    index: "07",
     title: "Triax Habit Tracker",
     shortTitle: "Habit Tracker",
     category: "Backend engineering · Go · API design",
@@ -463,10 +687,12 @@ export const projects: Project[] = [
       "slog",
       "OpenAPI 3.1",
     ],
+    language: "Go",
     links: [
       {
         label: "Source on GitHub",
         href: "https://github.com/benokwulu-lgtm/triax-habit-tracker",
+        kind: "source",
       },
     ],
     shots: [],
@@ -478,6 +704,10 @@ export const projects: Project[] = [
     visual: "schema",
   },
 ];
+
+/** Where the running software can be opened, if it is public. */
+export const liveLink = (p: Project) => p.links.find((l) => l.kind === "live");
+export const sourceLink = (p: Project) => p.links.find((l) => l.kind === "source");
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);

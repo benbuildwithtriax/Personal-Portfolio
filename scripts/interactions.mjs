@@ -4,7 +4,8 @@
 import { chromium } from "@playwright/test";
 
 const base = process.argv[2] ?? "http://localhost:3100";
-const slugs = ["ai-customer-care-agent", "triax-website", "mykaab-ai-advertising-studio", "triax-tech-shop", "triax-habit-tracker"];
+const slugs = ["ai-customer-care-agent", "triax-website", "human-nature-simulator", "chronos", "mykaab-ai-advertising-studio", "triax-tech-shop", "triax-habit-tracker"];
+const N = slugs.length;
 const stages = ["Input", "Router", "Retrieval", "Model", "Validation", "Output"];
 const browser = await chromium.launch();
 const results = [];
@@ -72,13 +73,13 @@ const tests = [
     check((await prev.getAttribute("aria-disabled")) === "true", "previous is off at the first");
     await prev.click({ force: true });
     await settled(page, 0, check, "prev at start");
-    for (let k = 1; k < 5; k++) {
+    for (let k = 1; k < N; k++) {
       await next.click();
       await settled(page, k, check, `next ${k}`);
     }
     check((await next.getAttribute("aria-disabled")) === "true", "next is off at the last");
     await prev.click();
-    await settled(page, 3, check, "prev from end");
+    await settled(page, N - 2, check, "prev from end");
   }],
   ["stage: rapid changes settle on the last one", {}, async (page, check) => {
     await toStage(page);
@@ -109,7 +110,7 @@ const tests = [
   ["stage: arrow keys, Home and End", {}, async (page, check) => {
     await toStage(page);
     await railButton(page, 0).focus();
-    for (const [key, k] of [["ArrowRight", 1], ["ArrowRight", 2], ["ArrowLeft", 1], ["End", 4], ["Home", 0]]) {
+    for (const [key, k] of [["ArrowRight", 1], ["ArrowRight", 2], ["ArrowLeft", 1], ["End", N - 1], ["Home", 0]]) {
       await page.keyboard.press(key);
       await settled(page, k, check, key);
       const f = await page.evaluate(() => [...document.querySelectorAll(".project-stage nav ol button")].indexOf(document.activeElement));
@@ -132,7 +133,7 @@ const tests = [
       }
       await page.keyboard.press("Tab");
     }
-    check(met.size === 5, `reached ${[...met]}`);
+    check(met.size === N, `reached ${[...met]}`);
     const out = await page.evaluate(() => !!document.activeElement?.closest(".project-stage nav"));
     check(out, "focus leaves the projects for the rail");
   }],
@@ -140,7 +141,7 @@ const tests = [
     await toStage(page);
     const top = await page.evaluate(() => document.querySelector(".project-stage").getBoundingClientRect().top + scrollY);
     for (const k of [1, 2, 3, 4, 3, 1]) {
-      await page.evaluate(([y]) => window.scrollTo({ top: y, behavior: "instant" }), [top + ((k + 0.5) / 5) * 0.78 * 900 * 5]);
+      await page.evaluate(([y]) => window.scrollTo({ top: y, behavior: "instant" }), [top + ((k + 0.5) / N) * 0.78 * 900 * N]);
       await settled(page, k, check, `scroll ${k}`);
     }
   }],
@@ -173,7 +174,7 @@ const tests = [
   ["previews: every view of every project loads", {}, async (page, check) => {
     await toStage(page);
     let n = 0;
-    for (let k = 1; k < 5; k++) {
+    for (let k = 1; k < N; k++) {
       await railButton(page, k).click();
       await page.waitForTimeout(1100);
       const box = page.locator(".stage-project").nth(k);
@@ -195,8 +196,8 @@ const tests = [
         check((await buttons.nth(i).getAttribute("aria-pressed")) === "true", `${name} not marked`);
       }
     }
-    check(n === 20, `views seen: ${n}`);
-    await settled(page, 4, check, "still on the last project");
+    check(n === 34, `views seen: ${n}`);
+    await settled(page, N - 1, check, "still on the last project");
   }],
   ["agent: six stages, same names, on home and case study", {}, async (page, check) => {
     const read = (root) => page.locator(`${root} [role=tab]`).evaluateAll((els) => els.map((e) => e.querySelector("span + span > span").textContent.trim()));
@@ -229,9 +230,9 @@ const tests = [
     await page.keyboard.press("End");
     check(await flow.locator("[role=tab]").nth(5).evaluate((e) => e === document.activeElement && e.ariaSelected === "true"), "End reaches Output");
   }],
-  ["case nav: forward through all five and round again", { path: `/work/${slugs[0]}` }, async (page, check) => {
-    for (let k = 1; k <= 5; k++) {
-      const slug = slugs[k % 5];
+  ["case nav: forward through every project and round again", { path: `/work/${slugs[0]}` }, async (page, check) => {
+    for (let k = 1; k <= N; k++) {
+      const slug = slugs[k % N];
       await page.getByRole("navigation", { name: "Case studies" }).getByRole("link", { name: /^Next project/ }).click();
       await page.waitForURL(`**/work/${slug}`);
       await page.waitForTimeout(800);
@@ -239,7 +240,7 @@ const tests = [
       check((await page.title()).startsWith(h1), `title for ${slug}: ${await page.title()}`);
       check((await page.locator("link[rel=canonical]").getAttribute("href")).endsWith(slug), `canonical for ${slug}`);
       check((await page.evaluate(() => scrollY)) < 5, `${slug} starts at the top`);
-      check((await page.locator("nav[aria-label='Case studies'] [aria-current=page]:visible").textContent()).startsWith(`0${(k % 5) + 1}`), `current for ${slug}`);
+      check((await page.locator("nav[aria-label='Case studies'] [aria-current=page]:visible").textContent()).startsWith(`0${(k % N) + 1}`), `current for ${slug}`);
     }
   }],
   ["case nav: end links, browser back/forward, refresh", { path: `/work/${slugs[1]}` }, async (page, check) => {
@@ -248,7 +249,7 @@ const tests = [
     await page.waitForURL(`**/work/${slugs[2]}`);
     await page.waitForTimeout(700);
     await end.getByRole("link", { name: /Habit Tracker/ }).first().click();
-    await page.waitForURL(`**/work/${slugs[4]}`);
+    await page.waitForURL(`**/work/${slugs[N - 1]}`);
     await page.waitForTimeout(700);
     await page.goBack();
     await page.waitForURL(`**/work/${slugs[2]}`);
@@ -257,7 +258,7 @@ const tests = [
     await page.goForward();
     await page.waitForURL(`**/work/${slugs[2]}`);
     await page.reload();
-    check((await page.locator("h1:visible").textContent()) === "MyKaab AI Advertising Studio", "refresh keeps the project");
+    check((await page.locator("h1:visible").textContent()) === "The Human Nature Simulator", "refresh keeps the project");
   }],
   ["case nav: All projects returns to that project", { path: `/work/${slugs[3]}` }, async (page, check) => {
     await page.getByRole("link", { name: /All projects/ }).first().click();
@@ -325,7 +326,7 @@ for (const [w, h] of [[320, 640], [360, 740], [375, 667], [390, 844], [430, 932]
         await page.waitForTimeout(1900);
         check((await b.getAttribute("aria-current")) === "true", `panel rail ${k}`);
       }
-      const shop = page.locator(`#project-${slugs[3]}`);
+      const shop = page.locator("#project-triax-tech-shop");
       for (const v of ["Cart", "Phone"]) {
         await shop.getByRole("button", { name: v, exact: true }).tap();
         await page.waitForTimeout(200);

@@ -1,6 +1,6 @@
 # Ben Okwulu: portfolio
 
-A personal software engineering portfolio: one long home page (hero, about, expertise, projects, journey, contact) and a case study for each of five projects.
+A personal software engineering portfolio: one long home page (hero, about, expertise, projects, journey, contact) and a case study for each of seven projects.
 
 Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4 and Motion. Every page is prerendered at build time.
 
@@ -26,7 +26,7 @@ npm start
 
 | Path | What it holds |
 | --- | --- |
-| `src/content/` | All the copy and data: `site.ts` (name, role, contact, nav), `projects.ts` (the five case studies), `expertise.ts` (the skills matrix), `journey.ts` (the timeline). |
+| `src/content/` | All the copy and data: `site.ts` (name, role, contact, nav), `projects.ts` (the seven case studies), `expertise.ts` (the skills matrix), `journey.ts` (the timeline). |
 | `src/assets/` | Photos, project screenshots and stills, and the fonts used for social cards. |
 | `src/app/` | Routes, metadata, `sitemap.ts`, `robots.ts`, `manifest.ts` and the Open Graph images. |
 | `src/components/` | Sections, project visuals, the hero canvas and the UI primitives. |
@@ -66,6 +66,8 @@ node scripts/interactions.mjs http://localhost:3100
   - Triax website: captured from the live site.
   - Tech Shop: captured from a local run against demo data.
   - Studio: frames rendered by the studio's own engine.
+  - Chronos and the Human Nature Simulator: captured from the live apps with `scripts/capture-chronos.mjs` and `scripts/capture-hns.mjs`.
+- **The simulator's relationship map.** `capture-hns.mjs` founds a society from a named seed in the live app and saves its state at five days; `scripts/build-society.mjs <capture-dir>` turns those saves into `src/content/society.generated.json`. The people, ties and figures are the simulator's own.
 - **Claims.** Figures quoted in the case studies come from the source repositories, such as test counts, evaluation results and performance measurements.
 - **Private code.** Private repositories are described but not linked.
 - **Fonts.** The social-card fonts (Fraunces, JetBrains Mono) are under the SIL Open Font License; the licence files are in `src/assets/og/`.
