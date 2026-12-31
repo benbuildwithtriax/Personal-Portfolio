@@ -40,6 +40,7 @@ export const matrixColumns: { id: EvidenceId; label: string }[] = [
   { id: "chronos", label: "Chronos" },
   { id: "studio", label: "Studio" },
   { id: "shop", label: "Shop" },
+  { id: "cent", label: "Cent Mira" },
   { id: "habits", label: "Habits" },
   { id: "mykaab-app", label: "MyKaab app" },
 ];
@@ -48,21 +49,23 @@ export const skills: Skill[] = [
   {
     name: "Next.js · React",
     tier: "production",
-    projects: ["website", "chronos", "simulator"],
+    projects: ["website", "chronos", "simulator", "cent"],
     evidence: {
       website: "Next.js 16 and React 19, running at triax.com.ng.",
       chronos: "Next.js 16 with every page prerendered, live on Vercel.",
       simulator: "React 19 on Vite, with the whole society in one Zustand store.",
+      cent: "A React 19 single-page storefront and back office, served by Flask.",
     },
   },
   {
     name: "TypeScript",
     tier: "production",
-    projects: ["website", "simulator", "chronos"],
+    projects: ["website", "simulator", "chronos", "cent"],
     evidence: {
       website: "The language of the whole site and its admin.",
       simulator: "An 8,360-line simulation engine with no React or DOM in it.",
       chronos: "Typed content: events, years and what-if scenarios checked by a script.",
+      cent: "The storefront, the back office and their tests.",
     },
   },
   {
@@ -97,19 +100,21 @@ export const skills: Skill[] = [
   {
     name: "SEO & structured data",
     tier: "production",
-    projects: ["website", "chronos"],
+    projects: ["website", "chronos", "cent"],
     evidence: {
       website: "A dynamic sitemap, per-page metadata and JSON-LD on every page type.",
       chronos: "JSON-LD for events, people and pages, and a share card for each year.",
+      cent: "Each URL is sent with its content, share tags and structured data filled in.",
     },
   },
   {
     name: "Playwright & axe testing",
     tier: "production",
-    projects: ["website", "chronos"],
+    projects: ["website", "chronos", "cent"],
     evidence: {
       website: "Scans every page in the sitemap, in both themes, at two sizes.",
       chronos: "72 Playwright tests, run on desktop and phone profiles.",
+      cent: "25 browser tests, including a forged payment callback.",
     },
   },
   {
@@ -191,9 +196,10 @@ export const skills: Skill[] = [
   {
     name: "Flask & SQLAlchemy",
     tier: "built",
-    projects: ["shop"],
+    projects: ["shop", "cent"],
     evidence: {
       shop: "A JSON API and server-rendered pages over SQLAlchemy 2.",
+      cent: "Thin routes over services for pricing, stock, orders and payments.",
     },
   },
   {
@@ -207,19 +213,21 @@ export const skills: Skill[] = [
   {
     name: "Auth, sessions & CSRF",
     tier: "built",
-    projects: ["shop", "habits", "website"],
+    projects: ["shop", "habits", "website", "cent"],
     evidence: {
       shop: "JWTs in httpOnly cookies, CSRF double-submit, revocable sessions.",
       habits: "Only SHA-256 hashes of session tokens are stored.",
       website: "An admin guard, and authorisation on server actions.",
+      cent: "httpOnly cookie sessions; the admin role is read from the database on each request.",
     },
   },
   {
     name: "Payments (Paystack)",
     tier: "built",
-    projects: ["shop"],
+    projects: ["shop", "cent"],
     evidence: {
       shop: "Signed webhooks, exact-amount checks and automatic refunds. Tested; the live demo simulates payment.",
+      cent: "Verified on the server, on return and by webhook. Not yet used live.",
     },
   },
   {
@@ -233,20 +241,22 @@ export const skills: Skill[] = [
   {
     name: "pytest",
     tier: "built",
-    projects: ["agent", "shop"],
+    projects: ["agent", "shop", "cent"],
     evidence: {
       agent: "509 test functions that need no network or API keys.",
       shop: "360 API and page tests, plus six browser journeys.",
+      cent: "68 backend tests.",
     },
   },
   {
     name: "Claude Code workflows",
     tier: "built",
-    projects: ["studio", "simulator", "chronos"],
+    projects: ["studio", "simulator", "chronos", "cent"],
     evidence: {
       studio: "Seven skills, with an approval gate at every stage.",
       simulator: "Built from my written briefs; every commit records the co-authorship.",
       chronos: "Code and entries written to my briefs and editorial rules.",
+      cent: "A full store built from written briefs, with a recorded decision for every photograph.",
     },
   },
   {

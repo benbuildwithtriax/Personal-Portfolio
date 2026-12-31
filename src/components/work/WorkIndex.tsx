@@ -10,14 +10,15 @@ export function WorkIndex() {
           index="03"
           label="Selected projects"
           id="work-title"
-          title="Seven projects, examined closely."
+          title="Eight projects, examined closely."
           accent={["examined"]}
           intro={
             <p>
               Each one is described from its code: what it does, the decisions behind it, the
               numbers it was measured against, and where it still falls short. Five come from my
               work at Triax and the learning around it. Two are independent experiments, each an
-              idea followed until it ran. Four of the seven are live to open.
+              idea followed until it ran. One is a store for a fashion label. Five of the eight are
+              live to open.
             </p>
           }
         />

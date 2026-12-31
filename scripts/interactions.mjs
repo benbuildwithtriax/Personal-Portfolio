@@ -4,7 +4,7 @@
 import { chromium } from "@playwright/test";
 
 const base = process.argv[2] ?? "http://localhost:3100";
-const slugs = ["ai-customer-care-agent", "triax-website", "human-nature-simulator", "chronos", "mykaab-ai-advertising-studio", "tech-shop", "triax-habit-tracker"];
+const slugs = ["ai-customer-care-agent", "triax-website", "human-nature-simulator", "chronos", "mykaab-ai-advertising-studio", "tech-shop", "cent-mira", "triax-habit-tracker"];
 const N = slugs.length;
 const stages = ["Input", "Router", "Retrieval", "Model", "Validation", "Output"];
 const browser = await chromium.launch();
@@ -121,7 +121,7 @@ const tests = [
     await toStage(page);
     await page.locator(".stage-project h3 a").first().focus();
     const met = new Set();
-    for (let i = 0; i < 70; i++) {
+    for (let i = 0; i < 160; i++) {
       const k = await page.evaluate(() => {
         const a = document.activeElement?.closest(".stage-project");
         return a ? [...document.querySelectorAll(".stage-project")].indexOf(a) : -1;
@@ -196,7 +196,7 @@ const tests = [
         check((await buttons.nth(i).getAttribute("aria-pressed")) === "true", `${name} not marked`);
       }
     }
-    check(n === 35, `views seen: ${n}`);
+    check(n === 42, `views seen: ${n}`);
     await settled(page, N - 1, check, "still on the last project");
   }],
   ["agent: six stages, same names, on home and case study", {}, async (page, check) => {

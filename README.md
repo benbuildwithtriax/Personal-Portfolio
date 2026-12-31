@@ -1,6 +1,6 @@
 # Ben Okwulu: portfolio
 
-A personal software engineering portfolio: one long home page (hero, about, expertise, projects, journey, contact) and a case study for each of seven projects.
+A personal software engineering portfolio: one long home page (hero, about, expertise, projects, journey, contact) and a case study for each of eight projects.
 
 Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4 and Motion. Every page is prerendered at build time.
 
@@ -26,7 +26,7 @@ npm start
 
 | Path | What it holds |
 | --- | --- |
-| `src/content/` | All the copy and data: `site.ts` (name, role, contact, nav), `projects.ts` (the seven case studies), `expertise.ts` (the skills matrix), `journey.ts` (the timeline). |
+| `src/content/` | All the copy and data: `site.ts` (name, role, contact, nav), `projects.ts` (the eight case studies), `expertise.ts` (the skills matrix), `journey.ts` (the timeline). |
 | `src/assets/` | Photos, project screenshots and stills, and the fonts used for social cards. |
 | `src/app/` | Routes, metadata, `sitemap.ts`, `robots.ts`, `manifest.ts` and the Open Graph images. |
 | `src/components/` | Sections, project visuals, the hero canvas and the UI primitives. |
@@ -64,6 +64,7 @@ node scripts/interactions.mjs http://localhost:3100
 
 - **Screenshots.** The project screenshots are real.
   - Triax website: captured from the live site.
+  - Cent Mira: captured from the live store with `scripts/capture-centmira.mjs`; the back-office screens need the owner's sign-in, passed in environment variables and never stored.
   - Tech Shop: captured from the live demo with `scripts/capture-techshop.mjs` (visitor pages and the read-only admin viewer).
   - Studio: frames rendered by the studio's own engine.
   - Chronos and the Human Nature Simulator: captured from the live apps with `scripts/capture-chronos.mjs` and `scripts/capture-hns.mjs`.

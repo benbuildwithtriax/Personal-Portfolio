@@ -245,6 +245,29 @@ const views: Record<Exclude<Project["id"], "agent">, View[]> = {
     },
     screen("dark", "Dark", "dark theme", "The shop's own dark theme."),
   ],
+  cent: [
+    {
+      id: "overview",
+      label: "Home",
+      caption: "The live store, ahead of launch. Captured 31 December 2026.",
+      render: ({ project, eager }) => (
+        <Desk frame={project.shots[0]} phone={find(project.shots, "home on a phone")} url="centmirahq.vercel.app" eager={eager} />
+      ),
+    },
+    screen("shop", "Shop", "shop:", "Two pieces, laid out as a lookbook rather than a sparse grid."),
+    screen("piece", "A piece", "product:", "No sizes yet, so it is coming soon, with a sign-up in place of the buy button."),
+    screen("story", "Story", "our story", "The label's own words, colours and photographs."),
+    screen("help", "Help", "help:", "How ordering works, in four steps."),
+    screen("admin", "Back office", "back office: products", "Fifteen screens for running the store. Signed in as the owner."),
+    {
+      id: "phone",
+      label: "Phone",
+      caption: "Home, the shop, a piece and the story at 390 pixels wide.",
+      render: ({ project }) => (
+        <Phones shots={project.shots.filter((s) => s.device === "mobile")} label="Cent Mira on a phone" />
+      ),
+    },
+  ],
   habits: [
     {
       id: "trace",

@@ -112,4 +112,12 @@ export const journey: Milestone[] = [
     kind: "project",
     slug: "human-nature-simulator",
   },
+  {
+    date: "30 – 31 Dec 2026",
+    title: "Cent Mira, a fashion label's store",
+    body: "A June backend built out into a full store, then dressed in the label's own logo, colours and photography. Live ahead of launch.",
+    commit: "edc3fd9",
+    kind: "project",
+    slug: "cent-mira",
+  },
 ];

@@ -68,6 +68,16 @@ export function CaseLead({ project }: { project: Project }) {
           />
         </div>
       );
+    case "cent":
+      return (
+        <div data-reveal className="container-x mt-16 md:mt-24">
+          <Walkthrough
+            steps={centTour(project)}
+            url={host(project)}
+            note="The live store ahead of launch, then its back office, signed in as the owner. Nothing was saved, ordered or subscribed. Captured 31 December 2026."
+          />
+        </div>
+      );
     case "habits":
       return (
         <Lead label="One request, traced through the real middleware chain. Choose a case.">
@@ -147,6 +157,12 @@ export function CaseFeature({ project }: { project: Project }) {
           <Sequence lanes={["Browser", "Shop API", "Payment provider"]} messages={shopMessages} offNote="Dashed: steps that involve the provider. On the live demo a simulated provider stands in for Paystack and the visitor chooses the outcome" />
         </Block>
       );
+    case "cent":
+      return (
+        <Block eyebrow="Stock, per size and colour" title="Reserved first, sold only when paid." intro="Each variant counts what is on hand and what is reserved. Every movement below is one conditional update, so the database itself refuses to oversell, and each writes a line to the inventory ledger.">
+          <StockMoves />
+        </Block>
+      );
     case "habits":
       return (
         <>
@@ -192,6 +208,57 @@ const CAPTURED = "30 December 2026";
 
 const host = (project: Project) => new URL(liveLink(project)!.href).host;
 const shot = (project: Project, word: string) => project.shots.find((s) => s.caption.toLowerCase().includes(word))!;
+
+function centTour(project: Project): Step[] {
+  return tour(project, [
+    ["home:", "Home", "The label's line on its own green, with the founder's photography. The server sends this page with its content and share tags already in place.", "home on a phone"],
+    ["shop:", "Shop", "Two pieces so far. A catalogue this small is laid out as a lookbook, and each piece carries its real state.", "listing on a phone"],
+    ["product:", "A piece", "Look 01 has no sizes yet, so it cannot be ordered. The buy button gives way to a sign-up for first access.", "piece on a phone"],
+    ["collection:", "Collection", "Free Lifestyle, the label's first collection, with its statement and the pieces in it."],
+    ["our story", "Story", "The brand in its own words. Lagos-only copy and unverified policy claims were removed in the same pass.", "story on a phone"],
+    ["help:", "Help", "How to order, delivery, returns and sizing. Sections the store cannot yet answer are left out rather than filled with placeholders."],
+    ["not found", "Not found", "Even a wrong address stays in the brand's voice."],
+    ["back office: the dashboard", "Back office", "Paid revenue and orders, straight from the order book. Zero, because the store has not opened."],
+    ["back office: products", "Products", "The two pieces as the owner sees them: price, stock, variants and whether each is published."],
+    ["back office: the homepage", "Content", "The homepage hero, campaign, story and announcement bar are edited here and go live when saved."],
+  ]);
+}
+
+/** The five stock movements in Cent Mira's inventory service (app/services/inventory.py). */
+function StockMoves() {
+  const moves: [string, string, string, string][] = [
+    ["reserve", "reserved + n", "Order placed, awaiting payment", "only if on hand − reserved ≥ n"],
+    ["release", "reserved − n", "Unpaid order cancelled or expired", "only if reserved ≥ n"],
+    ["sale", "on hand − n, reserved − n", "Payment verified", "only if both are ≥ n"],
+    ["restock", "on hand + n", "Paid order cancelled or returned", "always"],
+    ["adjust", "on hand ± n", "Manual correction in the back office", "never below what is reserved"],
+  ];
+  return (
+    <div data-reveal role="region" aria-label="Stock movements" tabIndex={0} className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime">
+      <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
+        <thead>
+          <tr className="border-b border-line-strong font-mono text-[11px] uppercase tracking-[0.14em] text-mute">
+            <th scope="col" className="py-3 pr-6 font-normal">Movement</th>
+            <th scope="col" className="py-3 pr-6 font-normal">Change</th>
+            <th scope="col" className="py-3 pr-6 font-normal">When</th>
+            <th scope="col" className="py-3 font-normal">Guard</th>
+          </tr>
+        </thead>
+        <tbody>
+          {moves.map(([name, change, when, guard]) => (
+            <tr key={name} className="border-b border-line align-top">
+              <th scope="row" className="py-4 pr-6 font-mono text-[13px] font-normal text-lime">{name}</th>
+              <td className="py-4 pr-6 font-mono text-[13px] text-ivory">{change}</td>
+              <td className="py-4 pr-6 text-ivory-2">{when}</td>
+              <td className="py-4 text-ivory-2">{guard}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mt-4 font-mono text-[11px] text-mute">available = on hand − reserved</p>
+    </div>
+  );
+}
 
 function shopTour(project: Project): Step[] {
   return tour(project, [

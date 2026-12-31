@@ -1,7 +1,7 @@
 import { chromium } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 const base = process.argv[2] ?? "http://localhost:3100";
-const paths = ["/", "/work/ai-customer-care-agent", "/work/triax-website", "/work/human-nature-simulator", "/work/chronos", "/work/mykaab-ai-advertising-studio", "/work/tech-shop", "/work/triax-habit-tracker", "/nope"];
+const paths = ["/", "/work/ai-customer-care-agent", "/work/triax-website", "/work/human-nature-simulator", "/work/chronos", "/work/mykaab-ai-advertising-studio", "/work/tech-shop", "/work/cent-mira", "/work/triax-habit-tracker", "/nope"];
 const browser = await chromium.launch();
 let total = 0;
 // Each page is scanned in its own tab, a few at a time, in both motion modes.

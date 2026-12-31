@@ -26,6 +26,20 @@ import shopProductDark from "@/assets/work/shop/product-dark-desktop.webp";
 import shopHomeMobile from "@/assets/work/shop/home-mobile.webp";
 import shopListingMobile from "@/assets/work/shop/listing-mobile.webp";
 import shopProductMobile from "@/assets/work/shop/product-mobile.webp";
+import centHome from "@/assets/work/centmira/home-desktop.webp";
+import centShop from "@/assets/work/centmira/shop-list-desktop.webp";
+import centProduct from "@/assets/work/centmira/product-desktop.webp";
+import centCollection from "@/assets/work/centmira/collection-desktop.webp";
+import centAbout from "@/assets/work/centmira/about-desktop.webp";
+import centHelp from "@/assets/work/centmira/help-desktop.webp";
+import centNotFound from "@/assets/work/centmira/not-found-desktop.webp";
+import centAdmin from "@/assets/work/centmira/admin-dashboard-desktop.webp";
+import centAdminProducts from "@/assets/work/centmira/admin-products-desktop.webp";
+import centAdminContent from "@/assets/work/centmira/admin-content-desktop.webp";
+import centHomeMobile from "@/assets/work/centmira/home-mobile.webp";
+import centShopMobile from "@/assets/work/centmira/shop-mobile.webp";
+import centProductMobile from "@/assets/work/centmira/product-mobile.webp";
+import centAboutMobile from "@/assets/work/centmira/about-mobile.webp";
 
 import simSociety from "@/assets/work/simulator/society-desktop.webp";
 import simStories from "@/assets/work/simulator/stories-desktop.webp";
@@ -64,7 +78,7 @@ import studioExpressions from "@/assets/work/studio/cast-expressions.webp";
 import studioMascotConcepts from "@/assets/work/studio/mascot-concepts.webp";
 import studioMascotTurnaround from "@/assets/work/studio/mascot-turnaround.webp";
 
-export type ProjectId = "agent" | "website" | "simulator" | "chronos" | "studio" | "shop" | "habits";
+export type ProjectId = "agent" | "website" | "simulator" | "chronos" | "studio" | "shop" | "cent" | "habits";
 
 export type Shot = {
   src: StaticImageData;
@@ -654,9 +668,111 @@ export const projects: Project[] = [
     visual: "storefront",
   },
   {
+    id: "cent",
+    slug: "cent-mira",
+    index: "07",
+    title: "Cent Mira",
+    shortTitle: "Cent Mira",
+    category: "Fashion e-commerce · React · Brand integration",
+    period: "Jun – Dec 2026",
+    status: "Live · pre-launch · open source",
+    role: "Concept and early backend; December build directed, built with Claude Code",
+    summary:
+      "A store for a Nigerian fashion label: an editorial storefront in the label's own colours and photography, customer accounts, checkout through Paystack and a back office. It is live ahead of launch, with its first two pieces shown as coming soon.",
+    pitch:
+      "A real label's store, built to say only what it can stand behind: a React storefront that search engines can read, stock that cannot be oversold, and pieces marked coming soon until they can be ordered.",
+    overview: [
+      "Cent Mira began in June as a small Flask backend, one of Ben's first projects. In the last days of December it was built out into a complete store: a React and TypeScript storefront, a customer account area, checkout, and a back office of fifteen screens covering orders, products, inventory, coupons, homepage content, delivery and settings.",
+      "Then the brand arrived. The founder's logo, colours and 195 photographs replaced the placeholder design. Each photograph was opened, measured and given a recorded decision: 28 were placed across the site, most used exactly as shot, and none had a garment or a person altered.",
+      "The store is live but has not opened for orders. Its two pieces have no sizes yet, so each is shown as coming soon with a sign-up for first access. Until they are real, the site leaves out contact details, delivery offers, size charts and email promises rather than show placeholders.",
+    ],
+    contribution:
+      "Ben started the backend in June (three commits) and directed the December build through written briefs; that build was written with Claude Code, and its eight commits record the co-authorship. The logo, colours and photographs are the label's own. The repository is public.",
+    decisions: [
+      {
+        title: "A React app that arrives as a page",
+        body: "The storefront is a single-page app, but Flask sends each public URL with its real content, title, description, share image and structured data already in the first response. A product page is readable before any script runs, and the sitemap lists every piece and collection.",
+      },
+      {
+        title: "Honest states over a full-looking shop",
+        body: "A piece without sizes is not sold out and not for sale: it is coming soon, with a first-access sign-up in place of the buy button. A small catalogue is laid out as a lookbook rather than a sparse grid. Anything the store cannot yet stand behind is hidden.",
+      },
+      {
+        title: "Stock is on hand and reserved",
+        body: "Each size and colour counts stock on hand and stock reserved. Checkout reserves, a verified payment turns the reservation into a sale, and cancelling, expiring or refunding gives it back. Every movement is one conditional update, so two shoppers cannot buy the last item, and each writes a line to a ledger.",
+      },
+      {
+        title: "Paid only when the gateway says so",
+        body: "The server asks the payment provider for the outcome, on the shopper's return and again by webhook, checks amount and currency against the order, and applies the result once. A browser test forges a payment callback and confirms nothing is marked paid. Money is stored as whole kobo.",
+      },
+      {
+        title: "Photography with a paper trail",
+        body: "A script builds responsive WebP files and a manifest from the originals, and every file has a row in an inventory with the decision and the reason. Images carry a focus point and can take a separate crop for phones. Two backgrounds were replaced and two colour casts reduced; the rest are as shot.",
+      },
+      {
+        title: "One origin, no readable tokens",
+        body: "Flask serves the built storefront and the API from the same address. Sessions are httpOnly cookies with CSRF tokens on every write, the admin role is read from the database on each request, and production will not start with missing or weak secrets.",
+      },
+    ],
+    metrics: [
+      { value: "68", label: "Backend tests", detail: "collected by pytest, 31 Dec 2026" },
+      { value: "25", label: "Browser tests", detail: "Playwright: a 14-step customer journey, guest, admin and phone" },
+      { value: "27", label: "Frontend unit tests", detail: "Vitest" },
+      { value: "15", label: "Back-office screens" },
+      { value: "28 / 195", label: "Photographs placed", detail: "each of the 195 supplied has a recorded decision" },
+    ],
+    stack: [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "React Router",
+      "Hand-written CSS",
+      "Python",
+      "Flask 3",
+      "SQLAlchemy",
+      "PostgreSQL",
+      "Flask-JWT-Extended",
+      "Flask-Limiter",
+      "Paystack",
+      "Pillow",
+      "pytest",
+      "Vitest",
+      "Playwright",
+      "Vercel",
+    ],
+    language: "TypeScript",
+    links: [
+      { label: "Open Cent Mira", href: "https://centmirahq.vercel.app/", kind: "live" },
+      { label: "Source on GitHub", href: "https://github.com/benbuildwithtriax/Cent-Mira", kind: "source" },
+    ],
+    shots: [
+      { src: centHome, alt: "Cent Mira home page: the headline Wear your story, live your freedom on deep green, beside an arched photograph of a model among branded packaging", caption: "Home: the brand's line, colours and photography", device: "desktop" },
+      { src: centShop, alt: "Shop listing with two pieces, a grey singlet and a black tee, each tagged coming soon", caption: "Shop: a small catalogue shown as a lookbook", device: "desktop", url: "shop" },
+      { src: centProduct, alt: "Product page for Look 01, a black tee, with a photo gallery, the price and a coming soon panel asking for an email", caption: "Product: coming soon, with first access", device: "desktop", url: "products/look-01-black-tee" },
+      { src: centCollection, alt: "Free Lifestyle collection page with its statement and lookbook", caption: "Collection: Free Lifestyle", device: "desktop", url: "collections/free-lifestyle" },
+      { src: centAbout, alt: "Our story page with the heading We are more than what we wear", caption: "Our story", device: "desktop", url: "about" },
+      { src: centHelp, alt: "Help page titled Good to know, with a four-step guide to ordering", caption: "Help: how ordering works", device: "desktop", url: "help" },
+      { src: centNotFound, alt: "Not-found page reading This page has wandered off, with a photograph set inside the number 404", caption: "Not found, in the brand's voice", device: "desktop", url: "nothing-here" },
+      { src: centAdmin, alt: "Back-office dashboard with paid revenue, orders and customers, all at zero before launch", caption: "Back office: the dashboard before launch", device: "desktop", url: "admin" },
+      { src: centAdminProducts, alt: "Back-office product list with the two pieces, their prices, stock and status", caption: "Back office: products", device: "desktop", url: "admin/products" },
+      { src: centAdminContent, alt: "Back-office homepage editor with fields for the hero headline, supporting line and links", caption: "Back office: the homepage, edited without code", device: "desktop", url: "admin/content" },
+      { src: centHomeMobile, alt: "Cent Mira home page on a phone", caption: "Home on a phone", device: "mobile" },
+      { src: centShopMobile, alt: "Cent Mira shop on a phone", caption: "Listing on a phone", device: "mobile" },
+      { src: centProductMobile, alt: "Look 01 product page on a phone", caption: "Piece on a phone", device: "mobile" },
+      { src: centAboutMobile, alt: "Our story page on a phone", caption: "Story on a phone", device: "mobile" },
+    ],
+    limitations: [
+      "Not open for orders. The catalogue has two pieces, neither with sizes or stock, and no delivery options are set up, so checkout and payment have not been used on the live site.",
+      "Checkout, payment and fulfilment are exercised by the test suites against a sandbox gateway, not against live Paystack.",
+      "Email is not configured, so the site makes no email promises yet; the first-access sign-ups are only collected.",
+      "The React storefront needs a build step, and its first response is filled in by the server rather than rendered by React on the server.",
+    ],
+    visual: "storefront",
+  },
+  {
     id: "habits",
     slug: "triax-habit-tracker",
-    index: "07",
+    index: "08",
     title: "Triax Habit Tracker",
     shortTitle: "Habit Tracker",
     category: "Backend engineering · Go · API design",
